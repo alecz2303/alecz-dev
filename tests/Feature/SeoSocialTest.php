@@ -20,7 +20,7 @@ class SeoSocialTest extends TestCase
             ->assertSee('application/ld+json', false)
             ->assertSee('"@type":"ProfilePage"', false)
             ->assertSee('"@type":"Person"', false)
-            ->assertSee('"jobTitle":"Remote Laravel & Flutter Product Developer"', false)
+            ->assertSee('"jobTitle":"Desarrollador Remoto de Producto · Laravel & Flutter"', false)
             ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false);
 
@@ -28,6 +28,7 @@ class SeoSocialTest extends TestCase
             ->assertOk()
             ->assertSee('property="og:locale" content="en_US"', false)
             ->assertSee('Alecz — Remote Laravel & Flutter Product Developer. Portfolio of real digital products.')
+            ->assertSee('"jobTitle":"Remote Laravel & Flutter Product Developer"', false)
             ->assertSee('"inLanguage":"en"', false)
             ->assertSee('hreflang="es"', false)
             ->assertSee('hreflang="en"', false);

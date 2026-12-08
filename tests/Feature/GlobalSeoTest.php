@@ -10,8 +10,8 @@ class GlobalSeoTest extends TestCase
     {
         $this->get('/en')
             ->assertOk()
-            ->assertSee('<title>Alecz · Remote Laravel & Flutter Product Developer</title>', false)
-            ->assertSee('<meta name="description" content="Remote Laravel & Flutter developer building complete digital products worldwide', false)
+            ->assertSee('<title>Alecz · Remote Laravel &amp; Flutter Product Developer</title>', false)
+            ->assertSee('<meta name="description" content="Remote Laravel &amp; Flutter developer building complete digital products worldwide', false)
             ->assertSee('Remote Laravel &amp; Flutter Product Developer', false)
             ->assertSee('Available for remote roles and freelance projects worldwide')
             ->assertSee('Hire me')
