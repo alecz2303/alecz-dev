@@ -3,7 +3,7 @@
 return [
     'eyebrow' => 'SOLUCIONES A MEDIDA',
     'title' => '¿Qué puedo construir contigo?',
-    'intro' => 'No parto de una tecnología específica. Primero entiendo el proceso, las personas que lo usan y el resultado que necesitas; después diseño una solución que tenga sentido para ese contexto.',
+    'intro' => 'No parto de una tecnología específica. Primero entiendo el proceso, las personas que lo usan y el resultado que necesitas; después diseño una solución que tenga sentido para ese contexto. Trabajo a distancia con equipos y clientes de todo el mundo, desde México y en husos horarios de EE. UU.',
     'cards' => [
         [
             'label' => 'WEB · SAAS',

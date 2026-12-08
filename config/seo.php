@@ -7,9 +7,19 @@ return [
         'height' => 630,
         'type' => 'image/png',
         'alt' => [
-            'es' => 'Alecz — Software Developer · Product Builder. Portafolio de productos digitales reales.',
-            'en' => 'Alecz — Software Developer · Product Builder. Portfolio of real digital products.',
+            'es' => 'Alecz — Desarrollador Remoto de Producto con Laravel y Flutter. Portafolio de productos digitales reales.',
+            'en' => 'Alecz — Remote Laravel & Flutter Product Developer. Portfolio of real digital products.',
         ],
+    ],
+    'job_title' => [
+        'es' => 'Desarrollador Remoto de Producto · Laravel & Flutter',
+        'en' => 'Remote Laravel & Flutter Product Developer',
+    ],
+    // Public identity links for Schema.org sameAs only. No visible
+    // repository or profile links are rendered anywhere on the site.
+    'same_as' => [
+        'https://www.linkedin.com/in/aleczrueda',
+        'https://github.com/alecz2303',
     ],
     'knows_about' => [
         'Laravel',
@@ -23,5 +33,7 @@ return [
         'Mobile applications',
         'Biometric software',
         'Software integrations',
+        'Remote software development',
+        'Product development',
     ],
 ];

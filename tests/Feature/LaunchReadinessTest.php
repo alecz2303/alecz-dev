@@ -7,7 +7,7 @@ use Tests\TestCase;
 
 class LaunchReadinessTest extends TestCase
 {
-    public function test_home_exposes_launch_metadata_and_chatbot_without_public_github_link(): void
+    public function test_home_exposes_launch_metadata_and_chatbot_without_visible_github_link(): void
     {
         $this->get('/')
             ->assertOk()
@@ -17,7 +17,7 @@ class LaunchReadinessTest extends TestCase
             ->assertSee('twitter:card', false)
             ->assertSee('Asistente de Alecz')
             ->assertSee('¿Qué puede construir?')
-            ->assertDontSee('https://github.com/alecz2303');
+            ->assertDontSee('href="https://github.com/alecz2303"', false);
     }
 
     public function test_approved_contact_channels_render_when_configured_in_spanish_and_english(): void

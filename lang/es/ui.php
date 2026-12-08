@@ -2,10 +2,11 @@
 
 return [
     'meta' => [
-        'default_description' => 'Portafolio profesional de Alejandro Fedle Rueda Jiménez, AKA Alecz. Software Developer y Product Builder enfocado en soluciones digitales para problemas reales.',
-        'short_description' => 'Portafolio profesional de Alecz. Software Developer y Product Builder.',
-        'home_description' => 'Portafolio de Alejandro Fedle Rueda Jiménez, AKA Alecz. Software Developer y Product Builder enfocado en productos móviles, SaaS, biometría e integraciones.',
-        'home_og' => 'Productos reales, case studies y experiencia construyendo software que resuelve problemas concretos.',
+        'home_title' => 'Alecz · Desarrollador Remoto de Producto con Laravel y Flutter',
+        'default_description' => 'Portafolio de Alejandro Fedle Rueda Jiménez, AKA Alecz — desarrollador remoto con Laravel y Flutter que construye productos digitales completos para todo el mundo: SaaS, apps móviles e integraciones.',
+        'short_description' => 'Alecz — Desarrollador Remoto de Producto con Laravel y Flutter. Productos digitales reales, construidos para todo el mundo.',
+        'home_description' => 'Desarrollador remoto con Laravel y Flutter que construye productos digitales completos para todo el mundo: SaaS, apps móviles e integraciones. Desde México, en husos horarios de EE. UU.',
+        'home_og' => 'Desarrollador remoto con Laravel y Flutter — productos reales, case studies y construcción de producto de extremo a extremo para equipos remotos y clientes de todo el mundo.',
     ],
     'nav' => [
         'skip' => 'Saltar al contenido', 'home' => 'Alecz, inicio', 'open' => 'Abrir navegación', 'label' => 'Navegación principal',
@@ -13,11 +14,12 @@ return [
     ],
     'home' => [
         'hero' => [
-            'kicker' => 'Disponible para construir soluciones que importan',
+            'kicker' => 'Disponible para empleo remoto y proyectos freelance en todo el mundo',
             'lead' => 'Convierto problemas reales en software que funciona.',
-            'support' => 'Diseño y desarrollo productos digitales completos: desde la idea y la arquitectura hasta una experiencia lista para usarse.',
+            'support' => 'Diseño y desarrollo productos digitales completos: desde la idea y la arquitectura hasta una experiencia lista para usarse, para equipos remotos y clientes de cualquier parte del mundo.',
             'projects' => 'Ver proyectos', 'about' => 'Conocerme',
-            'role' => 'Software Developer · Product Builder',
+            'role' => 'Desarrollador Remoto de Producto · Laravel & Flutter',
+            'hire' => 'Contrátame', 'project' => 'Iniciar un proyecto',
         ],
         'projects' => [
             'title' => 'Trabajo real. Productos en funcionamiento.',
@@ -56,8 +58,12 @@ return [
             ],
         ],
         'contact' => [
-            'title' => '¿Qué necesitas resolver?',
-            'text' => 'Cuéntaselo al asistente del sitio. Puede orientarte entre proyectos, capacidades y la mejor forma de iniciar una conversación conmigo.',
+            'title' => 'Dos formas de trabajar conmigo',
+            'text' => 'Elige el camino que te convenga: un puesto remoto en tu equipo o un producto construido juntos. Ambos empiezan con una conversación, por WhatsApp, correo o con el asistente.',
+            'hire_title' => 'Contrata a Alecz para un puesto remoto',
+            'hire_text' => '¿Buscas un desarrollador remoto que pueda hacerse cargo de un producto de extremo a extremo — backend Laravel, móvil con Flutter, integraciones y entrega? Cuéntame sobre el puesto y el equipo.',
+            'project_title' => 'Inicia un proyecto con Alecz',
+            'project_text' => '¿Tienes un producto que construir o un proceso que automatizar? Cuéntame el problema y para quién es; juntos podemos dar forma a la primera versión funcional.',
             'whatsapp' => 'Escribir por WhatsApp ↗', 'email' => 'Enviar correo', 'assistant' => 'Abrir asistente',
             'pending' => 'WhatsApp y correo se activarán aquí cuando estén configurados. El asistente ya puede ayudarte a explorar el portafolio.',
         ],

@@ -2,10 +2,11 @@
 
 return [
     'meta' => [
-        'default_description' => 'Professional portfolio of Alejandro Fedle Rueda Jiménez, AKA Alecz. Software Developer and Product Builder focused on digital solutions for real-world problems.',
-        'short_description' => 'Professional portfolio of Alecz. Software Developer and Product Builder.',
-        'home_description' => 'Portfolio of Alejandro Fedle Rueda Jiménez, AKA Alecz. Software Developer and Product Builder focused on mobile products, SaaS, biometrics and integrations.',
-        'home_og' => 'Real products, case studies and experience building software that solves concrete problems.',
+        'home_title' => 'Alecz · Remote Laravel & Flutter Product Developer',
+        'default_description' => 'Portfolio of Alejandro Fedle Rueda Jiménez, AKA Alecz — remote Laravel & Flutter developer building complete digital products worldwide: SaaS, mobile apps and integrations.',
+        'short_description' => 'Alecz — Remote Laravel & Flutter Product Developer. Real digital products, built worldwide.',
+        'home_description' => 'Remote Laravel & Flutter developer building complete digital products worldwide — SaaS, mobile apps and integrations. Based in Mexico, working in US time zones.',
+        'home_og' => 'Remote Laravel & Flutter developer — real products, case studies and end-to-end product building for remote teams and clients worldwide.',
     ],
     'nav' => [
         'skip' => 'Skip to content', 'home' => 'Alecz, home', 'open' => 'Open navigation', 'label' => 'Primary navigation',
@@ -13,10 +14,11 @@ return [
     ],
     'home' => [
         'hero' => [
-            'kicker' => 'Available to build solutions that matter',
+            'kicker' => 'Available for remote roles and freelance projects worldwide',
             'lead' => 'I turn real-world problems into software that works.',
-            'support' => 'I design and build complete digital products: from the idea and architecture to an experience ready to be used.',
-            'projects' => 'View projects', 'about' => 'About me', 'role' => 'Software Developer · Product Builder',
+            'support' => 'I design and build complete digital products: from the idea and architecture to an experience ready to be used — for remote teams and clients anywhere in the world.',
+            'projects' => 'View projects', 'about' => 'About me', 'role' => 'Remote Laravel & Flutter Product Developer',
+            'hire' => 'Hire me', 'project' => 'Start a project',
         ],
         'projects' => [
             'title' => 'Real work. Working products.',
@@ -55,8 +57,12 @@ return [
             ],
         ],
         'contact' => [
-            'title' => 'What do you need to solve?',
-            'text' => 'Tell the site assistant. It can guide you through projects, capabilities and the best way to start a conversation with me.',
+            'title' => 'Two ways to work with me',
+            'text' => 'Choose the path that fits — a remote role on your team, or a product built together. Both start with a conversation, on WhatsApp, by email or with the assistant.',
+            'hire_title' => 'Hire Alecz for a remote role',
+            'hire_text' => 'Looking for a remote developer who can own a product end to end — Laravel backend, Flutter mobile, integrations and delivery? Tell me about the role and the team.',
+            'project_title' => 'Start a project with Alecz',
+            'project_text' => 'Have a product to build or a process to automate? Tell me the problem and who it is for — together we can shape the first working version.',
             'whatsapp' => 'Message on WhatsApp ↗', 'email' => 'Send email', 'assistant' => 'Open assistant',
             'pending' => 'WhatsApp and email will appear here when configured. The assistant can already help you explore the portfolio.',
         ],

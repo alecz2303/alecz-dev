@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Alecz · Software Developer & Product Builder')
+@section('title', __('ui.meta.home_title'))
 @section('meta_description', __('ui.meta.home_description'))
-@section('og_title', 'Alecz · Software Developer & Product Builder')
+@section('og_title', __('ui.meta.home_title'))
 @section('og_description', __('ui.meta.home_og'))
 
 @section('content')
@@ -19,12 +19,12 @@
 <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy" data-reveal>
         <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
-        <h1 id="hero-title">Alecz<span class="accent">.</span></h1>
+        <h1 id="hero-title">Alecz<span class="accent">.</span> <span class="sr-only">{{ $home['hero']['role'] }}</span></h1>
         <p class="hero-name">Alejandro Fedle Rueda Jiménez</p>
         <p class="hero-role">{{ $home['hero']['role'] }}</p>
         <p class="hero-lead">{{ $home['hero']['lead'] }}</p>
         <p class="hero-support">{{ $home['hero']['support'] }}</p>
-        <div class="hero-actions"><a class="button button-primary" href="#proyectos">{{ $home['hero']['projects'] }} <span aria-hidden="true">↘</span></a><a class="button button-secondary" href="#sobre-mi">{{ $home['hero']['about'] }}</a></div>
+        <div class="hero-actions"><a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }} <span aria-hidden="true">↘</span></a><a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#proyectos">{{ $home['hero']['projects'] }} <span aria-hidden="true">↘</span></a></div>
     </div>
     <div class="terminal-wrap" data-reveal data-delay="1"><div class="terminal-glow" aria-hidden="true"></div><article class="terminal" aria-label="Alecz identity terminal"><header class="terminal-bar"><div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="terminal-title">alecz — zsh</span><span class="terminal-meta">portfolio</span></header><div class="terminal-body"><p><span class="prompt">alecz@dev:~$</span> <span class="command">whoami</span></p><div class="terminal-output"><strong>Alejandro Fedle Rueda Jiménez</strong><span>AKA <b>Alecz</b></span></div><p><span class="prompt">alecz@dev:~$</span> <span class="command">cat role.txt</span></p><div class="terminal-output muted"><span>Software Developer</span><span>Product Builder</span><span>Problem Solver</span></div><p><span class="prompt">alecz@dev:~$</span> <span class="command">status</span></p><div class="terminal-output status-lines"><span><i>[ OK ]</i> Citas CRIT</span><span><i>[ OK ]</i> SchoolBio</span><span><i>[ OK ]</i> Baseball App</span><span><i>[ OK ]</i> DocTotal</span><span><i>[ .. ]</i> Building what comes next</span></div><p class="terminal-cursor"><span class="prompt">alecz@dev:~$</span> <span class="cursor" aria-hidden="true"></span></p></div></article></div>
 </section>
@@ -51,5 +51,5 @@
 
 <section id="experiencia" class="experience-section" aria-labelledby="experience-title" data-reveal><div class="section-heading"><div><p class="section-path">~/experience</p><h2 id="experience-title">{{ $home['experience']['title'] }}</h2></div><p class="section-intro">{{ $home['experience']['intro'] }}</p></div><div class="experience-list">@foreach ($home['experience']['items'] as $item)<article><span>{{ $item['label'] }}</span><h3>{{ $item['title'] }}</h3><p>{{ $item['text'] }}</p></article>@endforeach</div></section>
 
-<section id="contacto" class="contact-section" aria-labelledby="contact-title" data-reveal><p class="section-path">~/contact</p><div class="contact-grid"><div><h2 id="contact-title">{{ $home['contact']['title'] }}</h2><p>{{ $home['contact']['text'] }}</p></div><div class="contact-actions"><p><span class="prompt">alecz@dev:~$</span> contact --new-project</p>@if ($whatsapp)<a class="button button-primary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>@unless ($whatsapp || $email)<small>{{ $home['contact']['pending'] }}</small>@endunless</div></div></section>
+<section id="contacto" class="contact-section" aria-labelledby="contact-title" data-reveal><p class="section-path">~/contact</p><div class="contact-grid"><div><h2 id="contact-title">{{ $home['contact']['title'] }}</h2><p>{{ $home['contact']['text'] }}</p><p class="contact-prompt"><span class="prompt">alecz@dev:~$</span> contact --hire | --project</p></div><div class="contact-paths"><article class="contact-path"><span class="service-label">~/hire</span><h3>{{ $home['contact']['hire_title'] }}</h3><p>{{ $home['contact']['hire_text'] }}</p><div class="contact-path-actions">@if ($email)<a class="button button-primary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button></div></article><article class="contact-path"><span class="service-label">~/project</span><h3>{{ $home['contact']['project_title'] }}</h3><p>{{ $home['contact']['project_text'] }}</p><div class="contact-path-actions">@if ($whatsapp)<a class="button button-primary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button></div></article></div></div>@unless ($whatsapp || $email)<p><small>{{ $home['contact']['pending'] }}</small></p>@endunless</section>
 @endsection

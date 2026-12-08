@@ -4,7 +4,7 @@ return [
     'es' => [
         'eyebrow' => 'PERFIL PROFESIONAL',
         'title' => 'Construyo producto, no solo funcionalidades.',
-        'intro' => 'Soy Alejandro Fedle Rueda Jiménez, Alecz. Desarrollo productos digitales de extremo a extremo y conecto decisiones técnicas con la necesidad real que el software debe resolver.',
+        'intro' => 'Soy Alejandro Fedle Rueda Jiménez, Alecz. Desarrollo productos digitales de extremo a extremo y conecto decisiones técnicas con la necesidad real que el software debe resolver. Trabajo a distancia con equipos y clientes de todo el mundo.',
         'focus' => [
             ['label' => 'PRODUCTO', 'title' => 'Del problema a una experiencia utilizable', 'text' => 'Trabajo desde el entendimiento del flujo y la arquitectura hasta interfaz, datos, integraciones, pruebas y entrega.'],
             ['label' => 'AMPLITUD', 'title' => 'Web, mobile, desktop e integraciones', 'text' => 'He construido SaaS, apps móviles, software clínico y académico, biometría y productos que conectan servicios externos o hardware.'],
@@ -18,7 +18,7 @@ return [
     'en' => [
         'eyebrow' => 'PROFESSIONAL PROFILE',
         'title' => 'I build products, not just features.',
-        'intro' => 'I am Alejandro Fedle Rueda Jiménez, Alecz. I build digital products end to end and connect technical decisions with the real need the software has to solve.',
+        'intro' => 'I am Alejandro Fedle Rueda Jiménez, Alecz. I build digital products end to end and connect technical decisions with the real need the software has to solve. I work remotely with teams and clients worldwide.',
         'focus' => [
             ['label' => 'PRODUCT', 'title' => 'From the problem to a usable experience', 'text' => 'I work from understanding the workflow and architecture through interface, data, integrations, testing and delivery.'],
             ['label' => 'RANGE', 'title' => 'Web, mobile, desktop and integrations', 'text' => 'I have built SaaS, mobile apps, clinical and academic software, biometrics, and products connected to external services or hardware.'],

@@ -3,7 +3,7 @@
 return [
     'eyebrow' => 'TAILORED SOLUTIONS',
     'title' => 'What can I build with you?',
-    'intro' => 'I do not start from a specific technology. I first understand the process, the people using it and the outcome you need; then I design a solution that makes sense for that context.',
+    'intro' => 'I do not start from a specific technology. I first understand the process, the people using it and the outcome you need; then I design a solution that makes sense for that context. I work remotely with teams and clients worldwide — based in Mexico, in US time zones.',
     'cards' => [
         [
             'label' => 'WEB · SAAS',

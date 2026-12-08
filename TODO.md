@@ -15,6 +15,14 @@ Jira es la fuente de verdad para IDs y estados. Este archivo mantiene la direcci
 
 ## En ejecución
 
+- [ ] AL-30 — Global SEO: position alecz.dev for remote Laravel and Flutter work worldwide.
+  - [x] English-first SEO copy: title, meta description, H1 role, hero, services and profile as Remote Laravel & Flutter Product Developer (Spanish equivalent kept; `/` stays Spanish, `/en` English).
+  - [x] Two paths on home: Hire me (remote role) and Start a project (freelance), both leading to the existing contact channels (WhatsApp, email, assistant).
+  - [x] Schema.org Person: remote job title, `sameAs` LinkedIn + GitHub (JSON-LD only — no visible profile or repository links on the site), `homeLocation` Mexico, `seeks` remote role + freelance project.
+  - [ ] Google Search Console (Alecz, after deploy): add the property `https://alecz.dev`, verify ownership with the method Search Console offers (HTML file or DNS record — no verification code is stored in this repo), submit the sitemap `https://alecz.dev/sitemap.xml`, request indexing of `/` and `/en`, then check Pages / Coverage and Performance after a few days. `robots.txt` already allows crawling in production and `sitemap.xml` already lists home + case studies ES/EN.
+  - [ ] Deploy the branch to production (cPanel package, AL-27 route) and smoke-test the live site.
+  - [ ] CV decision pending: `CV_AlejandroRueda.pdf` is NOT published yet; default-language decision pending (keep `/` Spanish for now).
+
 - [ ] AL-27 — Production readiness para cPanel sin SSH.
   - [x] Infraestructura confirmada: `/home/alecz`, `public_html`, PHP 8.4, SSL activo y DNS resolviendo.
   - [x] Arquitectura separada definida: `/home/alecz/alecz-app` privado + `/home/alecz/public_html` público.

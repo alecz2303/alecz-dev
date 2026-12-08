@@ -16,17 +16,18 @@ class SeoSocialTest extends TestCase
             ->assertSee('property="og:image:height" content="630"', false)
             ->assertSee('twitter:card" content="summary_large_image"', false)
             ->assertSee('twitter:image', false)
-            ->assertSee('Alecz — Software Developer · Product Builder. Portafolio de productos digitales reales.')
+            ->assertSee('Alecz — Desarrollador Remoto de Producto con Laravel y Flutter. Portafolio de productos digitales reales.')
             ->assertSee('application/ld+json', false)
             ->assertSee('"@type":"ProfilePage"', false)
             ->assertSee('"@type":"Person"', false)
-            ->assertSee('"jobTitle":"Software Developer · Product Builder"', false)
-            ->assertDontSee('github.com/alecz2303');
+            ->assertSee('"jobTitle":"Remote Laravel & Flutter Product Developer"', false)
+            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false)
+            ->assertDontSee('href="https://github.com/alecz2303"', false);
 
         $this->get('/en')
             ->assertOk()
             ->assertSee('property="og:locale" content="en_US"', false)
-            ->assertSee('Alecz — Software Developer · Product Builder. Portfolio of real digital products.')
+            ->assertSee('Alecz — Remote Laravel & Flutter Product Developer. Portfolio of real digital products.')
             ->assertSee('"inLanguage":"en"', false)
             ->assertSee('hreflang="es"', false)
             ->assertSee('hreflang="en"', false);

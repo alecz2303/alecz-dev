@@ -8,7 +8,7 @@ class HomePageTest extends TestCase
 {
     public function test_home_page_is_available(): void
     {
-        $this->get('/')->assertOk()->assertSee('Alecz')->assertSee('Alejandro Fedle Rueda Jiménez')->assertSee('Software Developer')->assertSee('Product Builder')->assertSee('Convierto problemas reales en software que funciona.')->assertSee('Ver proyectos')->assertSee('Conocerme')->assertSee('alecz@dev:~$');
+        $this->get('/')->assertOk()->assertSee('Alecz')->assertSee('Alejandro Fedle Rueda Jiménez')->assertSee('Software Developer')->assertSee('Product Builder')->assertSee('Convierto problemas reales en software que funciona.')->assertSee('Ver proyectos')->assertSee('Contrátame')->assertSee('Iniciar un proyecto')->assertSee('alecz@dev:~$');
     }
 
     public function test_featured_projects_are_rendered(): void
@@ -26,7 +26,7 @@ class HomePageTest extends TestCase
 
     public function test_services_are_commercial_bilingual_and_backed_by_real_projects(): void
     {
-        $this->get('/')->assertOk()->assertSee('~/servicios')->assertSee('~/services')->assertSee('¿Qué puedo construir contigo?')->assertSee('Plataformas web y productos SaaS')->assertSee('Aplicaciones móviles')->assertSee('Sistemas especializados de gestión')->assertSee('Integraciones y automatización')->assertSee('Software conectado con hardware')->assertSee('Productos digitales a medida')->assertSee('DocTotal')->assertSee('Citas CRIT')->assertSee('Digital Persona SchoolBio')->assertSee('Cuéntame tu proyecto')->assertDontSee('precio desde')->assertDontSee('github.com/alecz2303');
+        $this->get('/')->assertOk()->assertSee('~/servicios')->assertSee('~/services')->assertSee('¿Qué puedo construir contigo?')->assertSee('Plataformas web y productos SaaS')->assertSee('Aplicaciones móviles')->assertSee('Sistemas especializados de gestión')->assertSee('Integraciones y automatización')->assertSee('Software conectado con hardware')->assertSee('Productos digitales a medida')->assertSee('DocTotal')->assertSee('Citas CRIT')->assertSee('Digital Persona SchoolBio')->assertSee('Cuéntame tu proyecto')->assertDontSee('precio desde');
         $this->get('/en')->assertOk()->assertSee('~/services')->assertSee('What can I build with you?')->assertSee('Web platforms and SaaS products')->assertSee('Mobile applications')->assertSee('Specialized management systems')->assertSee('Integrations and automation')->assertSee('Software connected to hardware')->assertSee('Tailored digital products')->assertSee('Tell me about your project')->assertSee('data-services-label="Explore services"', false);
     }
 
@@ -83,6 +83,6 @@ class HomePageTest extends TestCase
 
     public function test_contact_and_home_seo_are_rendered(): void
     {
-        $this->get('/')->assertOk()->assertSee('~/contact')->assertSee('¿Qué necesitas resolver?')->assertDontSee('valga la pena resolver')->assertSee('Abrir asistente')->assertSee('Asistente de Alecz')->assertSee('English')->assertDontSee('https://github.com/alecz2303')->assertSee('<meta name="description" content="Portafolio de Alejandro Fedle Rueda Jiménez', false)->assertSee('<meta property="og:title"', false)->assertSee('<link rel="canonical" href="http://localhost">', false)->assertSee('hreflang="en" href="http://localhost/en"', false);
+        $this->get('/')->assertOk()->assertSee('~/contact')->assertSee('Dos formas de trabajar conmigo')->assertDontSee('valga la pena resolver')->assertSee('Abrir asistente')->assertSee('Asistente de Alecz')->assertSee('English')->assertDontSee('href="https://github.com/alecz2303"', false)->assertSee('<meta name="description" content="Desarrollador remoto con Laravel y Flutter', false)->assertSee('<meta property="og:title"', false)->assertSee('<link rel="canonical" href="http://localhost">', false)->assertSee('hreflang="en" href="http://localhost/en"', false);
     }
 }

@@ -58,13 +58,15 @@ class ChatbotExperienceTest extends TestCase
         $this->assertStringContainsString("if (topic === 'lead')", $javascript);
     }
 
-    public function test_chatbot_does_not_publish_repository_links(): void
+    public function test_chatbot_does_not_publish_visible_repository_links(): void
     {
+        // AL-30: GitHub and LinkedIn exist only as Schema.org sameAs in
+        // JSON-LD, never as a visible link on the page.
         $response = $this->get('/')->assertOk();
 
         $response
-            ->assertDontSee('https://github.com/alecz2303', false)
-            ->assertDontSee('Ver perfil en GitHub');
+            ->assertDontSee('href="https://github.com/alecz2303"', false)
+            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false);
     }
 
     public function test_contact_channels_remain_environment_driven(): void

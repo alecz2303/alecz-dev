@@ -88,7 +88,7 @@ Las claves permanecen server-side y existe fallback local.
 - `/robots.txt` controla indexación según entorno.
 - `/sitemap.xml` incluye home y case studies ES/EN.
 - El layout centraliza title, description, canonical, Open Graph, Twitter Card, `og:locale` y `hreflang`.
-- Home ES/EN expone datos estructurados Schema.org mediante `WebSite`, `ProfilePage` y `Person`.
+- Home ES/EN expone datos estructurados Schema.org mediante `WebSite`, `ProfilePage` y `Person`. La `Person` lleva el título remoto (`Remote Laravel & Flutter Product Developer`), `sameAs` con LinkedIn y GitHub (solo JSON-LD, sin enlaces visibles en el sitio), `homeLocation` México y `seeks` para un puesto remoto y un proyecto freelance.
 - Los case studies exponen `CreativeWork` sin añadir clientes, métricas o perfiles externos no validados.
 - La imagen social oficial vive en `public/media/social/alecz-social-card.png` a 1200×630.
 - La configuración reusable del bloque social/SEO vive en `config/seo.php`.
