@@ -21,7 +21,8 @@ class SeoSocialTest extends TestCase
             ->assertSee('"@type":"ProfilePage"', false)
             ->assertSee('"@type":"Person"', false)
             ->assertSee('"jobTitle":"Desarrollador Remoto de Producto · Laravel & Flutter"', false)
-            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false)
+            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda"]', false)
+            ->assertDontSee('github.com/alecz2303', false);
             ->assertDontSee('href="https://github.com/alecz2303"', false);
 
         $this->get('/en')

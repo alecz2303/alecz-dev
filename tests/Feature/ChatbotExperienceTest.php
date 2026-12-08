@@ -60,13 +60,15 @@ class ChatbotExperienceTest extends TestCase
 
     public function test_chatbot_does_not_publish_visible_repository_links(): void
     {
-        // AL-30: GitHub and LinkedIn exist only as Schema.org sameAs in
-        // JSON-LD, never as a visible link on the page.
+        // AL-30: LinkedIn exists only as Schema.org sameAs in JSON-LD,
+        // never as a visible link on the page. GitHub was removed from
+        // sameAs 2026-12-07 at Alecz's request.
         $response = $this->get('/')->assertOk();
 
         $response
             ->assertDontSee('href="https://github.com/alecz2303"', false)
-            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false);
+            ->assertDontSee('github.com/alecz2303', false)
+            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda"]', false);
     }
 
     public function test_contact_channels_remain_environment_driven(): void

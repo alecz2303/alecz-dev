@@ -15,11 +15,11 @@ return [
         'es' => 'Desarrollador Remoto de Producto · Laravel & Flutter',
         'en' => 'Remote Laravel & Flutter Product Developer',
     ],
-    // Public identity links for Schema.org sameAs only. No visible
-    // repository or profile links are rendered anywhere on the site.
+    // Public identity link for Schema.org sameAs only. No visible
+    // profile links are rendered anywhere on the site. GitHub was
+    // removed from sameAs 2026-12-07 at Alecz's request.
     'same_as' => [
         'https://www.linkedin.com/in/aleczrueda',
-        'https://github.com/alecz2303',
     ],
     'knows_about' => [
         'Laravel',

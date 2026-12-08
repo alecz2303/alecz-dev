@@ -20,7 +20,8 @@ class GlobalSeoTest extends TestCase
             ->assertSee('Start a project with Alecz')
             ->assertSee('Two ways to work with me')
             ->assertSee('"jobTitle":"Remote Laravel & Flutter Product Developer"', false)
-            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda","https://github.com/alecz2303"]', false)
+            ->assertSee('"sameAs":["https://www.linkedin.com/in/aleczrueda"]', false)
+            ->assertDontSee('github.com/alecz2303', false)
             ->assertSee('"addressCountry":"MX"', false)
             ->assertSee('Remote Laravel / Flutter developer role')
             ->assertSee('Freelance product development project')
@@ -46,6 +47,7 @@ class GlobalSeoTest extends TestCase
             ->assertSee('Puesto remoto de desarrollo Laravel / Flutter')
             ->assertSee('Proyecto freelance de desarrollo de producto')
             ->assertSee('Trabajo a distancia con equipos y clientes de todo el mundo.')
+            ->assertDontSee('github.com/alecz2303', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false)
             ->assertDontSee('href="https://www.linkedin.com/in/aleczrueda"', false);
     }
