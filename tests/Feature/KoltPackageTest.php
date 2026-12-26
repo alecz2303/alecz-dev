@@ -36,7 +36,7 @@ class KoltPackageTest extends TestCase
         $this->get('/cotizar')
             ->assertOk()
             ->assertSee('Cuéntame tu proyecto')
-            ->assertSee('Plataforma web / SaaS')
+            ->assertSee('Sistema en línea para tu negocio')
             ->assertSee('Todavía no sé')
             ->assertSee('Revisa y envía')
             ->assertSee('name="website"', false);
@@ -44,7 +44,7 @@ class KoltPackageTest extends TestCase
         $this->get('/en/quote')
             ->assertOk()
             ->assertSee('Tell me about your project')
-            ->assertSee('Web platform / SaaS')
+            ->assertSee('An online system for your business')
             ->assertSee('Review and send');
     }
 
