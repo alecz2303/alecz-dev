@@ -92,6 +92,7 @@ document.querySelectorAll('[data-project-index]').forEach((index) => {
 document.querySelectorAll('[data-quote-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
         if (reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        if (document.querySelector('.quote-sheet-overlay')) { event.preventDefault(); return; }
         event.preventDefault();
         try {
             const overlay = document.createElement('div');
@@ -106,6 +107,27 @@ document.querySelectorAll('[data-quote-link]').forEach((link) => {
         }
     });
 });
+
+// Back-button restore (bfcache): Firefox restores the exact DOM we
+// left behind — paper sheet risen over the page, main dimmed — so
+// returning from /cotizar looked blank until something touched the
+// page. Clean the leaving state on pageshow; when the restore is
+// persisted, also settle reveals already in/above the viewport
+// instantly instead of replaying the sheet rise. Below-fold reveals
+// keep their animation. The forward sheet is untouched.
+const cleanLeavingState = (settleReveals) => {
+    document.querySelectorAll('.quote-sheet-overlay').forEach((overlay) => overlay.remove());
+    document.body.classList.remove('page-leaving');
+    document.body.style.removeProperty('overflow');
+    document.documentElement.style.removeProperty('overflow');
+    if (!settleReveals) return;
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((element) => {
+        if (element.getBoundingClientRect().top < window.innerHeight) {
+            element.classList.add('is-instant', 'is-visible');
+        }
+    });
+};
+window.addEventListener('pageshow', (event) => cleanLeavingState(event.persisted));
 
 // Multi-step quote form: one question per screen, review, draft in
 // sessionStorage only, loading state on the real submit.

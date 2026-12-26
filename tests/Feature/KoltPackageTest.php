@@ -145,6 +145,11 @@ class KoltPackageTest extends TestCase
         $this->assertStringContainsString('window.scrollY > 600', $js);
         $this->assertStringContainsString("behavior: reduceMotion ? 'auto' : 'smooth'", $js);
         $this->assertStringContainsString('scaleX(calc(1 + var(--kinetic', $css);
+        // Back-button bfcache restore must not resurrect the risen
+        // paper sheet over a dimmed page (blank screen in Firefox).
+        $this->assertStringContainsString("addEventListener('pageshow'", $js);
+        $this->assertStringContainsString('cleanLeavingState(event.persisted)', $js);
+        $this->assertStringContainsString("classList.remove('page-leaving')", $js);
         $this->assertStringNotContainsString('startViewTransition', $js);
         $this->assertStringNotContainsString('@view-transition', $css);
     }
