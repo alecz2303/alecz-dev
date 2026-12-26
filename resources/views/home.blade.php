@@ -21,18 +21,22 @@
 @php($email = config('profile.contact.email'))
 @php($home = __('ui.home'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
+@php($quoteUrl = app()->getLocale() === 'en' ? route('en.quote') : route('quote'))
+@php($showcaseSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'acadcontrol', 'urpe-gestion-clinica'])
+@php($showcaseProjects = collect($showcaseSlugs)->map(fn ($slug) => $projects->firstWhere('slug', $slug))->filter())
+@php($captureProjects = ['doctotal' => 'media/projects/doctotal/home.jpg', 'urpe-gestion-clinica' => 'media/projects/urpe/home.jpg'])
 
 <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-        <p class="hero-kicker" data-reveal><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
-        <h1 id="hero-title" data-reveal>{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
-        <p class="hero-support" data-reveal>{{ $home['hero']['support'] }}</p>
-        <div class="hero-actions" data-reveal>
+        <p class="hero-kicker intro-item" style="--intro-delay:.55s"><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
+        <h1 id="hero-title" class="intro-item" style="--intro-delay:.65s">{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
+        <p class="hero-support intro-item" style="--intro-delay:.78s">{{ $home['hero']['support'] }}</p>
+        <div class="hero-actions intro-item" style="--intro-delay:.9s">
             <a class="button button-primary button-arrow" href="#contacto">{{ $home['hero']['hire'] }}</a>
-            <a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }}</a>
+            <a class="button button-secondary" href="{{ $quoteUrl }}" data-quote-link>{{ $home['hero']['project'] }}</a>
         </div>
     </div>
-    <div class="hero-visual" aria-hidden="true" data-reveal>
+    <div class="hero-visual intro-visual" aria-hidden="true">
         <div class="hero-card hero-card-back">
             @include('partials.project-preview', ['project' => $projectsBySlug['doctotal'], 'eager' => true])
         </div>
@@ -47,19 +51,46 @@
 
 <section id="proyectos" class="section projects-section" aria-labelledby="projects-title">
     <h2 id="projects-title" class="section-label" data-reveal>{{ $home['projects']['title'] }}</h2>
-    <div class="project-grid">
-        @foreach ($selectedProjects as $project)
-            <a class="project-card" id="{{ $project['slug'] }}" href="{{ route($projectRoute, $project['slug']) }}" data-reveal aria-label="{{ $project['name'] }} — {{ $home['projects']['case_study'] }}">
-                @include('partials.project-preview', ['project' => $project])
-                <span class="project-card-copy">
-                    <span class="project-card-head">
-                        <span class="project-row-name">{{ $project['name'] }}</span>
-                        <span class="project-tag">{{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</span>
-                    </span>
-                    <span class="project-row-summary">{{ $project['summary'] }}</span>
-                    <span class="project-card-cta" aria-hidden="true">{{ $home['projects']['case_study'] }} <span class="cta-arrow">→</span></span>
-                </span>
-            </a>
+    <div class="showcase" data-showcase data-reveal>
+        <div class="showcase-tabs" role="tablist" aria-label="{{ __('ui.showcase.tabs_label') }}">
+            @foreach ($showcaseProjects as $index => $project)
+                <button type="button" role="tab" id="showcase-tab-{{ $project['slug'] }}"
+                        aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                        aria-controls="{{ $project['slug'] }}"
+                        tabindex="{{ $index === 0 ? '0' : '-1' }}"
+                        data-showcase-tab="{{ $project['slug'] }}">{{ $project['name'] }}</button>
+            @endforeach
+        </div>
+        @foreach ($showcaseProjects as $index => $project)
+            <article class="showcase-panel" role="tabpanel" id="{{ $project['slug'] }}"
+                     aria-labelledby="showcase-tab-{{ $project['slug'] }}"
+                     data-showcase-panel="{{ $project['slug'] }}" @if ($index !== 0) hidden @endif>
+                <div class="showcase-frame">
+                    @if (isset($captureProjects[$project['slug']]))
+                        <img src="{{ asset($captureProjects[$project['slug']]) }}" width="1100" height="688"
+                             alt="{{ $project['name'] }} — {{ __('ui.showcase.real_capture') }}"
+                             loading="lazy" decoding="async">
+                    @elseif ($project['slug'] === 'baseball-app')
+                        <div class="showcase-phone">
+                            <img src="{{ asset('media/projects/baseball-app/en-vivo.jpg') }}" width="560" height="841"
+                                 alt="{{ $project['name'] }} — {{ __('ui.showcase.real_screen') }}"
+                                 loading="lazy" decoding="async">
+                        </div>
+                    @else
+                        @include('partials.project-preview', ['project' => $project])
+                    @endif
+                </div>
+                <div class="showcase-copy">
+                    <p class="showcase-category">{{ $project['type'] }} · {{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</p>
+                    <h3>{{ $project['name'] }}</h3>
+                    <p class="showcase-summary">{{ $project['summary'] }}</p>
+                    <p class="showcase-caption">{{ isset($captureProjects[$project['slug']]) ? __('ui.showcase.real_capture') : ($project['slug'] === 'baseball-app' ? __('ui.showcase.real_screen') : __('ui.showcase.illustrated')) }}</p>
+                    <div class="showcase-actions">
+                        <a class="button button-primary button-arrow" href="{{ route($projectRoute, $project['slug']) }}">{{ $home['projects']['case_study'] }}</a>
+                        <a class="button button-secondary" href="{{ $quoteUrl }}" data-quote-link>{{ __('ui.showcase.want_similar') }}</a>
+                    </div>
+                </div>
+            </article>
         @endforeach
     </div>
     <h3 class="also-built-title" data-reveal>{{ $home['projects']['more'] }}</h3>
@@ -129,7 +160,8 @@
             <h3>{{ $home['contact']['project_title'] }}</h3>
             <p>{{ $home['contact']['project_text'] }}</p>
             <div class="contact-path-actions">
-                @if ($whatsapp)<a class="button button-primary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
+                <a class="button button-primary button-arrow" href="{{ $quoteUrl }}" data-quote-link>{{ $home['hero']['project'] }}</a>
+                @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
                 @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif
                 <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>
             </div>

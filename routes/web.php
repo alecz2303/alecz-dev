@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PortfolioChatController;
+use App\Http\Controllers\QuoteController;
 use Illuminate\Support\Facades\Route;
 
 $projectPage = function (string $slug, string $locale = 'es') {
@@ -41,6 +42,13 @@ Route::post('/en/chat', PortfolioChatController::class)
     ->middleware('throttle:30,1')
     ->name('en.chat');
 
+Route::get('/cotizar', fn () => app(QuoteController::class)->show('es'))->name('quote');
+Route::post('/cotizar', fn (\Illuminate\Http\Request $request) => app(QuoteController::class)->store($request, 'es'))
+    ->middleware('throttle:5,1')->name('quote.store');
+Route::get('/en/quote', fn () => app(QuoteController::class)->show('en'))->name('en.quote');
+Route::post('/en/quote', fn (\Illuminate\Http\Request $request) => app(QuoteController::class)->store($request, 'en'))
+    ->middleware('throttle:5,1')->name('en.quote.store');
+
 Route::get('/proyectos/{slug}', fn (string $slug) => $projectPage($slug, 'es'))
     ->name('projects.show');
 
@@ -60,7 +68,7 @@ Route::get('/sitemap.xml', function () {
     $spanishProjects = collect(config('portfolio.projects', []));
     $englishProjects = collect(config('portfolio_en.projects', []));
 
-    $urls = collect([route('home'), route('en.home')])
+    $urls = collect([route('home'), route('en.home'), route('quote'), route('en.quote')])
         ->merge($spanishProjects->map(fn (array $project) => route('projects.show', $project['slug'])))
         ->merge($englishProjects->map(fn (array $project) => route('en.projects.show', $project['slug'])));
 

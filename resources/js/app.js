@@ -8,16 +8,23 @@ if (navToggle && nav) {
         const isOpen = nav.classList.toggle('is-open');
         navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    const closeNav = () => {
         nav.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
-    }));
+    };
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+            closeNav();
+            navToggle.focus();
+        }
+    });
+    document.addEventListener('click', (event) => {
+        if (nav.classList.contains('is-open') && !event.target.closest('[data-site-header]')) closeNav();
+    });
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealElements = document.querySelectorAll('[data-reveal]');
-if (reduceMotion) revealElements.forEach((element) => element.classList.add('is-visible'));
-else requestAnimationFrame(() => revealElements.forEach((element) => element.classList.add('is-visible')));
+// Scroll reveals live in kolt.js (IntersectionObserver, once, staggered).
 
 const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s+#.]/g, ' ').replace(/\s+/g, ' ').trim();
 const chat = document.querySelector('[data-chat]');

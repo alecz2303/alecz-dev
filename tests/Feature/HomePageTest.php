@@ -50,9 +50,10 @@ class HomePageTest extends TestCase
             ->assertDontSee('PROBLEMA');
 
         $response->assertSee('project-visual theme-citas-crit', false)
-            ->assertSee('project-visual theme-doctotal', false)
-            ->assertSee('project-visual theme-baseball-app', false)
-            ->assertSee('project-visual theme-acadcontrol', false);
+            ->assertSee('media/projects/doctotal/home.jpg', false)
+            ->assertSee('media/projects/baseball-app/en-vivo.jpg', false)
+            ->assertSee('project-visual theme-acadcontrol', false)
+            ->assertSee('data-showcase', false);
 
         $content = $response->getContent();
         $this->assertLessThan(strpos($content, 'id="doctotal"'), strpos($content, 'id="citas-crit"'));
