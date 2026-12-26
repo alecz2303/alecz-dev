@@ -17,11 +17,11 @@ class LocalizationTest extends TestCase
             ->assertSee('About')
             ->assertSee('Two ways to work with me')
             ->assertDontSee('Talk to the assistant')
-            ->assertSee('href="http://localhost/en/quote"', false)
+            ->assertSee('href="/en/quote"', false)
             ->assertSee('>ES</a>', false)
             ->assertDontSee('Dos formas de trabajar conmigo')
-            ->assertSee('hreflang="es" href="http://localhost"', false)
-            ->assertSee('hreflang="en" href="http://localhost/en"', false)
+            ->assertSee('hreflang="es" href="https://alecz.dev"', false)
+            ->assertSee('hreflang="en" href="https://alecz.dev/en"', false)
             ->assertSee('href="#proyectos"', false)
             ->assertSee('href="#servicios"', false)
             ->assertSee('href="#sobre-mi"', false)
@@ -43,17 +43,17 @@ class LocalizationTest extends TestCase
     {
         $this->get('/proyectos/citas-crit')
             ->assertOk()
-            ->assertSee('href="http://localhost#proyectos"', false)
-            ->assertSee('href="http://localhost#servicios"', false)
-            ->assertSee('href="http://localhost#sobre-mi"', false)
-            ->assertSee('href="http://localhost#contacto"', false);
+            ->assertSee('href="/#proyectos"', false)
+            ->assertSee('href="/#servicios"', false)
+            ->assertSee('href="/#sobre-mi"', false)
+            ->assertSee('href="/#contacto"', false);
 
         $this->get('/en/projects/citas-crit')
             ->assertOk()
-            ->assertSee('href="http://localhost/en#proyectos"', false)
-            ->assertSee('href="http://localhost/en#servicios"', false)
-            ->assertSee('href="http://localhost/en#sobre-mi"', false)
-            ->assertSee('href="http://localhost/en#contacto"', false);
+            ->assertSee('href="/en#proyectos"', false)
+            ->assertSee('href="/en#servicios"', false)
+            ->assertSee('href="/en#sobre-mi"', false)
+            ->assertSee('href="/en#contacto"', false);
     }
 
     public function test_mobile_menu_has_a_solid_high_contrast_panel(): void
@@ -77,7 +77,7 @@ class LocalizationTest extends TestCase
             ->assertSee('The solution.')
             ->assertSee('What it solves.')
             ->assertSee('/en/projects/digital-persona-schoolbio')
-            ->assertSee('hreflang="es" href="http://localhost/proyectos/citas-crit"', false);
+            ->assertSee('hreflang="es" href="https://alecz.dev/proyectos/citas-crit"', false);
     }
 
     public function test_english_chat_endpoint_responds_in_english(): void
@@ -94,9 +94,9 @@ class LocalizationTest extends TestCase
     {
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee('http://localhost</loc>', false)
-            ->assertSee('http://localhost/en</loc>', false)
-            ->assertSee('http://localhost/proyectos/citas-crit</loc>', false)
-            ->assertSee('http://localhost/en/projects/citas-crit</loc>', false);
+            ->assertSee('https://alecz.dev</loc>', false)
+            ->assertSee('https://alecz.dev/en</loc>', false)
+            ->assertSee('https://alecz.dev/proyectos/citas-crit</loc>', false)
+            ->assertSee('https://alecz.dev/en/projects/citas-crit</loc>', false);
     }
 }

@@ -23,7 +23,7 @@ class ProjectCaseStudyTest extends TestCase
             ->assertSee('Cuéntame tu proyecto ↗')
             ->assertSee('sin pedir datos sensibles')
             ->assertDontSee('data-chat', false)
-            ->assertSee('href="http://localhost/cotizar"', false);
+            ->assertSee('href="/cotizar"', false);
 
         $this->get('/en/projects/doctotal')
             ->assertOk()
@@ -31,7 +31,7 @@ class ProjectCaseStudyTest extends TestCase
             ->assertSee('Tell me about your project ↗')
             ->assertSee('without asking for sensitive data')
             ->assertDontSee('data-chat', false)
-            ->assertSee('href="http://localhost/en/quote"', false);
+            ->assertSee('href="/en/quote"', false);
     }
 
     public function test_each_case_study_shows_its_mockup_prominently_and_truthfully_labeled(): void

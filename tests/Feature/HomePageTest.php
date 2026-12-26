@@ -172,12 +172,12 @@ class HomePageTest extends TestCase
             ->assertSee('/contacto.vcf', false)
             ->assertDontSee('Abrir asistente')
             ->assertDontSee('Hablar con el asistente')
-            ->assertSee('href="http://localhost/cotizar"', false)
+            ->assertSee('href="/cotizar"', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false)
             ->assertSee('<meta name="description" content="Desarrollador remoto con Laravel y Flutter', false)
             ->assertSee('<meta property="og:title"', false)
-            ->assertSee('<link rel="canonical" href="http://localhost">', false)
-            ->assertSee('hreflang="en" href="http://localhost/en"', false);
+            ->assertSee('<link rel="canonical" href="https://alecz.dev">', false)
+            ->assertSee('hreflang="en" href="https://alecz.dev/en"', false);
     }
 
     public function test_chapters_filters_menu_and_mobile_bar_are_rendered(): void
@@ -309,10 +309,10 @@ class HomePageTest extends TestCase
             ->assertSee('<b>L</b>aravel', false)
             ->assertSee('<b>A</b>pps', false)
             ->assertSee('<b>N</b>ativas y web', false)
-            ->assertSee('href="http://localhost" aria-label="Alecz, inicio"', false);
+            ->assertSee('href="/" aria-label="Alecz, inicio"', false);
         $this->get('/en')->assertOk()
             ->assertSee('<b>N</b>ative &amp; web', false)
-            ->assertSee('href="http://localhost/en" aria-label="Alecz, home"', false);
+            ->assertSee('href="/en" aria-label="Alecz, home"', false);
         $favicon = file_get_contents(public_path('favicon.svg'));
         $this->assertStringContainsString('circle', $favicon);
         $this->assertStringContainsString('#c7502b', $favicon);

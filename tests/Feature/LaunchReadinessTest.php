@@ -16,7 +16,7 @@ class LaunchReadinessTest extends TestCase
             ->assertSee('og:site_name', false)
             ->assertSee('twitter:card', false)
             ->assertDontSee('Hablar con el asistente')
-            ->assertSee('href="http://localhost/cotizar"', false)
+            ->assertSee('href="/cotizar"', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false);
     }
 
@@ -50,10 +50,10 @@ class LaunchReadinessTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
 
-        $response->assertSee(route('home'), false);
+        $response->assertSee('<loc>https://alecz.dev</loc>', false);
 
         foreach (config('portfolio.projects', []) as $project) {
-            $response->assertSee(route('projects.show', $project['slug']), false);
+            $response->assertSee('<loc>https://alecz.dev/proyectos/'.$project['slug'].'</loc>', false);
         }
     }
 

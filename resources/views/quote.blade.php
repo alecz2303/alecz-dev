@@ -9,7 +9,7 @@
 @php($isEnglish = app()->getLocale() === 'en')
 @php($quote = __('ui.quote'))
 <section class="quote-sheet" aria-labelledby="quote-title">
-    <a class="quote-back" href="{{ $isEnglish ? route('en.home') : route('home') }}">{{ $quote['back'] }}</a>
+    <a class="quote-back" href="{{ $isEnglish ? route('en.home', [], false) : route('home', [], false) }}">{{ $quote['back'] }}</a>
     <h1 id="quote-title">{{ $quote['title'] }}</h1>
     <p class="quote-intro">{{ $quote['intro'] }}</p>
 
@@ -18,10 +18,10 @@
             <span class="quote-success-check" aria-hidden="true">✓</span>
             <h2>{{ $quote['sent_title'] }}</h2>
             <p>{{ $quote['sent_text'] }}</p>
-            <a class="button button-secondary" href="{{ $isEnglish ? route('en.quote') : route('quote') }}">{{ $quote['sent_again'] }}</a>
+            <a class="button button-secondary" href="{{ $isEnglish ? route('en.quote', [], false) : route('quote', [], false) }}">{{ $quote['sent_again'] }}</a>
         </div>
     @else
-        <form class="quote-card" method="post" action="{{ $isEnglish ? route('en.quote.store') : route('quote.store') }}"
+        <form class="quote-card" method="post" action="{{ $isEnglish ? route('en.quote.store', [], false) : route('quote.store', [], false) }}"
               data-quote-form novalidate
               data-error-type="{{ $quote['errors']['type'] }}"
               data-error-goal="{{ $quote['errors']['goal'] }}"

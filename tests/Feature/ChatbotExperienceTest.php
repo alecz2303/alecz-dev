@@ -14,7 +14,7 @@ class ChatbotExperienceTest extends TestCase
             ->assertDontSee('Abrir asistente')
             ->assertDontSee('data-chat', false)
             ->assertDontSee('portfolio-chat', false)
-            ->assertSee('href="http://localhost/cotizar"', false)
+            ->assertSee('href="/cotizar"', false)
             ->assertSee('Iniciar un proyecto');
 
         $this->get('/en')
@@ -23,7 +23,7 @@ class ChatbotExperienceTest extends TestCase
             ->assertDontSee('Open assistant')
             ->assertDontSee('data-chat', false)
             ->assertDontSee('portfolio-chat', false)
-            ->assertSee('href="http://localhost/en/quote"', false)
+            ->assertSee('href="/en/quote"', false)
             ->assertSee('Start a project');
     }
 
@@ -73,6 +73,6 @@ class ChatbotExperienceTest extends TestCase
             ->assertDontSee('https://wa.me/', false)
             ->assertDontSee('mailto:', false)
             ->assertSee('puedes cotizar tu proyecto en cinco pasos')
-            ->assertSee('href="http://localhost/cotizar"', false);
+            ->assertSee('href="/cotizar"', false);
     }
 }

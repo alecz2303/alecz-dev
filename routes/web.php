@@ -57,7 +57,7 @@ Route::get('/en/projects/{slug}', fn (string $slug) => $projectPage($slug, 'en')
 
 Route::get('/robots.txt', function () {
     $lines = app()->environment('production')
-        ? ['User-agent: *', 'Allow: /', 'Sitemap: '.url('/sitemap.xml')]
+        ? ['User-agent: *', 'Allow: /', 'Sitemap: '.rtrim(config('seo.canonical_url'), '/').'/sitemap.xml']
         : ['User-agent: *', 'Disallow: /'];
 
     return response(implode("\n", $lines)."\n", 200)
@@ -68,9 +68,13 @@ Route::get('/sitemap.xml', function () {
     $spanishProjects = collect(config('portfolio.projects', []));
     $englishProjects = collect(config('portfolio_en.projects', []));
 
-    $urls = collect([route('home'), route('en.home'), route('quote'), route('en.quote')])
-        ->merge($spanishProjects->map(fn (array $project) => route('projects.show', $project['slug'])))
-        ->merge($englishProjects->map(fn (array $project) => route('en.projects.show', $project['slug'])));
+    // Sitemap URLs are pinned to the canonical production origin,
+    // never to the host serving the request (Laragon/ngrok).
+    $base = rtrim(config('seo.canonical_url'), '/');
+    $paths = collect([route('home', [], false), route('en.home', [], false), route('quote', [], false), route('en.quote', [], false)])
+        ->merge($spanishProjects->map(fn (array $project) => route('projects.show', $project['slug'], false)))
+        ->merge($englishProjects->map(fn (array $project) => route('en.projects.show', $project['slug'], false)));
+    $urls = $paths->map(fn (string $path) => $path === '/' ? $base : $base.$path);
 
     $xml = view('sitemap', compact('urls'))->render();
 

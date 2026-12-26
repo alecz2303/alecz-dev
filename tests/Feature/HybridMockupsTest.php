@@ -71,8 +71,8 @@ class HybridMockupsTest extends TestCase
             ->assertSee('media/projects/schoolbio/dashboard.jpg', false)
             ->assertSee('datos de ejemplo');
         $this->get('/sitemap.xml')->assertOk()
-            ->assertSee('http://localhost/proyectos/thomas-williams</loc>', false)
-            ->assertSee('http://localhost/en/projects/valvit-jewelry</loc>', false);
+            ->assertSee('https://alecz.dev/proyectos/thomas-williams</loc>', false)
+            ->assertSee('https://alecz.dev/en/projects/valvit-jewelry</loc>', false);
         foreach (['schoolbio/dashboard.jpg', 'thomas-williams/home.jpg', 'valvit-jewelry/home.jpg'] as $asset) {
             $path = public_path('media/projects/'.$asset);
             $this->assertFileExists($path);

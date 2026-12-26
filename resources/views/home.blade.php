@@ -18,7 +18,7 @@
 @php($email = config('profile.contact.email'))
 @php($home = __('ui.home'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
-@php($quoteUrl = app()->getLocale() === 'en' ? route('en.quote') : route('quote'))
+@php($quoteUrl = app()->getLocale() === 'en' ? route('en.quote', [], false) : route('quote', [], false))
 @php($indexSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx'])
 @php($allProjects = $projects->concat(collect($alsoBuilt)))
 @php($indexProjects = collect($indexSlugs)->map(fn ($slug) => $allProjects->firstWhere('slug', $slug))->filter())
@@ -65,7 +65,7 @@
         <ol class="project-index-list" aria-label="{{ __('ui.index.list_label') }}" data-reveal>
             @foreach ($indexProjects as $index => $project)
                 @php($meta = $indexMeta[$project['slug']])
-                @php($caseUrl = $project['slug'] === 'partyx' ? $quoteUrl : route($projectRoute, $project['slug']))
+                @php($caseUrl = $project['slug'] === 'partyx' ? $quoteUrl : route($projectRoute, $project['slug'], false))
                 <li class="project-index-row{{ $index === 0 ? ' is-active' : '' }}" data-index-row="{{ $project['slug'] }}" data-category="{{ $indexCategories[$project['slug']] }}">
                     <button type="button" class="project-index-button" data-index-button="{{ $project['slug'] }}"
                             aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
@@ -94,12 +94,12 @@
                          data-index-panel="{{ $project['slug'] }}" @if ($index !== 0) hidden @endif>
                     <div class="project-index-frame">
                         @if (isset($captureProjects[$project['slug']]))
-                            <img src="{{ asset($captureProjects[$project['slug']]) }}" width="1100" height="688"
+                            <img src="{{ '/'.ltrim($captureProjects[$project['slug']], '/') }}" width="1100" height="688"
                                  alt="{{ $meta['name'] }} — {{ $project['slug'] === 'digital-persona-schoolbio' ? __('ui.index.real_example') : __('ui.index.real_capture') }}"
                                  loading="lazy" decoding="async">
                         @elseif ($project['slug'] === 'baseball-app')
                             <div class="project-index-phone">
-                                <img src="{{ asset('media/projects/baseball-app/en-vivo.jpg') }}" width="560" height="841"
+                                <img src="/media/projects/baseball-app/en-vivo.jpg" width="560" height="841"
                                      alt="{{ $meta['name'] }} — {{ __('ui.index.real_screen') }}"
                                      loading="lazy" decoding="async">
                             </div>
@@ -114,7 +114,7 @@
                         <p class="project-index-caption">{{ $project['slug'] === 'digital-persona-schoolbio' ? __('ui.index.real_example') : (isset($captureProjects[$project['slug']]) ? __('ui.index.real_capture') : ($project['slug'] === 'baseball-app' ? __('ui.index.real_screen') : ($project['slug'] === 'acadcontrol' ? __('ui.index.recreated') : __('ui.index.illustrated')))) }}</p>
                         <div class="project-index-actions">
                             @if ($project['slug'] !== 'partyx')
-                                <a class="button button-primary button-arrow" href="{{ route($projectRoute, $project['slug']) }}">{{ $home['projects']['case_study'] }}</a>
+                                <a class="button button-primary button-arrow" href="{{ route($projectRoute, $project['slug'], false) }}">{{ $home['projects']['case_study'] }}</a>
                             @endif
                             <a class="button {{ $project['slug'] === 'partyx' ? 'button-primary button-arrow' : 'button-secondary' }}" href="{{ $quoteUrl }}" data-quote-link>{{ __('ui.index.want_similar') }}</a>
                         </div>
@@ -142,7 +142,7 @@
                         <span>{{ $services['proof'] }}</span>
                         @foreach ($service['projects'] as $slug)
                             @if ($projectsBySlug->has($slug))
-                                <a href="{{ route($projectRoute, $slug) }}">{{ $projectsBySlug[$slug]['name'] }}</a>
+                                <a href="{{ route($projectRoute, $slug, false) }}">{{ $projectsBySlug[$slug]['name'] }}</a>
                             @endif
                         @endforeach
                     </span>
@@ -176,7 +176,7 @@
             <p class="about-stack">Laravel · Flutter · C#/.NET · MySQL</p>
             <p class="about-evidence"><span>{{ $professional['evidence_title'] }}:</span> {{ implode(' · ', $professional['evidence']) }}</p>
             @if ($cvAvailable)
-                <p><a class="text-link" href="{{ asset($cvPath) }}" download>{{ $professional['cv'] }} <span aria-hidden="true">↓</span></a></p>
+                <p><a class="text-link" href="{{ '/'.ltrim($cvPath, '/') }}" download>{{ $professional['cv'] }} <span aria-hidden="true">↓</span></a></p>
             @endif
         </div>
     </div>
@@ -210,11 +210,11 @@
             </article>
         </div>
         <div class="contact-save">
-            <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr') : route('contact.qr') }}" width="112" height="112"
+            <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr', [], false) : route('contact.qr', [], false) }}" width="112" height="112"
                  alt="{{ __('ui.chapters.scan_qr') }}" loading="lazy" decoding="async">
             <div>
                 <p>{{ __('ui.chapters.scan_qr') }}</p>
-                <a class="button button-secondary" href="{{ app()->getLocale() === 'en' ? route('en.contact.vcf') : route('contact.vcf') }}" download="alejandro-rueda.vcf">{{ __('ui.chapters.save_contact') }} ↓</a>
+                <a class="button button-secondary" href="{{ app()->getLocale() === 'en' ? route('en.contact.vcf', [], false) : route('contact.vcf', [], false) }}" download="alejandro-rueda.vcf">{{ __('ui.chapters.save_contact') }} ↓</a>
                 @if ($whatsapp)<p class="contact-tel"><a href="tel:+{{ preg_replace('/\D+/', '', $whatsapp) }}">{{ config('profile.contact.whatsapp_display') }}</a></p>@endif
             </div>
         </div>

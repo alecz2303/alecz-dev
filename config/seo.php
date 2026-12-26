@@ -1,6 +1,11 @@
 <?php
 
 return [
+    // Canonical public origin for SEO metadata (canonical, og:url,
+    // hreflang, schema, sitemap). Internal links and assets stay
+    // host-relative so the site works via Laragon or an ngrok
+    // tunnel, while search engines always see production.
+    'canonical_url' => env('CANONICAL_URL', 'https://alecz.dev'),
     'social' => [
         'image' => 'media/social/alecz-social-card-v2.png',
         'width' => 1200,

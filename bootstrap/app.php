@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Behind ngrok locally and the cPanel proxy in production the
+        // real host/scheme arrive in X-Forwarded-* headers; without
+        // trusting them Laravel builds URLs for the internal vhost
+        // (alecz-dev.test) and the page loads unstyled via tunnel.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

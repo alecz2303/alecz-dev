@@ -19,22 +19,22 @@
         <div class="device-screen">
         @switch($slug)
             @case('baseball-app')
-                <img src="{{ asset('media/projects/baseball-app/en-vivo.jpg') }}" width="560" height="841"
+                <img src="/media/projects/baseball-app/en-vivo.jpg" width="560" height="841"
                      alt="{{ $isEn ? 'Real Baseball App screen: live play-by-play scoring, Tigres vs Leones' : 'Pantalla real de Baseball App: anotación jugada a jugada en vivo, Tigres vs Leones' }}"
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break
             @case('digital-persona-schoolbio')
-                <img src="{{ asset('media/projects/schoolbio/dashboard.jpg') }}" width="1100" height="688"
+                <img src="/media/projects/schoolbio/dashboard.jpg" width="1100" height="688"
                      alt="{{ $isEn ? 'Real SchoolBio dashboard with example data' : 'Panel real de SchoolBio con datos de ejemplo' }}"
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break
             @case('thomas-williams')
-                <img src="{{ asset('media/projects/thomas-williams/home.jpg') }}" width="1100" height="688"
+                <img src="/media/projects/thomas-williams/home.jpg" width="1100" height="688"
                      alt="{{ $isEn ? 'Real homepage of Thomas Williams, CPA, PLLC' : 'Página principal real de Thomas Williams, CPA, PLLC' }}"
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break
             @case('valvit-jewelry')
-                <img src="{{ asset('media/projects/valvit-jewelry/home.jpg') }}" width="1100" height="688"
+                <img src="/media/projects/valvit-jewelry/home.jpg" width="1100" height="688"
                      alt="{{ $isEn ? 'Real homepage of the Valvit Jewelry online store' : 'Página principal real de la tienda Valvit Jewelry' }}"
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break

@@ -50,7 +50,7 @@ class PortfolioChatService
                 'stack' => $project['stack'],
                 'signal' => $project['signal'],
                 'capabilities' => $project['capabilities'] ?? [],
-                'url' => route($routeName, $project['slug']),
+                'url' => route($routeName, $project['slug'], false),
             ])
             ->values()
             ->all();

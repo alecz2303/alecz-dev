@@ -15,7 +15,7 @@ class KoltPackageTest extends TestCase
             ->assertOk()
             ->assertSee('nav-pill', false)
             ->assertSee('data-quote-link', false)
-            ->assertSee('href="http://localhost/cotizar"', false)
+            ->assertSee('href="/cotizar"', false)
             ->assertSee('data-project-index', false)
             ->assertSee('project-index-list', false)
             ->assertDontSee('role="tablist"', false)
@@ -26,7 +26,7 @@ class KoltPackageTest extends TestCase
 
         $this->get('/en')
             ->assertOk()
-            ->assertSee('href="http://localhost/en/quote"', false)
+            ->assertSee('href="/en/quote"', false)
             ->assertSee('Real screenshot of the public homepage')
             ->assertSee('I want something like this');
     }
@@ -153,7 +153,7 @@ class KoltPackageTest extends TestCase
     {
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee('http://localhost/cotizar</loc>', false)
-            ->assertSee('http://localhost/en/quote</loc>', false);
+            ->assertSee('https://alecz.dev/cotizar</loc>', false)
+            ->assertSee('https://alecz.dev/en/quote</loc>', false);
     }
 }

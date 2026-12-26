@@ -14,11 +14,11 @@
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 @php($homeRoute = app()->getLocale() === 'en' ? 'en.home' : 'home')
 @php($isEnglish = app()->getLocale() === 'en')
-@php($quoteUrl = $isEnglish ? route('en.quote') : route('quote'))
+@php($quoteUrl = $isEnglish ? route('en.quote', [], false) : route('quote', [], false))
 
 <article class="case-study">
     <header class="case-hero" data-reveal>
-        <a class="case-back" href="{{ route($homeRoute) }}#proyectos">{{ $case['back'] }}</a>
+        <a class="case-back" href="{{ route($homeRoute, [], false) }}#proyectos">{{ $case['back'] }}</a>
         <div class="case-meta"><span>{{ $project['type'] }}</span><span>{{ $project['status'] }}</span></div>
         <h1>{{ $project['name'] }}</h1><p class="case-lead">{{ $project['summary'] }}</p><div class="case-signal">{{ $project['signal'] }}</div>
     </header>
@@ -43,7 +43,7 @@
             </figure>
             <aside class="case-proof" aria-label="{{ $case['proof_label'] }}"><div><p class="case-proof-label">{{ $case['proof'] }}</p><ul class="case-proof-list">@foreach (array_slice($project['capabilities'], 0, 5) as $capability)<li>{{ $capability }}</li>@endforeach</ul></div><p class="case-proof-note">{{ $case['proof_note'] }}</p></aside>
         </div>
-        @if ($galleryMedia->isNotEmpty())<div class="case-media-gallery" aria-label="{{ __('ui.case.gallery', ['project'=>$project['name']]) }}">@foreach ($galleryMedia as $item)<figure class="case-media-item"><img src="{{ asset($item['src']) }}" alt="{{ $item['alt'] ?? $project['name'] }}" loading="lazy">@if (!empty($item['caption']))<figcaption>{{ $item['caption'] }}</figcaption>@endif</figure>@endforeach</div>@endif
+        @if ($galleryMedia->isNotEmpty())<div class="case-media-gallery" aria-label="{{ __('ui.case.gallery', ['project'=>$project['name']]) }}">@foreach ($galleryMedia as $item)<figure class="case-media-item"><img src="{{ '/'.ltrim($item['src'], '/') }}" alt="{{ $item['alt'] ?? $project['name'] }}" loading="lazy">@if (!empty($item['caption']))<figcaption>{{ $item['caption'] }}</figcaption>@endif</figure>@endforeach</div>@endif
     </section>
 
     <section class="case-section case-context" aria-labelledby="context-title" data-reveal><div><h2 id="context-title">{{ $case['context'] }}</h2></div><p>{{ $project['context'] }}</p></section>
@@ -57,6 +57,6 @@
         <a class="button button-primary" href="{{ $quoteUrl }}" data-quote-link>{{ $isEnglish ? 'Tell me about your project ↗' : 'Cuéntame tu proyecto ↗' }}</a>
     </section>
 
-    <nav class="case-pagination" aria-label="{{ $case['pagination'] }}" data-reveal>@if ($previous)<a href="{{ route($projectRoute, $previous['slug']) }}"><span>{{ $case['previous'] }}</span><strong>{{ $previous['name'] }}</strong></a>@else<span></span>@endif @if ($next)<a class="case-next" href="{{ route($projectRoute, $next['slug']) }}"><span>{{ $case['next'] }}</span><strong>{{ $next['name'] }}</strong></a>@endif</nav>
+    <nav class="case-pagination" aria-label="{{ $case['pagination'] }}" data-reveal>@if ($previous)<a href="{{ route($projectRoute, $previous['slug'], false) }}"><span>{{ $case['previous'] }}</span><strong>{{ $previous['name'] }}</strong></a>@else<span></span>@endif @if ($next)<a class="case-next" href="{{ route($projectRoute, $next['slug'], false) }}"><span>{{ $case['next'] }}</span><strong>{{ $next['name'] }}</strong></a>@endif</nav>
 </article>
 @endsection
