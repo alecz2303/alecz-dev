@@ -42,7 +42,7 @@ class SeoSocialTest extends TestCase
             ->assertSee('property="og:type" content="article"', false)
             ->assertSee('/media/social/alecz-social-card-v2.png', false)
             ->assertSee('"@type":"CreativeWork"', false)
-            ->assertSee('"name":"Citas CRIT · Case Study"', false)
+            ->assertSee('"name":"Mi Agenda AR · Case Study"', false)
             ->assertSee('"author":{"@type":"Person"', false)
             ->assertSee('rel="canonical" href="http://localhost/proyectos/citas-crit"', false)
             ->assertSee('hreflang="en" href="http://localhost/en/projects/citas-crit"', false);

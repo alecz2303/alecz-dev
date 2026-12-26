@@ -11,14 +11,13 @@ class LocalizationTest extends TestCase
         $this->get('/en')
             ->assertOk()
             ->assertSee('<html lang="en">', false)
-            ->assertSee('I turn real-world problems into software that works.')
-            ->assertSee('Real work. Working products.')
-            ->assertSee('Code with business context.')
-            ->assertSee('Technology as a tool.')
-            ->assertSee('Build. Learn. Repeat.')
+            ->assertSee('I build products people')
+            ->assertSee('Selected work')
+            ->assertSee('What I can build with you')
+            ->assertSee('About')
             ->assertSee('Two ways to work with me')
             ->assertSee('Talk to the assistant')
-            ->assertSee('Español')
+            ->assertSee('>ES</a>', false)
             ->assertDontSee('Dos formas de trabajar conmigo')
             ->assertSee('hreflang="es" href="http://localhost"', false)
             ->assertSee('hreflang="en" href="http://localhost/en"', false)
@@ -60,10 +59,9 @@ class LocalizationTest extends TestCase
     {
         $css = file_get_contents(resource_path('css/localization.css'));
 
-        $this->assertStringContainsString('background: #0a0d12;', $css);
+        $this->assertStringContainsString('background: var(--surface);', $css);
         $this->assertStringContainsString('z-index: 90;', $css);
-        $this->assertStringContainsString('color: #f7f8fb;', $css);
-        $this->assertStringContainsString('backdrop-filter: none;', $css);
+        $this->assertStringContainsString('color: var(--ink);', $css);
     }
 
     public function test_english_case_study_uses_english_content_and_navigation(): void
@@ -71,7 +69,7 @@ class LocalizationTest extends TestCase
         $this->get('/en/projects/citas-crit')
             ->assertOk()
             ->assertSee('<html lang="en">', false)
-            ->assertSee('Back to ~/projects')
+            ->assertSee('← Selected work')
             ->assertSee('Published on Google Play')
             ->assertSee('The context.')
             ->assertSee('The problem.')

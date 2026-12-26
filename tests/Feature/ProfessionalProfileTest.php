@@ -10,12 +10,10 @@ class ProfessionalProfileTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('~/profile')
-            ->assertSee('PERFIL PROFESIONAL')
-            ->assertSee('Construyo producto, no solo funcionalidades.')
+            ->assertSee('Sobre mí')
             ->assertSee('Alejandro Fedle Rueda Jiménez')
             ->assertSee('Experiencia demostrada en productos reales')
-            ->assertSee('Citas CRIT')
+            ->assertSee('Mi Agenda AR')
             ->assertSee('Digital Persona SchoolBio')
             ->assertSee('Baseball App')
             ->assertSee('DocTotal')
@@ -24,25 +22,17 @@ class ProfessionalProfileTest extends TestCase
 
         $this->get('/en')
             ->assertOk()
-            ->assertSee('~/profile')
-            ->assertSee('PROFESSIONAL PROFILE')
-            ->assertSee('I build products, not just features.')
+            ->assertSee('About')
             ->assertSee('Experience demonstrated through real products');
     }
 
     public function test_cv_link_is_hidden_until_an_approved_public_file_exists(): void
     {
         config()->set('profile.cv.path', null);
-        $this->get('/')
-            ->assertOk()
-            ->assertDontSee('Descargar CV')
-            ->assertSee('El CV descargable aparecerá únicamente cuando exista un archivo público aprobado.');
+        $this->get('/')->assertOk()->assertDontSee('Descargar CV');
 
         config()->set('profile.cv.path', 'cv/not-present.pdf');
-        $this->get('/en')
-            ->assertOk()
-            ->assertDontSee('Download CV')
-            ->assertSee('The downloadable CV will appear only when an approved public file exists.');
+        $this->get('/en')->assertOk()->assertDontSee('Download CV');
     }
 
     public function test_professional_profile_is_not_injected_into_case_studies(): void
@@ -50,6 +40,6 @@ class ProfessionalProfileTest extends TestCase
         $this->get('/proyectos/citas-crit')
             ->assertOk()
             ->assertDontSee('id="perfil"', false)
-            ->assertDontSee('Construyo producto, no solo funcionalidades.');
+            ->assertDontSee('Experiencia demostrada en productos reales');
     }
 }

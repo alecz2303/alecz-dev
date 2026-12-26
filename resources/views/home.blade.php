@@ -7,49 +7,117 @@
 
 @section('content')
 @php($portfolioConfig = app()->getLocale() === 'en' ? config('portfolio_en') : config('portfolio'))
-@php($projects = $portfolioConfig['projects'] ?? [])
-@php($otherProjects = $portfolioConfig['other_projects'] ?? [])
+@php($projects = collect($portfolioConfig['projects'] ?? []))
+@php($selectedSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'acadcontrol'])
+@php($selectedProjects = collect($selectedSlugs)->map(fn ($slug) => $projects->firstWhere('slug', $slug))->filter())
+@php($otherProjects = $projects->reject(fn ($project) => in_array($project['slug'], $selectedSlugs, true)))
+@php($alsoBuilt = $portfolioConfig['other_projects'] ?? [])
 @php($services = app()->getLocale() === 'en' ? config('services_en') : config('services'))
-@php($projectsBySlug = collect($projects)->keyBy('slug'))
+@php($projectsBySlug = $projects->keyBy('slug'))
+@php($professional = config('professional_profile.'.app()->getLocale(), config('professional_profile.es')))
+@php($cvPath = trim((string) config('profile.cv.path', ''), '/'))
+@php($cvAvailable = $cvPath !== '' && is_file(public_path($cvPath)))
 @php($whatsapp = config('profile.contact.whatsapp'))
 @php($email = config('profile.contact.email'))
 @php($home = __('ui.home'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 
 <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy" data-reveal>
-        <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
-        <h1 id="hero-title">Alecz<span class="accent">.</span> <span class="sr-only">{{ $home['hero']['role'] }}</span></h1>
-        <p class="hero-name">Alejandro Fedle Rueda Jiménez</p>
-        <p class="hero-role">{{ $home['hero']['role'] }}</p>
-        <p class="hero-lead">{{ $home['hero']['lead'] }}</p>
-        <p class="hero-support">{{ $home['hero']['support'] }}</p>
-        <div class="hero-actions"><a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }} <span aria-hidden="true">↘</span></a><a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }} <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#proyectos">{{ $home['hero']['projects'] }} <span aria-hidden="true">↘</span></a></div>
+    <p class="hero-kicker" data-reveal><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
+    <h1 id="hero-title" data-reveal>{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
+    <p class="hero-support" data-reveal>{{ $home['hero']['support'] }}</p>
+    <div class="hero-actions" data-reveal>
+        <a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }}</a>
+        <a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }}</a>
     </div>
-    <div class="terminal-wrap" data-reveal data-delay="1"><div class="terminal-glow" aria-hidden="true"></div><article class="terminal" aria-label="Alecz identity terminal"><header class="terminal-bar"><div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div><span class="terminal-title">alecz — zsh</span><span class="terminal-meta">portfolio</span></header><div class="terminal-body"><p><span class="prompt">alecz@dev:~$</span> <span class="command">whoami</span></p><div class="terminal-output"><strong>Alejandro Fedle Rueda Jiménez</strong><span>AKA <b>Alecz</b></span></div><p><span class="prompt">alecz@dev:~$</span> <span class="command">cat role.txt</span></p><div class="terminal-output muted"><span>Software Developer</span><span>Product Builder</span><span>Problem Solver</span></div><p><span class="prompt">alecz@dev:~$</span> <span class="command">status</span></p><div class="terminal-output status-lines"><span><i>[ OK ]</i> Citas CRIT</span><span><i>[ OK ]</i> SchoolBio</span><span><i>[ OK ]</i> Baseball App</span><span><i>[ OK ]</i> DocTotal</span><span><i>[ .. ]</i> Building what comes next</span></div><p class="terminal-cursor"><span class="prompt">alecz@dev:~$</span> <span class="cursor" aria-hidden="true"></span></p></div></article></div>
 </section>
 
-<section id="proyectos" class="projects-section" aria-labelledby="projects-title">
-    <div class="section-heading" data-reveal><div><p class="section-path">~/projects</p><h2 id="projects-title">{{ $home['projects']['title'] }}</h2></div><p class="section-intro">{{ $home['projects']['intro'] }}</p></div>
-    <div class="projects-grid">@foreach ($projects as $project)<article class="project-card" id="{{ $project['slug'] }}" data-reveal><div class="project-topline"><span class="project-type">{{ $project['type'] }}</span><span class="project-status">{{ $project['status'] }}</span></div><h3>{{ $project['name'] }}</h3><p class="project-summary">{{ $project['summary'] }}</p><div class="project-story"><div><span>{{ $home['projects']['problem'] }}</span><p>{{ $project['problem'] }}</p></div><div><span>{{ $home['projects']['solution'] }}</span><p>{{ $project['solution'] }}</p></div></div><ul class="project-stack" aria-label="Stack · {{ $project['name'] }}">@foreach ($project['stack'] as $technology)<li>{{ $technology }}</li>@endforeach</ul><footer class="project-footer"><span class="project-signal">{{ $project['signal'] }}</span><a class="project-link" href="{{ route($projectRoute, $project['slug']) }}">{{ $home['projects']['case_study'] }}</a></footer></article>@endforeach</div>
-    @if ($otherProjects)<div class="other-projects" data-reveal><div class="other-projects-heading"><p class="section-path">~/more</p><h3>{{ $home['projects']['more'] }}</h3></div>@foreach ($otherProjects as $project)<article class="other-project-card" id="{{ $project['slug'] }}"><div><span class="project-type">{{ $project['type'] }}</span><h4>{{ $project['name'] }}</h4><p>{{ $project['summary'] }}</p></div><div class="other-project-meta"><ul class="project-stack" aria-label="Stack · {{ $project['name'] }}">@foreach ($project['stack'] as $technology)<li>{{ $technology }}</li>@endforeach</ul><span class="project-signal">{{ $project['signal'] }}</span></div></article>@endforeach</div>@endif
-</section>
-
-<section id="servicios" class="services-section" aria-labelledby="services-title">
-    <div class="section-heading" data-reveal><div><p class="section-path">~/services</p><p class="service-label">{{ $services['eyebrow'] }}</p><h2 id="services-title">{{ $services['title'] }}</h2></div><p class="section-intro">{{ $services['intro'] }}</p></div>
-    <div class="services-grid">
-        @foreach ($services['cards'] as $service)
-            <article class="service-card" data-reveal><span class="service-label">{{ $service['label'] }}</span><h3>{{ $service['title'] }}</h3><p>{{ $service['text'] }}</p><div class="service-proof"><span>{{ $services['proof'] }}</span>@foreach ($service['projects'] as $slug)@if ($projectsBySlug->has($slug))<a href="{{ route($projectRoute, $slug) }}">{{ $projectsBySlug[$slug]['name'] }}</a>@endif @endforeach</div></article>
+<section id="proyectos" class="section projects-section" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-label" data-reveal>{{ $home['projects']['title'] }}</h2>
+    <div class="project-list">
+        @foreach ($selectedProjects as $project)
+            <a class="project-row" id="{{ $project['slug'] }}" href="{{ route($projectRoute, $project['slug']) }}" data-reveal aria-label="{{ $project['name'] }} — {{ $home['projects']['case_study'] }}">
+                <span class="project-row-copy">
+                    <span class="project-row-name">{{ $project['name'] }}</span>
+                    <span class="project-row-summary">{{ $project['summary'] }}</span>
+                </span>
+                <span class="project-tag">{{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</span>
+            </a>
         @endforeach
     </div>
-    <div class="services-cta" data-reveal><div><h3>{{ $services['cta_title'] }}</h3><p>{{ $services['cta_text'] }}</p></div><button class="button button-primary" type="button" data-chat-open>{{ $services['cta_button'] }} <span aria-hidden="true">↗</span></button></div>
+    <p class="also-built" data-reveal>
+        <span>{{ $home['projects']['more'] }}</span>
+        @foreach ($otherProjects as $project)
+            <a href="{{ route($projectRoute, $project['slug']) }}">{{ $project['name'] }}</a>@if (! $loop->last || $alsoBuilt)<span aria-hidden="true">·</span>@endif
+        @endforeach
+        @foreach ($alsoBuilt as $project)
+            <span>{{ $project['name'] }}</span>@if (! $loop->last)<span aria-hidden="true">·</span>@endif
+        @endforeach
+    </p>
 </section>
 
-<section id="sobre-mi" class="about-section" aria-labelledby="about-title" data-reveal><div class="section-heading"><div><p class="section-path">~/about</p><h2 id="about-title">{{ $home['about']['title'] }}</h2></div><div class="about-copy"><p>{{ $home['about']['p1'] }}</p><p>{{ $home['about']['p2'] }}</p></div></div><div class="principles-grid">@foreach ($home['about']['principles'] as $principle)<article><span>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $principle['title'] }}</h3><p>{{ $principle['text'] }}</p></article>@endforeach</div></section>
+<section id="servicios" class="section services-section" aria-labelledby="services-title">
+    <h2 id="services-title" class="section-label" data-reveal>{{ $services['title'] }}</h2>
+    <div class="services-grid">
+        @foreach ($services['cards'] as $service)
+            <article class="service-card" data-reveal>
+                <h3>{{ $service['title'] }}</h3>
+                <p>{{ $service['text'] }}</p>
+                <p class="service-proof">
+                    <span>{{ $services['proof'] }}</span>
+                    @foreach ($service['projects'] as $slug)
+                        @if ($projectsBySlug->has($slug))
+                            <a href="{{ route($projectRoute, $slug) }}">{{ $projectsBySlug[$slug]['name'] }}</a>
+                        @endif
+                    @endforeach
+                </p>
+            </article>
+        @endforeach
+    </div>
+</section>
 
-<section id="stack" class="stack-section" aria-labelledby="stack-title" data-reveal><div class="section-heading"><div><p class="section-path">~/stack</p><h2 id="stack-title">{{ $home['stack']['title'] }}</h2></div><p class="section-intro">{{ $home['stack']['intro'] }}</p></div><div class="stack-grid">@foreach ($home['stack']['cards'] as $card)<article><span class="stack-label">{{ $card['label'] }}</span><h3>{{ $card['title'] }}</h3><p>{{ $card['text'] }}</p><ul>@foreach ($card['items'] as $item)<li>{{ $item }}</li>@endforeach</ul></article>@endforeach</div></section>
+<section id="sobre-mi" class="section about-section" aria-labelledby="about-title" data-reveal>
+    <h2 id="about-title" class="section-label">{{ $home['about']['title'] }}</h2>
+    <p class="about-lead">{{ $professional['intro'] }}</p>
+    <p class="about-copy">{{ $home['about']['p1'] }}</p>
+    <p class="about-evidence"><span>{{ $professional['evidence_title'] }}:</span> {{ implode(' · ', $professional['evidence']) }}</p>
+    @if ($cvAvailable)
+        <p><a class="text-link" href="{{ asset($cvPath) }}" download>{{ $professional['cv'] }} <span aria-hidden="true">↓</span></a></p>
+    @endif
+</section>
 
-<section id="experiencia" class="experience-section" aria-labelledby="experience-title" data-reveal><div class="section-heading"><div><p class="section-path">~/experience</p><h2 id="experience-title">{{ $home['experience']['title'] }}</h2></div><p class="section-intro">{{ $home['experience']['intro'] }}</p></div><div class="experience-list">@foreach ($home['experience']['items'] as $item)<article><span>{{ $item['label'] }}</span><h3>{{ $item['title'] }}</h3><p>{{ $item['text'] }}</p></article>@endforeach</div></section>
+<section id="contacto" class="section contact-section" aria-labelledby="contact-title" data-reveal>
+    <h2 id="contact-title" class="section-label">{{ $home['contact']['title'] }}</h2>
+    <p class="contact-intro">{{ $home['contact']['text'] }}</p>
+    <div class="contact-paths">
+        <article class="contact-path">
+            <h3>{{ $home['contact']['hire_title'] }}</h3>
+            <p>{{ $home['contact']['hire_text'] }}</p>
+            <div class="contact-path-actions">
+                @if ($email)<a class="button button-primary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif
+                @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
+                <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>
+            </div>
+        </article>
+        <article class="contact-path">
+            <h3>{{ $home['contact']['project_title'] }}</h3>
+            <p>{{ $home['contact']['project_text'] }}</p>
+            <div class="contact-path-actions">
+                @if ($whatsapp)<a class="button button-primary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
+                @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif
+                <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>
+            </div>
+        </article>
+    </div>
+    @unless ($whatsapp || $email)<p><small>{{ $home['contact']['pending'] }}</small></p>@endunless
+</section>
 
-<section id="contacto" class="contact-section" aria-labelledby="contact-title" data-reveal><p class="section-path">~/contact</p><div class="contact-grid"><div><h2 id="contact-title">{{ $home['contact']['title'] }}</h2><p>{{ $home['contact']['text'] }}</p><p class="contact-prompt"><span class="prompt">alecz@dev:~$</span> contact --hire | --project</p></div><div class="contact-paths"><article class="contact-path"><span class="service-label">~/hire</span><h3>{{ $home['contact']['hire_title'] }}</h3><p>{{ $home['contact']['hire_text'] }}</p><div class="contact-path-actions">@if ($email)<a class="button button-primary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button></div></article><article class="contact-path"><span class="service-label">~/project</span><h3>{{ $home['contact']['project_title'] }}</h3><p>{{ $home['contact']['project_text'] }}</p><div class="contact-path-actions">@if ($whatsapp)<a class="button button-primary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button></div></article></div></div>@unless ($whatsapp || $email)<p><small>{{ $home['contact']['pending'] }}</small></p>@endunless</section>
+<footer class="site-footer">
+    <p class="footer-stack"><strong>Laravel · Flutter · C#/.NET · MySQL</strong></p>
+    @if ($email)
+        <p><a href="mailto:{{ $email }}">{{ $email }}</a></p>
+    @else
+        <p>Alejandro Fedle Rueda Jiménez</p>
+    @endif
+</footer>
 @endsection

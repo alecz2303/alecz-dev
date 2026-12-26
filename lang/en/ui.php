@@ -10,51 +10,25 @@ return [
     ],
     'nav' => [
         'skip' => 'Skip to content', 'home' => 'Alecz, home', 'open' => 'Open navigation', 'label' => 'Primary navigation',
-        'projects' => '~/projects', 'about' => '~/about', 'contact' => '~/contact', 'language' => 'Español', 'language_label' => 'Switch language to Spanish',
+        'projects' => 'Work', 'services' => 'Services', 'about' => 'About', 'contact' => 'Contact', 'language' => 'ES', 'language_label' => 'Switch language to Spanish',
     ],
     'home' => [
         'hero' => [
-            'kicker' => 'Available for remote roles and freelance projects worldwide',
-            'lead' => 'I turn real-world problems into software that works.',
-            'support' => 'I design and build complete digital products: from the idea and architecture to an experience ready to be used — for remote teams and clients anywhere in the world.',
+            'kicker' => 'Available for remote work',
+            'title_lead' => 'I build products people',
+            'title_accent' => 'actually use.',
+            'support' => 'I\'m Alejandro Rueda, a Laravel & Flutter developer in Mexico, working in US time zones. I take products from idea to production — web, mobile and everything between.',
             'projects' => 'View projects', 'about' => 'About me', 'role' => 'Remote Laravel & Flutter Product Developer',
             'hire' => 'Hire me', 'project' => 'Start a project',
         ],
         'projects' => [
-            'title' => 'Real work. Working products.',
-            'intro' => 'Mobile, SaaS, biometrics, clinical software and academic platforms. Every project starts with a concrete need and turns it into a useful product for the real world.',
-            'problem' => 'PROBLEM', 'solution' => 'SOLUTION', 'case_study' => 'View case study →', 'more' => 'I have also built.',
+            'title' => 'Selected work',
+            'case_study' => 'View case study', 'more' => 'Also built:',
         ],
         'about' => [
-            'title' => 'Code with business context.',
+            'title' => 'About',
             'p1' => 'I like to understand the problem, turn it into a useful experience and build the complete product: logic, interface, data, integrations, testing and deployment.',
             'p2' => 'I have worked on mobile products, SaaS, clinical management, academic platforms and biometric systems. That variety pushes me to think beyond the framework and choose technology based on what the product actually needs.',
-            'principles' => [
-                ['title' => 'Product before code', 'text' => 'First I understand who we are building for, what they need and what outcome they are looking for.'],
-                ['title' => 'End to end', 'text' => 'I can move from architecture and backend to mobile, frontend, integrations and delivery.'],
-                ['title' => 'Iterate with discipline', 'text' => 'I work with tickets, tests, CI, PR review and small changes that can be verified.'],
-            ],
-        ],
-        'stack' => [
-            'title' => 'Technology as a tool.',
-            'intro' => 'This is not a collection of logos. It is the toolset I use to move products from an idea into production.',
-            'cards' => [
-                ['label'=>'BACKEND · WEB','title'=>'Laravel · PHP · Blade','text'=>'SaaS architecture, security, business processes, APIs, dashboards and maintainable web products.','items'=>['Laravel','PHP','Blade','JavaScript']],
-                ['label'=>'MOBILE','title'=>'Flutter · Dart','text'=>'Android apps with state, persistence, exports, monetization and external service integrations.','items'=>['Flutter','Dart','Android','IAP']],
-                ['label'=>'DESKTOP · HARDWARE','title'=>'C# · .NET · Biometrics','text'=>'Windows clients connected to biometric hardware, local repositories and remote services.','items'=>['C#','WinForms','.NET Framework','Digital Persona']],
-                ['label'=>'DATA · INTEGRATIONS','title'=>'MySQL · SQLite · APIs','text'=>'Data modeling, synchronization, Google Drive, LMS, WhatsApp and third-party services.','items'=>['MySQL','SQLite','REST APIs','Google Drive']],
-                ['label'=>'DELIVERY','title'=>'GitHub · CI · Jira','text'=>'Small branches, consolidated commits, automated tests, pull requests and traceable delivery.','items'=>['GitHub Actions','Git','Jira','PR Review']],
-            ],
-        ],
-        'experience' => [
-            'title' => 'Build. Learn. Repeat.',
-            'intro' => 'My path is best understood through the problems I have solved and the systems I have kept pushing further.',
-            'items' => [
-                ['label'=>'PRODUCTS','title'=>'From real needs to usable software','text'=>'Citas CRIT, DocTotal, URPE, AcadControl and PartyX come from concrete workflows for people and organizations, not portfolio exercises.'],
-                ['label'=>'MOBILE','title'=>'Apps with product depth','text'=>'Baseball App combines complex sports logic, statistics, PDF/Excel files, Drive backup and a Free/Pro model; Citas CRIT turns a family need into a published app.'],
-                ['label'=>'INTEGRATIONS','title'=>'Software that works with other systems','text'=>'I have connected APIs, messaging services, LMS platforms, cloud storage, payments and biometric hardware to close complete workflows.'],
-                ['label'=>'ENGINEERING','title'=>'A verifiable engineering process','text'=>'I build with GitHub, Jira, CI, tests and human PR review to preserve context, quality and traceability as the product grows.'],
-            ],
         ],
         'contact' => [
             'title' => 'Two ways to work with me',
@@ -68,7 +42,7 @@ return [
         ],
     ],
     'case' => [
-        'back' => '← Back to ~/projects', 'snapshot' => 'Product snapshot', 'proof' => 'What already exists',
+        'back' => '← Selected work', 'snapshot' => 'Product snapshot', 'proof' => 'What already exists',
         'proof_label' => 'Functional evidence for this project',
         'proof_note' => 'The visual presentation uses only real project capabilities and data. Screenshots are shown only when media is configured.',
         'visual_label' => 'Visual summary of :project based on real project information', 'gallery' => ':project gallery',

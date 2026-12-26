@@ -16,7 +16,7 @@ class ChatbotExperienceTest extends TestCase
             ->assertSee('data-chat-form', false)
             ->assertSee('data-chat-input', false)
             ->assertSee('Necesito una app para citas y pagos')
-            ->assertSee('Citas CRIT')
+            ->assertSee('Mi Agenda AR')
             ->assertSee('Digital Persona SchoolBio')
             ->assertSee('Baseball App')
             ->assertSee('DocTotal')

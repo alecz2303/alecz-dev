@@ -10,52 +10,26 @@ return [
     ],
     'nav' => [
         'skip' => 'Saltar al contenido', 'home' => 'Alecz, inicio', 'open' => 'Abrir navegación', 'label' => 'Navegación principal',
-        'projects' => '~/projects', 'about' => '~/about', 'contact' => '~/contact', 'language' => 'English', 'language_label' => 'Cambiar idioma a inglés',
+        'projects' => 'Proyectos', 'services' => 'Servicios', 'about' => 'Sobre mí', 'contact' => 'Contacto', 'language' => 'EN', 'language_label' => 'Cambiar idioma a inglés',
     ],
     'home' => [
         'hero' => [
-            'kicker' => 'Disponible para empleo remoto y proyectos freelance en todo el mundo',
-            'lead' => 'Convierto problemas reales en software que funciona.',
-            'support' => 'Diseño y desarrollo productos digitales completos: desde la idea y la arquitectura hasta una experiencia lista para usarse, para equipos remotos y clientes de cualquier parte del mundo.',
+            'kicker' => 'Disponible para trabajo remoto',
+            'title_lead' => 'Construyo productos que la gente',
+            'title_accent' => 'sí usa.',
+            'support' => 'Soy Alejandro Rueda, desarrollador Laravel y Flutter en México, en husos horarios de EE. UU. Llevo productos de la idea a producción: web, móvil y todo lo que hay en medio.',
             'projects' => 'Ver proyectos', 'about' => 'Conocerme',
             'role' => 'Desarrollador Remoto de Producto · Laravel & Flutter',
             'hire' => 'Contrátame', 'project' => 'Iniciar un proyecto',
         ],
         'projects' => [
-            'title' => 'Trabajo real. Productos en funcionamiento.',
-            'intro' => 'Mobile, SaaS, biometría, software clínico y plataformas académicas. Cada proyecto parte de una necesidad concreta y busca convertirla en un producto útil en el mundo real.',
-            'problem' => 'PROBLEMA', 'solution' => 'SOLUCIÓN', 'case_study' => 'Ver case study →', 'more' => 'También he construido.',
+            'title' => 'Proyectos selectos',
+            'case_study' => 'Ver caso', 'more' => 'También he construido:',
         ],
         'about' => [
-            'title' => 'Código con contexto de negocio.',
+            'title' => 'Sobre mí',
             'p1' => 'Me gusta entender el problema, aterrizarlo a una experiencia útil y construir el producto completo: lógica, interfaz, datos, integraciones, pruebas y despliegue.',
             'p2' => 'He trabajado en productos móviles, SaaS, gestión clínica, plataformas académicas y sistemas biométricos. Esa variedad me obliga a pensar más allá del framework y a elegir la tecnología según lo que el producto necesita.',
-            'principles' => [
-                ['title' => 'Producto antes que código', 'text' => 'Primero entiendo para quién construimos, qué necesita y qué resultado busca.'],
-                ['title' => 'Extremo a extremo', 'text' => 'Puedo moverme desde arquitectura y backend hasta mobile, frontend, integraciones y entrega.'],
-                ['title' => 'Iterar con disciplina', 'text' => 'Trabajo por tickets, pruebas, CI, revisión de PR y cambios pequeños que puedan verificarse.'],
-            ],
-        ],
-        'stack' => [
-            'title' => 'Tecnología como herramienta.',
-            'intro' => 'No es una colección de logos. Es el conjunto de herramientas que uso para llevar productos desde la idea hasta producción.',
-            'cards' => [
-                ['label'=>'BACKEND · WEB','title'=>'Laravel · PHP · Blade','text'=>'Arquitectura SaaS, seguridad, procesos de negocio, APIs, paneles y productos web mantenibles.','items'=>['Laravel','PHP','Blade','JavaScript']],
-                ['label'=>'MOBILE','title'=>'Flutter · Dart','text'=>'Apps Android con estado, persistencia, exportaciones, monetización e integración con servicios externos.','items'=>['Flutter','Dart','Android','IAP']],
-                ['label'=>'DESKTOP · HARDWARE','title'=>'C# · .NET · Biometría','text'=>'Clientes Windows conectados con hardware biométrico, repositorios locales y servicios remotos.','items'=>['C#','WinForms','.NET Framework','Digital Persona']],
-                ['label'=>'DATA · INTEGRATIONS','title'=>'MySQL · SQLite · APIs','text'=>'Modelado de datos, sincronización, Google Drive, LMS, WhatsApp y servicios de terceros.','items'=>['MySQL','SQLite','REST APIs','Google Drive']],
-                ['label'=>'DELIVERY','title'=>'GitHub · CI · Jira','text'=>'Ramas pequeñas, commits consolidados, pruebas automatizadas, pull requests y trazabilidad de trabajo.','items'=>['GitHub Actions','Git','Jira','PR Review']],
-            ],
-        ],
-        'experience' => [
-            'title' => 'Construir. Aprender. Repetir.',
-            'intro' => 'Mi trayectoria se entiende mejor por los problemas que he resuelto y los sistemas que he llevado cada vez más lejos.',
-            'items' => [
-                ['label'=>'PRODUCTS','title'=>'De necesidades reales a software utilizable','text'=>'Citas CRIT, DocTotal, URPE, AcadControl y PartyX nacen de flujos concretos de personas y organizaciones, no de ejercicios de portafolio.'],
-                ['label'=>'MOBILE','title'=>'Apps con profundidad de producto','text'=>'Baseball App combina lógica deportiva compleja, estadísticas, archivos PDF/Excel, backup en Drive y modelo Free/Pro; Citas CRIT lleva una necesidad familiar a una app publicada.'],
-                ['label'=>'INTEGRATIONS','title'=>'Software que conversa con otros sistemas','text'=>'He conectado APIs, servicios de mensajería, LMS, almacenamiento en la nube, pagos y hardware biométrico para cerrar procesos completos.'],
-                ['label'=>'ENGINEERING','title'=>'Proceso técnico verificable','text'=>'Desarrollo con GitHub, Jira, CI, pruebas y revisión humana de PR para mantener contexto, calidad y trazabilidad mientras el producto crece.'],
-            ],
         ],
         'contact' => [
             'title' => 'Dos formas de trabajar conmigo',
@@ -69,7 +43,7 @@ return [
         ],
     ],
     'case' => [
-        'back' => '← Volver a ~/projects', 'snapshot' => 'Product snapshot', 'proof' => 'Lo que ya existe',
+        'back' => '← Proyectos selectos', 'snapshot' => 'Product snapshot', 'proof' => 'Lo que ya existe',
         'proof_label' => 'Evidencia funcional del proyecto',
         'proof_note' => 'La presentación visual usa únicamente capacidades y datos reales del proyecto. Las capturas se muestran solo cuando existe media configurada.',
         'visual_label' => 'Resumen visual de :project basado en información real del proyecto', 'gallery' => 'Galería de :project',

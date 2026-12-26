@@ -3,8 +3,8 @@
 return [
     'projects' => [
         [
-            'name' => 'Citas CRIT', 'slug' => 'citas-crit', 'type' => 'Mobile App', 'status' => 'Production',
-            'summary' => 'An Android app designed to help CRIT families organize and review appointments clearly and practically.',
+            'name' => 'Mi Agenda AR', 'slug' => 'citas-crit', 'type' => 'Mobile App', 'status' => 'Production',
+            'summary' => 'Helping CRIT families organize their appointments, clearly and without stress.', 'home_tag' => 'Flutter · Android',
             'problem' => 'Appointment information can be difficult to review and organize in everyday life.',
             'solution' => 'A mobile experience focused on clarity, fast access and practical value for families.',
             'stack' => ['Flutter','Dart','Android'], 'signal' => 'Published on Google Play',
@@ -26,7 +26,7 @@ return [
         ],
         [
             'name' => 'Baseball App', 'slug' => 'baseball-app', 'type' => 'Mobile Product', 'status' => 'Product',
-            'summary' => 'An Android baseball scorekeeper with play-by-play tracking, statistics, exports and a Free/Pro experience.',
+            'summary' => 'Play-by-play baseball scorekeeping with statistics and exports.', 'home_tag' => 'Flutter · Play Store',
             'problem' => 'Recording a full game and turning every play into useful statistics often requires separate tools or manual processes.',
             'solution' => 'A Flutter app that models plate appearances, runners, innings and pitching, stores games and generates information ready to review or share.',
             'stack' => ['Flutter','Dart','Google Drive','PDF','Excel','IAP'], 'signal' => 'Cloud backup, Free/Pro, AdMob and IAP',
@@ -37,12 +37,12 @@ return [
         ],
         [
             'name' => 'DocTotal', 'slug' => 'doctotal', 'type' => 'SaaS', 'status' => 'In development',
-            'summary' => 'A SaaS platform for centralizing document and operational workflows with a maintainable, auditable Laravel architecture.',
-            'problem' => 'Fragmented processes, scattered documents and limited operational traceability.',
-            'solution' => 'A centralized product with clear workflows, security, auditing and modular growth.',
+            'summary' => 'Clinical management for doctors and clinics — agenda, patients, records and prescriptions.', 'home_tag' => 'Laravel · SaaS',
+            'problem' => 'Scheduling, patients, clinical records and prescriptions often live in separate tools.',
+            'solution' => 'One clinical platform with clear workflows for the daily operation of doctors and clinics.',
             'stack' => ['Laravel','PHP','Blade','MySQL'], 'signal' => 'Development with CI, Jira and PR review',
-            'context' => 'DocTotal is being built as a SaaS product that must grow without losing traceability. It combines document workflows, account security, subscriptions and auditing with a delivery discipline based on tickets and CI.',
-            'capabilities' => ['Structured document management','Account and security flows','Subscriptions and payments','Event auditing','Evolving multi-tenant architecture','Automated testing and CI'],
+            'context' => 'DocTotal is a clinical management platform for doctors and clinics: agenda, patients, clinical records, consultations, prescriptions and documents in one place.',
+            'capabilities' => ['Appointment scheduling','Patient management','Clinical records','Consultations and prescriptions','Clinical documents','Automated testing and CI'],
             'architecture' => ['Laravel 13 / PHP 8.4','Blade for the web interface','Relational persistence','Services and domains separated by responsibility','GitHub Actions for continuous validation','Jira + PR review for delivery traceability'],
             'media' => [],
         ],
@@ -59,7 +59,7 @@ return [
         ],
         [
             'name' => 'AcadControl', 'slug' => 'acadcontrol', 'type' => 'Academic Management', 'status' => 'Product',
-            'summary' => 'A suite for managing students, recurring fees, payments, records, receipts, notifications and online-learning integration.',
+            'summary' => 'Students, payments, records and notifications for schools, in one place.', 'home_tag' => 'PHP · MySQL',
             'problem' => 'Recurring billing, records, communication and academic platforms often live in separate tools.',
             'solution' => 'A modular ecosystem where AcadControl centralizes operations and extends them through AcadNotify and ChamiloBridge.',
             'stack' => ['PHP','MySQL','WhatsApp','Chamilo API'], 'signal' => 'Suite: AcadControl + AcadNotify + ChamiloBridge',
