@@ -97,6 +97,25 @@ class KoltPackageTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_transition_fallback_and_visible_reveal_logic_are_present(): void
+    {
+        $css = file_get_contents(resource_path('css/kolt.css'));
+        $js = file_get_contents(resource_path('js/kolt.js'));
+        // Visible sweep: 40px rise over .85s, staggered, delayed after intro.
+        $this->assertStringContainsString('translateY(40px)', $css);
+        $this->assertStringContainsString('.85s cubic-bezier', $css);
+        $this->assertStringContainsString("rootMargin: '0px 0px -14% 0px'", $js);
+        $this->assertStringContainsString('inFirstViewport ? 950 : 0', $js);
+        // Showcase crossfade restart and Firefox-safe quote sheet overlay.
+        $this->assertStringContainsString('is-entering', $css);
+        $this->assertStringContainsString('is-entering', $js);
+        $this->assertStringContainsString('quote-sheet-overlay', $css);
+        $this->assertStringContainsString('quote-sheet-overlay', $js);
+        $this->assertStringContainsString('sheet-arrive', $css);
+        $this->assertStringNotContainsString('startViewTransition', $js);
+        $this->assertStringNotContainsString('@view-transition', $css);
+    }
+
     public function test_sitemap_includes_quote_pages(): void
     {
         $this->get('/sitemap.xml')

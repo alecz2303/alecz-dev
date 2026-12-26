@@ -10,7 +10,7 @@
 @php($isPhone = in_array($slug, ['citas-crit', 'baseball-app', 'partyx'], true))
 @php($isEn = app()->getLocale() === 'en')
 <div class="project-visual theme-{{ $slug }} mockup-stage {{ $isPhone ? 'is-phone' : 'is-browser' }}{{ ($detail ?? false) ? ' mockup-detail' : '' }}">
-    <div class="device {{ $isPhone ? 'device-phone' : 'device-browser' }}" @unless(in_array($slug, ['baseball-app', 'digital-persona-schoolbio'], true)) aria-hidden="true" @endunless>
+    <div class="device {{ $isPhone ? 'device-phone' : 'device-browser' }}" @unless(in_array($slug, ['baseball-app', 'digital-persona-schoolbio', 'thomas-williams', 'valvit-jewelry'], true)) aria-hidden="true" @endunless>
         @if ($isPhone)
             <span class="device-notch" aria-hidden="true"></span>
         @else
@@ -24,8 +24,18 @@
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break
             @case('digital-persona-schoolbio')
-                <img src="{{ asset('media/projects/schoolbio/registro-biometrico.webp') }}" width="640" height="423"
-                     alt="{{ $isEn ? 'Real SchoolBio screen for student fingerprint biometric enrollment' : 'Pantalla real de SchoolBio para el registro biométrico de alumnos mediante huella digital' }}"
+                <img src="{{ asset('media/projects/schoolbio/dashboard.jpg') }}" width="1100" height="688"
+                     alt="{{ $isEn ? 'Real SchoolBio dashboard with example data' : 'Panel real de SchoolBio con datos de ejemplo' }}"
+                     loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
+                @break
+            @case('thomas-williams')
+                <img src="{{ asset('media/projects/thomas-williams/home.jpg') }}" width="1100" height="688"
+                     alt="{{ $isEn ? 'Real homepage of Thomas Williams, CPA, PLLC' : 'Página principal real de Thomas Williams, CPA, PLLC' }}"
+                     loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
+                @break
+            @case('valvit-jewelry')
+                <img src="{{ asset('media/projects/valvit-jewelry/home.jpg') }}" width="1100" height="688"
+                     alt="{{ $isEn ? 'Real homepage of the Valvit Jewelry online store' : 'Página principal real de la tienda Valvit Jewelry' }}"
                      loading="{{ ($eager ?? false) ? 'eager' : 'lazy' }}" decoding="async">
                 @break
             @case('citas-crit')
@@ -164,34 +174,75 @@
                 </svg>
                 @break
             @case('acadcontrol')
-                {{-- AcadControl: no accessible repo/screenshot was found, so this is the
-                     least faithful mockup — drawn only from its case description
-                     (alumnos, mensualidades, recibos, expedientes, notificaciones). --}}
-                <svg viewBox="0 0 640 408" role="presentation" focusable="false" preserveAspectRatio="xMidYMid slice">
-                    <rect width="640" height="408" fill="#f6f8f7"/>
-                    <rect width="140" height="400" fill="#123332"/>
-                    <text x="26" y="42" font-size="15" font-weight="800" fill="#fff">AcadControl</text>
-                    @foreach ([['Alumnos', 92, true], ['Mensualidades', 132, false], ['Recibos', 172, false], ['Expedientes', 212, false], ['Notificaciones', 252, false]] as [$label, $y, $active])
-                        @if ($active)<rect x="12" y="{{ $y - 24 }}" width="116" height="34" rx="10" fill="#ffffff" opacity=".14"/>@endif
-                        <circle cx="28" cy="{{ $y - 7 }}" r="4" fill="{{ $active ? '#5eead4' : '#7fa8a3' }}"/>
-                        <text x="42" y="{{ $y - 2 }}" font-size="12.5" font-weight="{{ $active ? '700' : '500' }}" fill="{{ $active ? '#fff' : '#b9d4d0' }}">{{ $label }}</text>
+                {{-- AcadControl academic control panel, recreated from Alecz's
+                     reference screenshot with EVERYTHING changed: generic
+                     students, round illustrative amounts, generic references,
+                     no school name. Navy top bar, Alumnos/Pagos side menu,
+                     "Qué revisar hoy", stat cards, income chart, alerts,
+                     recent payments, payment methods, top concepts. --}}
+                <svg viewBox="0 0 640 408" role="presentation" focusable="false" preserveAspectRatio="xMidYMid meet">
+                    <rect width="640" height="408" fill="#f7f8fa"/>
+                    <rect width="640" height="26" fill="#1d3557"/>
+                    <text x="14" y="17" font-size="9" font-weight="700" fill="#fff">Inicio</text>
+                    <text x="52" y="17" font-size="9" fill="#cbd5e1">Bancos</text>
+                    <text x="92" y="17" font-size="9" fill="#cbd5e1">Herramientas</text>
+                    <text x="150" y="17" font-size="9" font-weight="700" fill="#fff">Control Académico</text>
+                    <text x="566" y="17" font-size="9" fill="#cbd5e1">Admin</text>
+                    <rect y="26" width="92" height="382" fill="#fbfbfc"/>
+                    <rect x="8" y="36" width="76" height="18" rx="4" fill="#fff" stroke="#e2e8f0"/>
+                    <text x="14" y="48" font-size="8" fill="#94a3b8">Buscar</text>
+                    <text x="10" y="74" font-size="10" font-weight="800" fill="#111827">Alumnos</text>
+                    <text x="10" y="90" font-size="8.5" fill="#334155">Nuevo alumno</text>
+                    <text x="10" y="104" font-size="8.5" fill="#334155">Lista de alumnos</text>
+                    <text x="10" y="118" font-size="8.5" fill="#334155">Importar terceros</text>
+                    <text x="10" y="142" font-size="10" font-weight="800" fill="#111827">Pagos</text>
+                    <text x="10" y="158" font-size="8.5" fill="#334155">Nuevo pago</text>
+                    <text x="10" y="172" font-size="8.5" fill="#334155">Lista de pagos</text>
+                    <text x="10" y="186" font-size="8.5" fill="#334155">Vencidos</text>
+                    <text x="10" y="200" font-size="8.5" fill="#334155">Recibos</text>
+                    <text x="108" y="48" font-size="9" fill="#64748b">Control Académico</text>
+                    <rect x="108" y="58" width="516" height="46" rx="10" fill="#fff" stroke="#e5e7eb"/>
+                    <text x="124" y="80" font-size="14" font-weight="800" fill="#111827">Panel de control académico</text>
+                    <text x="124" y="95" font-size="8.5" fill="#64748b">Resumen ejecutivo del periodo · datos de ejemplo</text>
+                    <rect x="470" y="70" width="62" height="20" rx="4" fill="#fff" stroke="#d1d5db"/>
+                    <text x="478" y="83" font-size="8.5" fill="#334155">Periodo</text>
+                    <rect x="540" y="70" width="68" height="20" rx="4" fill="#7c6aae"/>
+                    <text x="574" y="83" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">APLICAR</text>
+                    <rect x="108" y="112" width="516" height="44" rx="10" fill="#fff" stroke="#e5e7eb"/>
+                    <text x="124" y="128" font-size="10" font-weight="800" fill="#111827">Qué revisar hoy</text>
+                    <rect x="124" y="134" width="238" height="16" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+                    <text x="132" y="145" font-size="8" font-weight="700" fill="#9a3412">Dar seguimiento a alumnos vencidos</text>
+                    <rect x="370" y="134" width="238" height="16" rx="5" fill="#fff7ed" stroke="#fdba74"/>
+                    <text x="378" y="145" font-size="8" font-weight="700" fill="#9a3412">Revisar expedientes incompletos</text>
+                    @foreach ([['Total alumnos','180','#2563eb',108],['Alumnos activos','172','#059669',240],['Alumnos vencidos','12','#dc2626',372],['Alumnos inactivos','8','#b45309',504]] as [$label,$num,$color,$x])
+                        <rect x="{{ $x }}" y="164" width="120" height="52" rx="9" fill="#fff" stroke="#e5e7eb"/>
+                        <rect x="{{ $x }}" y="164" width="4" height="52" rx="2" fill="{{ $color }}"/>
+                        <text x="{{ $x + 12 }}" y="182" font-size="8" fill="#475569">{{ $label }}</text>
+                        <text x="{{ $x + 12 }}" y="204" font-size="17" font-weight="800" fill="{{ $color }}">{{ $num }}</text>
                     @endforeach
-                    <text x="164" y="48" font-size="20" font-weight="800" fill="#12211f">Alumnos y pagos</text>
-                    <text x="164" y="70" font-size="12" fill="#5b6b68">Quién estudia, qué debe pagar y qué ya pagó.</text>
-                    @foreach ([['Alumnos', 164], ['Pagos del mes', 322], ['Por vencer', 480]] as [$label, $x])
-                        <rect x="{{ $x }}" y="88" width="140" height="64" rx="14" fill="#fff"/>
-                        <text x="{{ $x + 16 }}" y="114" font-size="11.5" font-weight="700" fill="#0f766e">{{ $label }}</text>
-                        <rect x="{{ $x + 16 }}" y="124" width="46" height="16" rx="6" fill="#12211f" opacity=".8"/>
+                    @foreach ([['Ingresos hoy','$4,500','#b45309',108],['Ingresos del mes','$52,000','#059669',240],['Recibos emitidos','210','#059669',372]] as [$label,$num,$color,$x])
+                        <rect x="{{ $x }}" y="224" width="120" height="52" rx="9" fill="#fff" stroke="#e5e7eb"/>
+                        <rect x="{{ $x }}" y="224" width="4" height="52" rx="2" fill="{{ $color }}"/>
+                        <text x="{{ $x + 12 }}" y="242" font-size="8" fill="#475569">{{ $label }}</text>
+                        <text x="{{ $x + 12 }}" y="264" font-size="15" font-weight="800" fill="{{ $color }}">{{ $num }}</text>
                     @endforeach
-                    <rect x="164" y="170" width="456" height="206" rx="16" fill="#fff"/>
-                    @foreach (['Alumno A', 'Alumno B', 'Alumno C', 'Alumno D'] as $i => $name)
-                        <circle cx="196" cy="{{ 204 + $i * 44 }}" r="14" fill="#ccfbf1"/>
-                        <text x="196" y="{{ 209 + $i * 44 }}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">{{ substr($name, -1) }}</text>
-                        <text x="222" y="{{ 200 + $i * 44 }}" font-size="13" font-weight="700" fill="#12211f">{{ $name }}</text>
-                        <rect x="222" y="{{ 208 + $i * 44 }}" width="120" height="9" rx="4" fill="#e2e8f0"/>
-                        <rect x="500" y="{{ 190 + $i * 44 }}" width="92" height="26" rx="13" fill="{{ $i === 2 ? '#fef3c7' : '#dcfce7' }}"/>
-                        <text x="546" y="{{ 207 + $i * 44 }}" text-anchor="middle" font-size="11" font-weight="800" fill="{{ $i === 2 ? '#b45309' : '#15803d' }}">{{ $i === 2 ? 'Por vencer' : '✓ Pagado' }}</text>
+                    <rect x="504" y="224" width="120" height="52" rx="9" fill="#fff" stroke="#e5e7eb"/>
+                    <text x="516" y="242" font-size="8" font-weight="800" fill="#111827">Alertas críticas</text>
+                    <text x="516" y="258" font-size="8" fill="#475569">Vencidos · 12</text>
+                    <text x="516" y="270" font-size="8" fill="#475569">Expedientes · 20</text>
+                    <rect x="108" y="284" width="322" height="112" rx="10" fill="#fff" stroke="#e5e7eb"/>
+                    <text x="124" y="304" font-size="10" font-weight="800" fill="#111827">Ingresos por día</text>
+                    @foreach ([18,30,64,44,22,12] as $i => $h)
+                        <rect x="{{ 140 + $i * 42 }}" y="{{ 380 - $h }}" width="20" height="{{ $h }}" rx="3" fill="#3b82f6"/>
                     @endforeach
+                    <rect x="442" y="284" width="182" height="112" rx="10" fill="#fff" stroke="#e5e7eb"/>
+                    <text x="456" y="304" font-size="10" font-weight="800" fill="#111827">Pagos recientes</text>
+                    @foreach ([['Alumno A','REF-001','$1,500'],['Alumno B','REF-002','$1,500'],['Alumno C','REF-003','$2,000']] as $i => [$name,$ref,$amt])
+                        <text x="456" y="{{ 326 + $i * 24 }}" font-size="8.5" font-weight="700" fill="#1e3a8a">{{ $ref }}</text>
+                        <text x="500" y="{{ 326 + $i * 24 }}" font-size="8.5" fill="#111827">{{ $name }}</text>
+                        <text x="612" y="{{ 326 + $i * 24 }}" text-anchor="end" font-size="8.5" font-weight="700" fill="#059669">{{ $amt }}</text>
+                    @endforeach
+                    <text x="456" y="392" font-size="8" fill="#64748b">Efectivo · Transferencia · Tarjeta</text>
                 </svg>
                 @break
             @default

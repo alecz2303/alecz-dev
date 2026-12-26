@@ -8,7 +8,7 @@
 @section('content')
 @php($configuredMedia = config('project_media.'.$project['slug'].'.'.app()->getLocale()))
 @php($media = collect($configuredMedia ?? ($project['media'] ?? [])))
-@php($heroMedia = $media->firstWhere('role', 'hero') ?? $media->first())
+@php($heroMedia = $media->firstWhere('role', 'hero'))
 @php($galleryMedia = $media->reject(fn ($item) => $heroMedia && ($item['src'] ?? null) === ($heroMedia['src'] ?? null))->values())
 @php($case = __('ui.case'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
@@ -25,16 +25,16 @@
     <section class="case-showcase" aria-labelledby="showcase-title" data-reveal>
         <h2 id="showcase-title" class="sr-only">{{ $case['snapshot'] }} · {{ $project['name'] }}</h2>
         <div class="case-showcase-shell">
-            @php($realScreenshot = in_array($project['slug'], ['baseball-app', 'digital-persona-schoolbio'], true))
+            @php($realScreenshot = in_array($project['slug'], ['baseball-app', 'thomas-williams', 'valvit-jewelry'], true))
             <figure class="case-visual is-mockup">
                 @include('partials.project-preview', ['project' => $project, 'eager' => true, 'detail' => true])
                 <figcaption>
-                    @if ($project['slug'] === 'digital-persona-schoolbio' && !empty($heroMedia['caption']))
-                        {{ $heroMedia['caption'] }}
+                    @if ($project['slug'] === 'digital-persona-schoolbio')
+                        {{ $isEnglish ? 'Real SchoolBio dashboard screenshot with example data; school name and account email replaced.' : 'Captura real del panel de SchoolBio con datos de ejemplo; nombre de escuela y correo de la cuenta reemplazados.' }}
                     @elseif ($realScreenshot)
                         {{ $isEnglish ? 'Real product screen shown inside a device frame.' : 'Pantalla real del producto dentro de un marco de dispositivo.' }}
                     @elseif ($project['slug'] === 'acadcontrol')
-                        {{ $isEnglish ? 'Illustrated interface drawn from the case description, with generic data; it is not a runtime screenshot.' : 'Interfaz ilustrada a partir de la descripción del caso, con datos genéricos; no es una captura de la aplicación en ejecución.' }}
+                        {{ $isEnglish ? 'Recreated illustrated interface with example data; it is not a runtime screenshot.' : 'Interfaz ilustrada recreada con datos de ejemplo; no es una captura de la aplicación en ejecución.' }}
                     @else
                         {{ $isEnglish ? 'Illustrated interface mirroring the real product layout and colours, with generic data; it is not a runtime screenshot.' : 'Interfaz ilustrada que reproduce la estructura y los colores reales del producto, con datos genéricos; no es una captura de la aplicación en ejecución.' }}
                     @endif

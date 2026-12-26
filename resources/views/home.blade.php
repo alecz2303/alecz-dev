@@ -22,9 +22,9 @@
 @php($home = __('ui.home'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 @php($quoteUrl = app()->getLocale() === 'en' ? route('en.quote') : route('quote'))
-@php($showcaseSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'acadcontrol', 'urpe-gestion-clinica'])
+@php($showcaseSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry'])
 @php($showcaseProjects = collect($showcaseSlugs)->map(fn ($slug) => $projects->firstWhere('slug', $slug))->filter())
-@php($captureProjects = ['doctotal' => 'media/projects/doctotal/home.jpg', 'urpe-gestion-clinica' => 'media/projects/urpe/home.jpg'])
+@php($captureProjects = ['doctotal' => 'media/projects/doctotal/home.jpg', 'urpe-gestion-clinica' => 'media/projects/urpe/home.jpg', 'digital-persona-schoolbio' => 'media/projects/schoolbio/dashboard.jpg', 'thomas-williams' => 'media/projects/thomas-williams/home.jpg', 'valvit-jewelry' => 'media/projects/valvit-jewelry/home.jpg'])
 
 <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
@@ -62,7 +62,7 @@
             @endforeach
         </div>
         @foreach ($showcaseProjects as $index => $project)
-            <article class="showcase-panel" role="tabpanel" id="{{ $project['slug'] }}"
+            <article class="showcase-panel{{ $index === 0 ? ' is-entering' : '' }}" role="tabpanel" id="{{ $project['slug'] }}"
                      aria-labelledby="showcase-tab-{{ $project['slug'] }}"
                      data-showcase-panel="{{ $project['slug'] }}" @if ($index !== 0) hidden @endif>
                 <div class="showcase-frame">
@@ -84,7 +84,7 @@
                     <p class="showcase-category">{{ $project['type'] }} · {{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</p>
                     <h3>{{ $project['name'] }}</h3>
                     <p class="showcase-summary">{{ $project['summary'] }}</p>
-                    <p class="showcase-caption">{{ isset($captureProjects[$project['slug']]) ? __('ui.showcase.real_capture') : ($project['slug'] === 'baseball-app' ? __('ui.showcase.real_screen') : __('ui.showcase.illustrated')) }}</p>
+                    <p class="showcase-caption">{{ $project['slug'] === 'digital-persona-schoolbio' ? __('ui.showcase.real_example') : (isset($captureProjects[$project['slug']]) ? __('ui.showcase.real_capture') : ($project['slug'] === 'baseball-app' ? __('ui.showcase.real_screen') : ($project['slug'] === 'acadcontrol' ? __('ui.showcase.recreated') : __('ui.showcase.illustrated')))) }}</p>
                     <div class="showcase-actions">
                         <a class="button button-primary button-arrow" href="{{ route($projectRoute, $project['slug']) }}">{{ $home['projects']['case_study'] }}</a>
                         <a class="button button-secondary" href="{{ $quoteUrl }}" data-quote-link>{{ __('ui.showcase.want_similar') }}</a>

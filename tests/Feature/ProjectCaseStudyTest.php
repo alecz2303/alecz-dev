@@ -9,7 +9,7 @@ class ProjectCaseStudyTest extends TestCase
     public function test_each_featured_project_has_a_case_study_page(): void
     {
         $projects = config('portfolio.projects', []);
-        $this->assertCount(6, $projects);
+        $this->assertCount(8, $projects);
         foreach ($projects as $project) {
             $this->get(route('projects.show', $project['slug']))->assertOk()->assertSee($project['name'])->assertSee($project['summary'])->assertSee('Lo que ya existe')->assertSee('El contexto.')->assertSee('El problema.')->assertSee('La solución.')->assertSee('Qué resuelve.')->assertSee('Cómo está construido.')->assertSee('Stack.')->assertSee('<title>'.$project['name'].' · Case Study · Alecz</title>', false);
         }
@@ -36,7 +36,7 @@ class ProjectCaseStudyTest extends TestCase
     {
         $markers = [
             'citas-crit' => ['device device-phone', 'Cargar nueva agenda PDF'],
-            'digital-persona-schoolbio' => ['device device-browser', 'media/projects/schoolbio/registro-biometrico.webp'],
+            'digital-persona-schoolbio' => ['device device-browser', 'media/projects/schoolbio/dashboard.jpg'],
             'baseball-app' => ['device device-phone', 'media/projects/baseball-app/en-vivo.jpg'],
             'doctotal' => ['device device-browser', 'SIGUIENTE CITA'],
             'urpe-gestion-clinica' => ['device device-browser', 'Hoy en URPE'],
@@ -70,7 +70,9 @@ class ProjectCaseStudyTest extends TestCase
         $this->assertSame('CODE-DERIVED PREVIEW', $audit['baseball-app']['classification']);
         $this->assertSame('CODE-DERIVED PREVIEW', $audit['doctotal']['classification']);
         $this->assertSame('CODE-DERIVED PREVIEW', $audit['urpe-gestion-clinica']['classification']);
-        $this->assertSame('NO PUBLIC VISUAL', $audit['acadcontrol']['classification']);
+        $this->assertSame('RECREATED PREVIEW', $audit['acadcontrol']['classification']);
+        $this->assertSame('REAL PUBLIC HOMEPAGE', $audit['thomas-williams']['classification']);
+        $this->assertSame('REAL PUBLIC HOMEPAGE', $audit['valvit-jewelry']['classification']);
         $this->assertNotEmpty(config('project_media.digital-persona-schoolbio.es'));
     }
 
@@ -80,13 +82,13 @@ class ProjectCaseStudyTest extends TestCase
         $this->get('/en/projects/digital-persona-schoolbio')->assertOk()->assertSee('media/projects/schoolbio/registro-biometrico.webp')->assertSee('Real SchoolBio biometric enrollment');
     }
 
-    public function test_acadcontrol_mockup_is_labeled_as_drawn_from_case_description(): void
+    public function test_acadcontrol_mockup_is_labeled_as_recreated_with_example_data(): void
     {
         $this->get('/proyectos/acadcontrol')->assertOk()
             ->assertSee('Alumno A')
-            ->assertSee('Interfaz ilustrada a partir de la descripción del caso');
+            ->assertSee('Interfaz ilustrada recreada con datos de ejemplo');
         $this->get('/en/projects/acadcontrol')->assertOk()
-            ->assertSee('Illustrated interface drawn from the case description');
+            ->assertSee('Recreated illustrated interface with example data');
     }
 
     public function test_baseball_case_study_describes_product_depth(): void

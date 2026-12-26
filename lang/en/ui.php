@@ -47,6 +47,8 @@ return [
         'real_capture' => 'Real screenshot of the public homepage',
         'real_screen' => 'Real product screen',
         'illustrated' => 'Illustrated interface based on the real product',
+        'real_example' => 'Real screenshot with example data',
+        'recreated' => 'Recreated illustrated interface, example data',
         'want_similar' => 'I want something like this',
         'tabs_label' => 'Featured projects',
     ],

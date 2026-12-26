@@ -30,7 +30,19 @@ return [
         'en' => ['label' => 'Preview based on the real interface', 'title' => 'Today in URPE', 'subtitle' => 'Clinical operations with indicators, sessions and schedule.', 'items' => ["Today's appointments", 'Active patients', 'Active therapists', 'Clinical schedule']],
     ],
     'acadcontrol' => [
-        'classification' => 'NO PUBLIC VISUAL',
-        'source' => 'No repository with sufficiently verifiable UI was found in the connected GitHub account during AL-19.',
+        'classification' => 'RECREATED PREVIEW',
+        'source' => 'Reference screenshot shared by Alecz 2026-12-26; recreated with all names, amounts and references changed to example data.',
+    ],
+    'digital-persona-schoolbio' => [
+        'classification' => 'REAL SCREENSHOT, EXAMPLE DATA',
+        'source' => 'Dashboard screenshot shared by Alecz 2026-12-26; invented student data, school name and account email replaced before publishing.',
+    ],
+    'thomas-williams' => [
+        'classification' => 'REAL PUBLIC HOMEPAGE',
+        'source' => 'tomwilliamscpa.com public homepage, captured 2026-12-26.',
+    ],
+    'valvit-jewelry' => [
+        'classification' => 'REAL PUBLIC HOMEPAGE',
+        'source' => 'valvitjewelry.com public homepage, captured 2026-12-26.',
     ],
 ];

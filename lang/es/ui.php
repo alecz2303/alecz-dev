@@ -48,6 +48,8 @@ return [
         'real_capture' => 'Captura real de la página pública',
         'real_screen' => 'Pantalla real del producto',
         'illustrated' => 'Interfaz ilustrada a partir del producto real',
+        'real_example' => 'Captura real con datos de ejemplo',
+        'recreated' => 'Interfaz ilustrada recreada, datos de ejemplo',
         'want_similar' => 'Quiero algo así',
         'tabs_label' => 'Proyectos destacados',
     ],

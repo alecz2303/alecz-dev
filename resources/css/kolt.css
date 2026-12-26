@@ -3,7 +3,9 @@
    with real captures, quote sheet + multi-step form.
    Content is visible without JS; motion turns off with reduced motion. */
 
-@view-transition { navigation: auto; }
+/* Cross-document View Transitions were removed: Firefox did not show
+   the sweep, so the quote sheet uses a JS/CSS overlay fallback below
+   that works in every browser while keeping the real link. */
 
 /* ---------- Floating pill menu ---------- */
 .site-header {
@@ -72,11 +74,12 @@ main { padding-top: 6.2rem; }
 [data-reveal] { opacity: 1; transform: none; }
 .js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .6s ease-out, transform .6s ease-out;
+    transform: translateY(40px);
+    transition: opacity .85s cubic-bezier(.22, .8, .3, 1), transform .85s cubic-bezier(.22, .8, .3, 1);
+    will-change: opacity, transform;
     transition-delay: var(--reveal-delay, 0ms);
 }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; will-change: auto; }
 
 /* ---------- Featured showcase with real captures ---------- */
 .showcase-tabs {
@@ -102,10 +105,10 @@ main { padding-top: 6.2rem; }
     border-color: var(--accent);
     color: var(--paper);
 }
-.showcase-panel { animation: showcase-in .45s ease both; }
+.showcase-panel.is-entering { animation: showcase-in .65s cubic-bezier(.22, .8, .3, 1) both; }
 .showcase-panel[hidden] { display: none; }
 @keyframes showcase-in {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(26px); }
     to { opacity: 1; transform: none; }
 }
 .showcase-frame {
@@ -159,21 +162,35 @@ main { padding-top: 6.2rem; }
 
 /* ---------- Quote sheet transition ---------- */
 .quote-sheet {
-    view-transition-name: quote-sheet;
     max-width: 46rem;
     margin: 0 auto;
     padding-bottom: 4rem;
 }
-::view-transition-old(root) { animation: sheet-old .55s ease both; }
-::view-transition-new(quote-sheet) { animation: sheet-new .6s cubic-bezier(.22, .8, .3, 1) both; }
-@keyframes sheet-old {
-    to { opacity: .35; transform: scale(.985); }
+/* Arrival sweep on the quote page itself (works in Firefox too). */
+.js .quote-sheet { animation: sheet-arrive .7s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes sheet-arrive {
+    from { opacity: 0; transform: translateY(56px); }
+    to { opacity: 1; transform: none; }
 }
-@keyframes sheet-new {
-    from { transform: translateY(72px); opacity: .4; border-radius: 28px 28px 0 0; }
-    to { transform: none; opacity: 1; }
+/* JS overlay fallback: a paper sheet rises over the current page
+   before navigating to the real /cotizar link. */
+.quote-sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: var(--paper);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -24px 64px rgba(26, 24, 21, .18);
+    transform: translateY(102%);
+    transition: transform .68s cubic-bezier(.22, .8, .3, 1);
+    pointer-events: none;
 }
-body.page-leaving main { opacity: .35; transform: scale(.985); transition: opacity .28s ease, transform .28s ease; }
+.quote-sheet-overlay.is-rising { transform: translateY(0); }
+body.page-leaving main {
+    opacity: .35;
+    transform: scale(.98);
+    transition: opacity .68s ease, transform .68s ease;
+}
 
 /* ---------- Quote form ---------- */
 .quote-back { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
@@ -392,9 +409,10 @@ body.page-leaving main { opacity: .35; transform: scale(.985); transition: opaci
 
 @media (prefers-reduced-motion: reduce) {
     .js .intro-visual, .js .intro-item, .js .site-header,
-    .showcase-panel, .site-nav.is-open { animation: none; }
+    .showcase-panel.is-entering, .site-nav.is-open { animation: none; }
     .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-    ::view-transition-old(root), ::view-transition-new(quote-sheet) { animation: none; }
+    .js .quote-sheet { animation: none; }
+    .quote-sheet-overlay { transition: none; }
     .nav-pill, .nav-quote, .showcase-tabs [role="tab"],
     .quote-option, .quote-option-check, .quote-progress-bar { transition: none; }
 }

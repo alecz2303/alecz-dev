@@ -21,11 +21,14 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
             if (!entry.isIntersecting) return;
             const siblings = [...entry.target.parentElement.querySelectorAll(':scope > [data-reveal]')];
             const index = Math.max(0, siblings.indexOf(entry.target));
-            entry.target.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 100}ms`);
+            const inFirstViewport = window.scrollY < 10
+                && entry.boundingClientRect.top < window.innerHeight;
+            const delay = (inFirstViewport ? 950 : 0) + Math.min(index, 5) * 130;
+            entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
         });
-    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -14% 0px' });
     revealElements.forEach((element) => observer.observe(element));
 }
 
@@ -40,7 +43,13 @@ document.querySelectorAll('[data-showcase]').forEach((showcase) => {
             other.tabIndex = active ? 0 : -1;
         });
         panels.forEach((panel) => {
-            panel.hidden = panel.dataset.showcasePanel !== tab.dataset.showcaseTab;
+            const active = panel.dataset.showcasePanel === tab.dataset.showcaseTab;
+            panel.hidden = !active;
+            panel.classList.remove('is-entering');
+            if (active && !reduceMotion) {
+                void panel.offsetWidth; // restart the crossfade/rise
+                panel.classList.add('is-entering');
+            }
         });
         if (focus) tab.focus();
     };
@@ -57,15 +66,27 @@ document.querySelectorAll('[data-showcase]').forEach((showcase) => {
     });
 });
 
-// Quote sheet: real link, View Transitions where supported; otherwise
-// a brief dim-and-recede before navigating. Reduced motion cuts direct.
+// Quote sheet: real link intact for SEO/no-JS/back button. On click a
+// paper sheet rises from below over the current page (~680 ms) while it
+// dims and recedes, then we navigate. This JS/CSS fallback is used in
+// every browser because cross-document View Transitions did not show
+// the sweep in Firefox. Reduced motion cuts direct; any failure still
+// navigates normally.
 document.querySelectorAll('[data-quote-link]').forEach((link) => {
     link.addEventListener('click', (event) => {
         if (reduceMotion || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        if (document.startViewTransition) return; // CSS @view-transition handles it.
         event.preventDefault();
-        document.body.classList.add('page-leaving');
-        window.setTimeout(() => { window.location.href = link.href; }, 260);
+        try {
+            const overlay = document.createElement('div');
+            overlay.className = 'quote-sheet-overlay';
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(overlay);
+            document.body.classList.add('page-leaving');
+            requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('is-rising')));
+            window.setTimeout(() => { window.location.href = link.href; }, 690);
+        } catch {
+            window.location.href = link.href;
+        }
     });
 });
 
