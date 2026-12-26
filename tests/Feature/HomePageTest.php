@@ -55,9 +55,9 @@ class HomePageTest extends TestCase
             ->assertSee('project-visual theme-acadcontrol', false);
 
         $content = $response->getContent();
-        $this->assertLessThan(strpos($content, 'DocTotal'), strpos($content, 'Mi Agenda AR'));
-        $this->assertLessThan(strpos($content, 'Baseball App'), strpos($content, 'DocTotal'));
-        $this->assertLessThan(strpos($content, 'AcadControl'), strpos($content, 'Baseball App'));
+        $this->assertLessThan(strpos($content, 'id="doctotal"'), strpos($content, 'id="citas-crit"'));
+        $this->assertLessThan(strpos($content, 'id="baseball-app"'), strpos($content, 'id="doctotal"'));
+        $this->assertLessThan(strpos($content, 'id="acadcontrol"'), strpos($content, 'id="baseball-app"'));
     }
 
     public function test_secondary_projects_remain_linked_below_selected_work(): void

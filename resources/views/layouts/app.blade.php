@@ -85,7 +85,7 @@
     <link rel="alternate" hreflang="es" href="{{ $spanishUrl }}"><link rel="alternate" hreflang="en" href="{{ $englishUrl }}"><link rel="alternate" hreflang="x-default" href="{{ $spanishUrl }}"><link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml"><meta name="theme-color" content="#faf8f4">
     <script type="application/ld+json">@json($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)</script>
     <title>@yield('title', 'Alecz · Remote Laravel & Flutter Product Developer')</title>
-    @vite(['resources/css/app.css','resources/css/projects.css','resources/css/services.css','resources/css/chatbot.css','resources/css/case-media.css','resources/css/localization.css','resources/css/microinteractions.css','resources/js/app.js','resources/js/services.js','resources/js/contact-handoff.js','resources/js/microinteractions.js'])
+    @vite(['resources/css/app.css','resources/css/projects.css','resources/css/services.css','resources/css/chatbot.css','resources/css/case-media.css','resources/css/localization.css','resources/css/microinteractions.css','resources/css/mockups.css','resources/js/app.js','resources/js/services.js','resources/js/contact-handoff.js','resources/js/microinteractions.js'])
 </head>
 <body>
 <a class="skip-link" href="#contenido">{{ __('ui.nav.skip') }}</a>

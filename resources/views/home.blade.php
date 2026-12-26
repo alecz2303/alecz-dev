@@ -34,13 +34,13 @@
     </div>
     <div class="hero-visual" aria-hidden="true" data-reveal>
         <div class="hero-card hero-card-back">
-            @include('partials.project-preview', ['project' => $projectsBySlug['doctotal']])
+            @include('partials.project-preview', ['project' => $projectsBySlug['doctotal'], 'eager' => true])
         </div>
         <div class="hero-card hero-card-front">
-            @include('partials.project-preview', ['project' => $projectsBySlug['citas-crit']])
+            @include('partials.project-preview', ['project' => $projectsBySlug['citas-crit'], 'eager' => true])
         </div>
         <div class="hero-card hero-card-side">
-            @include('partials.project-preview', ['project' => $projectsBySlug['baseball-app']])
+            @include('partials.project-preview', ['project' => $projectsBySlug['baseball-app'], 'eager' => true])
         </div>
     </div>
 </section>

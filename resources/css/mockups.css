@@ -1,0 +1,110 @@
+/* Hybrid product mockups: real screenshot or faithful illustrated UI
+   inside a sober device frame. Terracotta-on-paper governs stage + frame;
+   inside the screen each product keeps its own colours. */
+
+.mockup-stage {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 82% 12%, rgba(199, 80, 43, .10), transparent 46%),
+        linear-gradient(160deg, #f6e3d9 0%, var(--tag) 58%, #efe6d8 100%);
+}
+
+.device {
+    position: relative;
+    flex: none;
+    background: #1a1815;
+    box-shadow: 0 24px 44px rgba(26, 24, 21, .22);
+    transition: transform .35s ease;
+}
+
+.device-screen {
+    overflow: hidden;
+    background: #fffdf9;
+    height: 100%;
+}
+
+.device-screen img,
+.device-screen svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f8f5ee;
+    object-position: top center;
+}
+
+/* Phone: Mi Agenda AR, Baseball App, PartyX */
+.device-phone {
+    height: 128%;
+    aspect-ratio: 9.4 / 18.6;
+    margin-top: 4.5%;
+    padding: 2.2% 2.2% 0;
+    border-radius: 2rem 2rem 0 0;
+}
+
+.device-phone .device-screen { border-radius: 1.55rem 1.55rem 0 0; }
+
+.device-notch {
+    position: absolute;
+    top: 3.4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34%;
+    height: 2.6%;
+    border-radius: 999px;
+    background: #1a1815;
+    z-index: 2;
+}
+
+/* Browser / desktop window: DocTotal, AcadControl, URPE, SchoolBio */
+.device-browser {
+    width: 88%;
+    aspect-ratio: 640 / 438;
+    margin-top: 5%;
+    padding: 0 1.4% 1.4%;
+    border-radius: 1rem;
+    background: #e7e1d6;
+    border: 1px solid #d8cfbe;
+}
+
+.device-browser .device-screen { border-radius: .65rem; }
+
+.device-bar {
+    display: flex;
+    gap: .38rem;
+    align-items: center;
+    height: 7.5%;
+    padding: 0 .35rem;
+}
+
+.device-bar i {
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: #c9bda6;
+}
+
+.device-bar i:first-child { background: var(--accent); }
+
+/* Hero collage: mockups already carry their own stage, keep them calm. */
+.hero-card .mockup-stage { height: 100%; }
+.hero-card .device-phone { margin-top: 6%; }
+.hero-card .device-browser { margin-top: 7%; }
+
+/* Living cards: the device itself answers the hover. */
+.project-card:hover .device,
+.project-card:focus-visible .device,
+a.also-card:hover .device,
+a.also-card:focus-visible .device {
+    transform: translateY(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .device { transition: none; }
+    .project-card:hover .device,
+    .project-card:focus-visible .device,
+    a.also-card:hover .device,
+    a.also-card:focus-visible .device { transform: none; }
+}

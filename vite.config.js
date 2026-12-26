@@ -13,6 +13,7 @@ export default defineConfig({
                 'resources/css/case-media.css',
                 'resources/css/localization.css',
                 'resources/css/microinteractions.css',
+                'resources/css/mockups.css',
                 'resources/js/app.js',
                 'resources/js/services.js',
                 'resources/js/contact-handoff.js',
