@@ -75,7 +75,7 @@ return [
         'all' => 'All', 'health' => 'Health', 'education' => 'Education', 'web' => 'Web', 'apps' => 'Apps',
     ],
     'mobile' => [
-        'label' => 'Quick actions', 'quote' => 'Get a quote', 'email' => 'Email', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hi Alejandro, I saw your portfolio and I would like to talk about a project',
+        'label' => 'Quick actions', 'quote' => 'Get a quote', 'email' => 'Email', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hi Alejandro, I saw your portfolio and I would like to talk about a project', 'back_to_top' => 'Back to top',
     ],
     'chapters' => [
         'services_heading' => 'What you just saw, I can build with you.',

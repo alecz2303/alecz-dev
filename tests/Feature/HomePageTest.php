@@ -194,6 +194,8 @@ class HomePageTest extends TestCase
                 ->assertSee('href="#'.$anchor.'"', false);
         }
         $response->assertSee('data-reading-progress', false)
+            ->assertSee('data-back-to-top', false)
+            ->assertSee('aria-label="Volver arriba"', false)
             ->assertSee('mobile-action-bar', false)
             ->assertSee('>Cotizar</a>', false)
             ->assertSee('https://wa.me/529611120913?text=', false)
@@ -218,12 +220,15 @@ class HomePageTest extends TestCase
             ->assertSee('Scan to save my contact')
             ->assertSee('/en/contact.vcf', false)
             ->assertSee('/en/contact-qr.svg', false)
+            ->assertSee('aria-label="Back to top"', false)
             ->assertSee('>Get a quote</a>', false);
 
         // Mobile bar hides on the quote page so it never competes
         // with the step navigation.
-        $this->get('/cotizar')->assertOk()->assertDontSee('mobile-action-bar', false);
-        $this->get('/en/quote')->assertOk()->assertDontSee('mobile-action-bar', false);
+        $this->get('/cotizar')->assertOk()->assertDontSee('mobile-action-bar', false)
+            ->assertDontSee('data-back-to-top', false);
+        $this->get('/en/quote')->assertOk()->assertDontSee('mobile-action-bar', false)
+            ->assertDontSee('data-back-to-top', false);
         // Detail pages mark Proyectos active in the pill menu.
         $this->get('/proyectos/doctotal')->assertOk()
             ->assertSee('data-chapter-link="proyectos" class="is-active"', false);

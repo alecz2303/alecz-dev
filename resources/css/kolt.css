@@ -894,3 +894,49 @@ body.page-leaving main {
 @media (prefers-reduced-motion: reduce) {
     .brand-seal, .brand-acrostic { transition: none; }
 }
+
+/* Back to top: terracotta seal, appears after scrolling down. */
+.back-to-top {
+    position: fixed;
+    right: 1.4rem;
+    bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+    z-index: 95;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 253, 249, .55);
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(199, 80, 43, .34);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px) rotate(-6deg);
+    transition: opacity .45s ease, transform .45s ease, visibility .45s;
+}
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) rotate(-6deg);
+}
+.back-to-top:hover { transform: translateY(-3px) rotate(-6deg); }
+.back-to-top:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+@media (max-width: 767px) {
+    .back-to-top {
+        right: 1rem;
+        /* Above the Cotizar/WhatsApp thumb bar, never covering it. */
+        bottom: calc(6.1rem + env(safe-area-inset-bottom, 0px));
+        width: 48px;
+        height: 48px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+}

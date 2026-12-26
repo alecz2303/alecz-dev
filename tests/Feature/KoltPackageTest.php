@@ -138,6 +138,12 @@ class KoltPackageTest extends TestCase
         $this->assertStringContainsString('.chapter-kicker', $css);
         $this->assertStringContainsString('.mobile-action-bar', $css);
         $this->assertStringContainsString('safe-area-inset-bottom', $css);
+        // Back-to-top seal: hidden until ~600px, above the mobile bar.
+        $this->assertStringContainsString('.back-to-top.is-visible', $css);
+        $this->assertStringContainsString('bottom: calc(6.1rem + env(safe-area-inset-bottom', $css);
+        $this->assertStringContainsString('data-back-to-top', $js);
+        $this->assertStringContainsString('window.scrollY > 600', $js);
+        $this->assertStringContainsString("behavior: reduceMotion ? 'auto' : 'smooth'", $js);
         $this->assertStringContainsString('scaleX(calc(1 + var(--kinetic', $css);
         $this->assertStringNotContainsString('startViewTransition', $js);
         $this->assertStringNotContainsString('@view-transition', $css);

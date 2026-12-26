@@ -328,3 +328,20 @@ if (progressBar || heroTitle) {
     }, { passive: true });
     window.addEventListener('resize', update, { passive: true });
 }
+
+// Back to top: fades in after ~600px, smooth unless reduced motion.
+const backToTop = document.querySelector('[data-back-to-top]');
+if (backToTop) {
+    let topTicking = false;
+    const updateBackToTop = () => {
+        topTicking = false;
+        backToTop.classList.toggle('is-visible', window.scrollY > 600);
+    };
+    updateBackToTop();
+    window.addEventListener('scroll', () => {
+        if (!topTicking) { topTicking = true; requestAnimationFrame(updateBackToTop); }
+    }, { passive: true });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+}

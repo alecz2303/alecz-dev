@@ -76,7 +76,7 @@ return [
         'all' => 'Todos', 'health' => 'Salud', 'education' => 'Educación', 'web' => 'Web', 'apps' => 'Apps',
     ],
     'mobile' => [
-        'label' => 'Acciones rápidas', 'quote' => 'Cotizar', 'email' => 'Correo', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hola Alejandro, vi tu portafolio y quiero platicar de un proyecto',
+        'label' => 'Acciones rápidas', 'quote' => 'Cotizar', 'email' => 'Correo', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hola Alejandro, vi tu portafolio y quiero platicar de un proyecto', 'back_to_top' => 'Volver arriba',
     ],
     'chapters' => [
         'services_heading' => 'Eso que viste, puedo construirlo contigo.',
