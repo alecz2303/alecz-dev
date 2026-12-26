@@ -15,21 +15,23 @@ class ProjectCaseStudyTest extends TestCase
         }
     }
 
-    public function test_case_studies_offer_a_bilingual_privacy_first_next_step(): void
+    public function test_case_studies_offer_a_bilingual_quote_next_step(): void
     {
         $this->get('/proyectos/doctotal')
             ->assertOk()
             ->assertSee('¿Necesitas resolver algo parecido?')
             ->assertSee('Cuéntame tu proyecto ↗')
             ->assertSee('sin pedir datos sensibles')
-            ->assertSee('data-chat-open', false);
+            ->assertDontSee('data-chat', false)
+            ->assertSee('href="http://localhost/cotizar"', false);
 
         $this->get('/en/projects/doctotal')
             ->assertOk()
             ->assertSee('Do you need something similar?')
             ->assertSee('Tell me about your project ↗')
             ->assertSee('without asking for sensitive data')
-            ->assertSee('data-chat-open', false);
+            ->assertDontSee('data-chat', false)
+            ->assertSee('href="http://localhost/en/quote"', false);
     }
 
     public function test_each_case_study_shows_its_mockup_prominently_and_truthfully_labeled(): void

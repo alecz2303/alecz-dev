@@ -93,8 +93,7 @@ class HomePageTest extends TestCase
             ->assertSee('What I can build with you')
             ->assertSee('Web platforms &amp; SaaS', false)
             ->assertSee('Mobile apps')
-            ->assertSee('Integrations')
-            ->assertSee('data-services-label="Explore services"', false);
+            ->assertSee('Integrations');
     }
 
     public function test_no_command_dock_or_terminal_labels_remain(): void
@@ -124,8 +123,9 @@ class HomePageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Dos formas de trabajar conmigo')
-            ->assertSee('Abrir asistente')
-            ->assertSee('Asistente de Alecz')
+            ->assertDontSee('Abrir asistente')
+            ->assertDontSee('Hablar con el asistente')
+            ->assertSee('href="http://localhost/cotizar"', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false)
             ->assertSee('<meta name="description" content="Desarrollador remoto con Laravel y Flutter', false)
             ->assertSee('<meta property="og:title"', false)

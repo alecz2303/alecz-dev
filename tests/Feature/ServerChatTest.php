@@ -128,7 +128,7 @@ class ServerChatTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('data-chat-endpoint', false)
+            ->assertDontSee('data-chat', false)
             ->assertDontSee('do-not-render-this-secret')
             ->assertDontSee('https://ai.example.test/chat')
             ->assertDontSee('private-model-name');

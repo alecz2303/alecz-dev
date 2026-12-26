@@ -7,7 +7,7 @@ use Tests\TestCase;
 
 class LaunchReadinessTest extends TestCase
 {
-    public function test_home_exposes_launch_metadata_and_chatbot_without_visible_github_link(): void
+    public function test_home_exposes_launch_metadata_without_assistant_or_visible_github_link(): void
     {
         $this->get('/')
             ->assertOk()
@@ -15,8 +15,8 @@ class LaunchReadinessTest extends TestCase
             ->assertSee('favicon.svg', false)
             ->assertSee('og:site_name', false)
             ->assertSee('twitter:card', false)
-            ->assertSee('Asistente de Alecz')
-            ->assertSee('¿Qué puede construir?')
+            ->assertDontSee('Hablar con el asistente')
+            ->assertSee('href="http://localhost/cotizar"', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false);
     }
 
@@ -28,8 +28,6 @@ class LaunchReadinessTest extends TestCase
         foreach (['/', '/en'] as $uri) {
             $this->get($uri)
                 ->assertOk()
-                ->assertSee('data-whatsapp="529611120913"', false)
-                ->assertSee('data-email="me@alecz.dev"', false)
                 ->assertSee('https://wa.me/529611120913', false)
                 ->assertSee('mailto:me@alecz.dev', false);
         }

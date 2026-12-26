@@ -45,24 +45,10 @@ class MicrointeractionsTest extends TestCase
             ->assertDontSee('data-copy-email', false);
     }
 
-    public function test_chat_copy_includes_sending_and_sent_states(): void
-    {
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('Enviando', false)
-            ->assertSee('"sent":"Enviado', false);
-
-        $this->get('/en')
-            ->assertOk()
-            ->assertSee('Sending', false)
-            ->assertSee('"sent":"Sent', false);
-    }
-
     public function test_microinteraction_assets_respect_reduced_motion_and_palette(): void
     {
         $css = file_get_contents(resource_path('css/microinteractions.css'));
         $js = file_get_contents(resource_path('js/microinteractions.js'));
-        $appJs = file_get_contents(resource_path('js/app.js'));
 
         $this->assertStringContainsString('@media (prefers-reduced-motion: reduce)', $css);
         $this->assertStringContainsString('@media (hover: none)', $css);
@@ -72,7 +58,6 @@ class MicrointeractionsTest extends TestCase
 
         $this->assertStringContainsString('navigator.clipboard.writeText', $js);
         $this->assertStringContainsString('execCommand', $js);
-        $this->assertStringContainsString('is-sending', $appJs);
-        $this->assertStringContainsString('is-sent', $appJs);
+        $this->assertStringNotContainsString('.chat-form', $css);
     }
 }

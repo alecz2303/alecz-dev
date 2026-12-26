@@ -89,27 +89,7 @@ a.also-card:focus-visible .project-card-cta {
     border-color: var(--accent);
 }
 
-/* 4. Chat send: loading, then confirmation */
-.chat-form button {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    transition: background .2s ease, opacity .2s ease;
-}
-.chat-form button .send-spinner {
-    width: .85rem;
-    height: .85rem;
-    flex: none;
-    border-radius: 50%;
-    border: 2px solid rgba(250, 248, 244, .35);
-    border-top-color: var(--paper);
-    animation: send-spin .7s linear infinite;
-}
-.chat-form button.is-sending { background: var(--accent); opacity: 1; cursor: wait; }
-.chat-form button.is-sent { background: var(--accent); opacity: 1; }
-@keyframes send-spin { to { transform: rotate(360deg); } }
-
-/* 5. Sliding ES/EN switch */
+/* 4. Sliding ES/EN switch */
 .locale-switch {
     position: relative;
     display: inline-flex;
@@ -154,7 +134,6 @@ a.also-card:focus-visible .project-card-cta {
     .button,
     .button-arrow::after,
     .copy-email,
-    .chat-form button,
     .locale-thumb,
     .locale-switch a {
         transition: none;
@@ -173,5 +152,4 @@ a.also-card:focus-visible .project-card-cta {
         transform: none;
     }
     .project-card-cta { opacity: 1; transform: none; }
-    .chat-form button .send-spinner { animation: none; }
 }

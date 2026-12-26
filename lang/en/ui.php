@@ -32,14 +32,14 @@ return [
         ],
         'contact' => [
             'title' => 'Two ways to work with me',
-            'text' => 'Choose the path that fits — a remote role on your team, or a product built together. Both start with a conversation, on WhatsApp, by email or with the assistant.',
+            'text' => 'Choose the path that fits — a remote role on your team, or a product built together. Both start with a conversation, on WhatsApp, by email or through the quote form.',
             'hire_title' => 'Hire Alecz for a remote role',
             'hire_text' => 'Looking for a remote developer who can own a product end to end — Laravel backend, Flutter mobile, integrations and delivery? Tell me about the role and the team.',
             'project_title' => 'Start a project with Alecz',
             'project_text' => 'Have a product to build or a process to automate? Tell me the problem and who it is for — together we can shape the first working version.',
-            'whatsapp' => 'Message on WhatsApp ↗', 'email' => 'Send email', 'assistant' => 'Open assistant',
+            'whatsapp' => 'Message on WhatsApp ↗', 'email' => 'Send email',
             'copy_email' => 'Copy', 'copied' => 'Copied', 'copy_email_label' => 'Copy email address',
-            'pending' => 'WhatsApp and email will appear here when configured. The assistant can already help you explore the portfolio.',
+            'pending' => 'WhatsApp and email will appear here when configured. In the meantime, you can start a project quote in five steps.',
         ],
     ],
 

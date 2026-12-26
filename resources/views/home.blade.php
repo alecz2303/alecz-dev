@@ -153,7 +153,7 @@
             <div class="contact-path-actions">
                 @if ($email)<a class="button button-primary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif
                 @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
-                <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>
+                <a class="button button-secondary" href="{{ $quoteUrl }}" data-quote-link>{{ $home['hero']['project'] }}</a>
             </div>
         </article>
         <article class="contact-path">
@@ -163,7 +163,6 @@
                 <a class="button button-primary button-arrow" href="{{ $quoteUrl }}" data-quote-link>{{ $home['hero']['project'] }}</a>
                 @if ($whatsapp)<a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}" rel="noopener noreferrer" target="_blank">{{ $home['contact']['whatsapp'] }}</a>@endif
                 @if ($email)<a class="button button-secondary" href="mailto:{{ $email }}">{{ $home['contact']['email'] }}</a>@endif
-                <button class="button button-secondary" type="button" data-chat-open>{{ $home['contact']['assistant'] }}</button>
             </div>
         </article>
     </div>

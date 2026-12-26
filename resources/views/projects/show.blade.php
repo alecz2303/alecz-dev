@@ -14,6 +14,7 @@
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 @php($homeRoute = app()->getLocale() === 'en' ? 'en.home' : 'home')
 @php($isEnglish = app()->getLocale() === 'en')
+@php($quoteUrl = $isEnglish ? route('en.quote') : route('quote'))
 
 <article class="case-study">
     <header class="case-hero" data-reveal>
@@ -52,8 +53,8 @@
     <section class="case-section" aria-labelledby="stack-case-title" data-reveal><div class="case-heading"><div><h2 id="stack-case-title">{{ $case['stack'] }}</h2></div></div><ul class="case-stack" aria-label="Stack · {{ $project['name'] }}">@foreach ($project['stack'] as $technology)<li>{{ $technology }}</li>@endforeach</ul></section>
 
     <section class="case-section" aria-label="{{ $isEnglish ? 'Start a project conversation' : 'Iniciar conversación sobre un proyecto' }}" data-reveal>
-        <div class="case-heading"><div><h2>{{ $isEnglish ? 'Do you need something similar?' : '¿Necesitas resolver algo parecido?' }}</h2></div><p>{{ $isEnglish ? 'Tell the assistant what you need. It can connect your idea with relevant experience and prepare a concise handoff without asking for sensitive data.' : 'Cuéntale al asistente qué necesitas. Puede relacionar tu idea con experiencia relevante y preparar un resumen breve para continuar la conversación sin pedir datos sensibles.' }}</p></div>
-        <button class="button button-primary" type="button" data-chat-open>{{ $isEnglish ? 'Tell me about your project ↗' : 'Cuéntame tu proyecto ↗' }}</button>
+        <div class="case-heading"><div><h2>{{ $isEnglish ? 'Do you need something similar?' : '¿Necesitas resolver algo parecido?' }}</h2></div><p>{{ $isEnglish ? 'Tell me what you need in the five-step quote form. It connects your idea with relevant experience and prepares a concise summary without asking for sensitive data.' : 'Cuéntame qué necesitas en el cotizador de cinco pasos. Relaciona tu idea con experiencia relevante y prepara un resumen breve para continuar la conversación sin pedir datos sensibles.' }}</p></div>
+        <a class="button button-primary" href="{{ $quoteUrl }}" data-quote-link>{{ $isEnglish ? 'Tell me about your project ↗' : 'Cuéntame tu proyecto ↗' }}</a>
     </section>
 
     <nav class="case-pagination" aria-label="{{ $case['pagination'] }}" data-reveal>@if ($previous)<a href="{{ route($projectRoute, $previous['slug']) }}"><span>{{ $case['previous'] }}</span><strong>{{ $previous['name'] }}</strong></a>@else<span></span>@endif @if ($next)<a class="case-next" href="{{ route($projectRoute, $next['slug']) }}"><span>{{ $case['next'] }}</span><strong>{{ $next['name'] }}</strong></a>@endif</nav>

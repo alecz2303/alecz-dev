@@ -33,14 +33,14 @@ return [
         ],
         'contact' => [
             'title' => 'Dos formas de trabajar conmigo',
-            'text' => 'Elige el camino que te convenga: un puesto remoto en tu equipo o un producto construido juntos. Ambos empiezan con una conversación, por WhatsApp, correo o con el asistente.',
+            'text' => 'Elige el camino que te convenga: un puesto remoto en tu equipo o un producto construido juntos. Ambos empiezan con una conversación, por WhatsApp, correo o con el cotizador.',
             'hire_title' => 'Contrata a Alecz para un puesto remoto',
             'hire_text' => '¿Buscas un desarrollador remoto que pueda hacerse cargo de un producto de extremo a extremo — backend Laravel, móvil con Flutter, integraciones y entrega? Cuéntame sobre el puesto y el equipo.',
             'project_title' => 'Inicia un proyecto con Alecz',
             'project_text' => '¿Tienes un producto que construir o un proceso que automatizar? Cuéntame el problema y para quién es; juntos podemos dar forma a la primera versión funcional.',
-            'whatsapp' => 'Escribir por WhatsApp ↗', 'email' => 'Enviar correo', 'assistant' => 'Abrir asistente',
+            'whatsapp' => 'Escribir por WhatsApp ↗', 'email' => 'Enviar correo',
             'copy_email' => 'Copiar', 'copied' => 'Copiado', 'copy_email_label' => 'Copiar correo electrónico',
-            'pending' => 'WhatsApp y correo se activarán aquí cuando estén configurados. El asistente ya puede ayudarte a explorar el portafolio.',
+            'pending' => 'WhatsApp y correo se activarán aquí cuando estén configurados. Mientras tanto, puedes cotizar tu proyecto en cinco pasos.',
         ],
     ],
 
