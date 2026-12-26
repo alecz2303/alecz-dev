@@ -31,6 +31,7 @@
         <p class="hero-kicker intro-item" style="--intro-delay:.55s"><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
         <h1 id="hero-title" class="intro-item" style="--intro-delay:.65s">{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
         <p class="hero-support intro-item" style="--intro-delay:.78s">{{ $home['hero']['support'] }}</p>
+        <p class="hero-tech intro-item" style="--intro-delay:.84s">{{ $home['hero']['tech'] }}</p>
         <div class="hero-actions intro-item" style="--intro-delay:.9s">
             <a class="button button-primary button-arrow" href="#contacto">{{ $home['hero']['hire'] }}</a>
             <a class="button button-secondary" href="{{ $quoteUrl }}" data-quote-link>{{ $home['hero']['project'] }}</a>

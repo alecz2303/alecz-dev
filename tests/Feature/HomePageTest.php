@@ -13,7 +13,7 @@ class HomePageTest extends TestCase
             ->assertSee('Disponible para trabajo remoto')
             ->assertSee('Construyo productos que la gente')
             ->assertSee('sí usa.')
-            ->assertSee('Soy Alejandro Rueda, desarrollador Laravel y Flutter en México')
+            ->assertSee('Soy Alejandro Rueda. Hago apps y sistemas')
             ->assertSee('Contrátame')
             ->assertSee('Iniciar un proyecto')
             ->assertDontSee('alecz@dev:~$')
@@ -24,7 +24,7 @@ class HomePageTest extends TestCase
             ->assertSee('Available for remote work')
             ->assertSee('I build products people')
             ->assertSee('actually use.')
-            ->assertSee("I'm Alejandro Rueda, a Laravel & Flutter developer in Mexico")
+            ->assertSee("I'm Alejandro Rueda. I build apps and systems")
             ->assertSee('Hire me')
             ->assertSee('Start a project');
     }
@@ -121,9 +121,11 @@ class HomePageTest extends TestCase
             ->assertSee('/cotizar?type=web', false)
             ->assertSee('/cotizar?type=mobile', false)
             ->assertSee('/cotizar?type=integrations', false)
-            ->assertSee('Plataformas web y SaaS')
+            ->assertSee('Sistemas en línea para tu negocio')
+            ->assertSee('En tecnología: plataforma web o SaaS.')
             ->assertSee('Aplicaciones móviles')
-            ->assertSee('Integraciones')
+            ->assertSee('Conectar tus herramientas')
+            ->assertSee('para no capturar lo mismo dos veces')
             ->assertDontSee('precio desde');
 
         $this->get('/en')
@@ -131,9 +133,26 @@ class HomePageTest extends TestCase
             ->assertSee('What I can build with you')
             ->assertSee('What you just saw, I can build with you.')
             ->assertSee('/en/quote?type=web', false)
-            ->assertSee('Web platforms &amp; SaaS', false)
+            ->assertSee('Online systems for your business')
+            ->assertSee('In tech terms: a web platform or SaaS.')
             ->assertSee('Mobile apps')
-            ->assertSee('Integrations');
+            ->assertSee('Connect your tools');
+    }
+
+    public function test_hero_speaks_plain_language_before_technology(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Hago apps y sistemas para clínicas, escuelas y negocios')
+            ->assertSee('Tú me cuentas el problema; yo me encargo de la tecnología.')
+            ->assertSee('en husos horarios de EE. UU.')
+            ->assertSee('construyo con Laravel y Flutter, la tecnología detrás de estos productos');
+
+        $this->get('/en')
+            ->assertOk()
+            ->assertSee('I build apps and systems for clinics, schools and businesses')
+            ->assertSee('You tell me the problem; I take care of the technology.')
+            ->assertSee('I build with Laravel and Flutter, the technology behind these products');
     }
 
     public function test_no_command_dock_or_terminal_labels_remain(): void
