@@ -22,7 +22,7 @@ return [
             'text' => 'Make your systems talk to each other — messages, devices, other software — so nobody types the same thing twice.',
             'quote_type' => 'integrations',
             'meta' => 'For manual processes · connections and automation',
-            'projects' => ['acadcontrol', 'digital-persona-schoolbio'],
+            'projects' => ['whatsapp-robots', 'digital-persona-schoolbio'],
         ],
     ],
     'proof' => 'See it in',

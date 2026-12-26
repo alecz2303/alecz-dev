@@ -7,7 +7,7 @@
      The terracotta-on-paper palette governs the stage and device frame;
      inside the screen the product's own colours rule. --}}
 @php($slug = $project['slug'])
-@php($isPhone = in_array($slug, ['citas-crit', 'baseball-app', 'partyx'], true))
+@php($isPhone = in_array($slug, ['citas-crit', 'baseball-app', 'partyx', 'robots-whatsapp', 'whatsapp-robots'], true))
 @php($isEn = app()->getLocale() === 'en')
 <div class="project-visual theme-{{ $slug }} mockup-stage {{ $isPhone ? 'is-phone' : 'is-browser' }}{{ ($detail ?? false) ? ' mockup-detail' : '' }}">
     <div class="device {{ $isPhone ? 'device-phone' : 'device-browser' }}" @unless(in_array($slug, ['baseball-app', 'digital-persona-schoolbio', 'thomas-williams', 'valvit-jewelry'], true)) aria-hidden="true" @endunless>
@@ -72,6 +72,46 @@
                     <text x="96" y="440" font-size="13" font-weight="600" fill="#607d8b">11:00 • 50 min</text>
                     <rect x="16" y="492" width="268" height="52" rx="16" fill="#fff8e1"/>
                     <text x="32" y="524" font-size="13" font-weight="600" fill="#6d4c00">Te avisamos antes de cada cita</text>
+                </svg>
+                @break
+            @case('robots-whatsapp')
+            @case('whatsapp-robots')
+                {{-- WhatsApp robot: generic example business and invented
+                     messages only. No real customers, conversations or
+                     bot phone numbers. --}}
+                <svg viewBox="0 0 300 630" role="presentation" focusable="false" preserveAspectRatio="xMidYMin slice">
+                    <rect width="300" height="630" fill="#ece5dd"/>
+                    <rect width="300" height="64" fill="#075e54"/>
+                    <circle cx="34" cy="32" r="17" fill="#25d366"/>
+                    <text x="34" y="39" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">R</text>
+                    <text x="60" y="29" font-size="15" font-weight="700" fill="#fff">{{ $isEn ? 'Example Business' : 'Negocio Ejemplo' }}</text>
+                    <text x="60" y="48" font-size="11" fill="#c8e6c9">{{ $isEn ? 'online · replies instantly' : 'en línea · responde al instante' }}</text>
+                    <rect x="96" y="78" width="108" height="24" rx="8" fill="#fdf3c6"/>
+                    <text x="150" y="94" text-anchor="middle" font-size="11" fill="#5b5340">{{ $isEn ? 'TODAY' : 'HOY' }}</text>
+                    <path d="M18 118h168a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#fff"/>
+                    <text x="32" y="142" font-size="13" fill="#111">{{ $isEn ? 'Hi! I would like a quote' : '¡Hola! Quiero una cotización' }}</text>
+                    <text x="32" y="162" font-size="13" fill="#111">{{ $isEn ? 'for my event 🎉' : 'para mi evento 🎉' }}</text>
+                    <text x="188" y="176" text-anchor="end" font-size="10" fill="#8a8a8a">10:02</text>
+                    <path d="M74 196h196a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H84a10 10 0 0 1-10-10z" fill="#dcf8c6"/>
+                    <text x="88" y="220" font-size="13" fill="#111">{{ $isEn ? 'Of course! I can help' : '¡Claro! Te ayudo' }}</text>
+                    <text x="88" y="240" font-size="13" fill="#111">{{ $isEn ? 'right away. What date' : 'al momento. ¿Para qué' }}</text>
+                    <text x="88" y="260" font-size="13" fill="#111">{{ $isEn ? 'is your event?' : 'fecha es tu evento?' }}</text>
+                    <text x="272" y="276" text-anchor="end" font-size="10" fill="#6a9a5b">10:02 ✓✓</text>
+                    <path d="M18 296h150a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#fff"/>
+                    <text x="32" y="320" font-size="13" fill="#111">{{ $isEn ? 'Saturday, 50 guests' : 'El sábado, 50 personas' }}</text>
+                    <path d="M74 354h196a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H84a10 10 0 0 1-10-10z" fill="#dcf8c6"/>
+                    <text x="88" y="378" font-size="13" fill="#111">{{ $isEn ? 'Perfect. I am preparing' : 'Perfecto. Te preparo' }}</text>
+                    <text x="88" y="398" font-size="13" fill="#111">{{ $isEn ? 'your quote now. If you' : 'la cotización. Si prefieres,' }}</text>
+                    <text x="88" y="418" font-size="13" fill="#111">{{ $isEn ? 'prefer, a person can help.' : 'te paso con una persona.' }}</text>
+                    <text x="272" y="434" text-anchor="end" font-size="10" fill="#6a9a5b">10:03 ✓✓</text>
+                    <rect x="74" y="448" width="196" height="38" rx="10" fill="#fff"/>
+                    <text x="172" y="472" text-anchor="middle" font-size="13" font-weight="700" fill="#128c7e">{{ $isEn ? 'See my quote' : 'Ver mi cotización' }}</text>
+                    <rect x="74" y="494" width="196" height="38" rx="10" fill="#fff"/>
+                    <text x="172" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#128c7e">{{ $isEn ? 'Talk to a person' : 'Hablar con una persona' }}</text>
+                    <rect x="14" y="566" width="226" height="44" rx="22" fill="#fff"/>
+                    <text x="32" y="594" font-size="13" fill="#8a8a8a">{{ $isEn ? 'Message' : 'Escribe un mensaje' }}</text>
+                    <circle cx="266" cy="588" r="22" fill="#25d366"/>
+                    <path d="M258 588l16-7-5 16-4-6z" fill="#fff"/>
                 </svg>
                 @break
             @case('partyx')

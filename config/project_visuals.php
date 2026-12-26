@@ -41,6 +41,14 @@ return [
         'classification' => 'REAL PUBLIC HOMEPAGE',
         'source' => 'tomwilliamscpa.com public homepage, captured 2026-12-26.',
     ],
+    'robots-whatsapp' => [
+        'classification' => 'ILLUSTRATED PREVIEW, GENERIC DATA',
+        'source' => 'Generic WhatsApp conversation mockup; invented example business and messages, no real customers or bot phone numbers.',
+    ],
+    'whatsapp-robots' => [
+        'classification' => 'ILLUSTRATED PREVIEW, GENERIC DATA',
+        'source' => 'Generic WhatsApp conversation mockup; invented example business and messages, no real customers or bot phone numbers.',
+    ],
     'valvit-jewelry' => [
         'classification' => 'REAL PUBLIC HOMEPAGE',
         'source' => 'valvitjewelry.com public homepage, captured 2026-12-26.',

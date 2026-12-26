@@ -19,11 +19,12 @@
 @php($home = __('ui.home'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 @php($quoteUrl = app()->getLocale() === 'en' ? route('en.quote', [], false) : route('quote', [], false))
-@php($indexSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx'])
+@php($robotsSlug = app()->getLocale() === 'en' ? 'whatsapp-robots' : 'robots-whatsapp')
+@php($indexSlugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx', $robotsSlug])
 @php($allProjects = $projects->concat(collect($alsoBuilt)))
 @php($indexProjects = collect($indexSlugs)->map(fn ($slug) => $allProjects->firstWhere('slug', $slug))->filter())
 @php($indexMeta = __('ui.index.items'))
-@php($indexCategories = ['citas-crit' => 'health', 'doctotal' => 'health', 'baseball-app' => 'apps', 'digital-persona-schoolbio' => 'education', 'acadcontrol' => 'education', 'urpe-gestion-clinica' => 'health', 'thomas-williams' => 'web', 'valvit-jewelry' => 'web', 'partyx' => 'apps'])
+@php($indexCategories = ['citas-crit' => 'health', 'doctotal' => 'health', 'baseball-app' => 'apps', 'digital-persona-schoolbio' => 'education', 'acadcontrol' => 'education', 'urpe-gestion-clinica' => 'health', 'thomas-williams' => 'web', 'valvit-jewelry' => 'web', 'partyx' => 'apps', 'robots-whatsapp' => 'business', 'whatsapp-robots' => 'business'])
 @php($captureProjects = ['doctotal' => 'media/projects/doctotal/home.jpg', 'urpe-gestion-clinica' => 'media/projects/urpe/home.jpg', 'digital-persona-schoolbio' => 'media/projects/schoolbio/dashboard.jpg', 'thomas-williams' => 'media/projects/thomas-williams/home.jpg', 'valvit-jewelry' => 'media/projects/valvit-jewelry/home.jpg'])
 
 <section class="hero" aria-labelledby="hero-title">
@@ -57,7 +58,7 @@
         <p class="chapter-intro">{{ __('ui.index.intro') }}</p>
     </div>
     <div class="project-filters" role="group" aria-label="{{ __('ui.filters.label') }}" data-reveal>
-        @foreach (['all', 'health', 'education', 'web', 'apps'] as $filter)
+        @foreach (['all', 'health', 'education', 'web', 'apps', 'business'] as $filter)
             <button type="button" class="project-filter{{ $filter === 'all' ? ' is-active' : '' }}"
                     data-index-filter="{{ $filter }}" aria-pressed="{{ $filter === 'all' ? 'true' : 'false' }}">{{ __('ui.filters.'.$filter) }}</button>
         @endforeach

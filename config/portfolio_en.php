@@ -90,6 +90,17 @@ return [
             'architecture' => ['WordPress with WooCommerce','Custom store theme','Forms with email notifications','Order operations from the admin panel'],
             'media' => [],
         ],
+        [
+            'name' => 'WhatsApp Robots', 'slug' => 'whatsapp-robots', 'type' => 'WhatsApp support and sales', 'status' => 'In production',
+            'summary' => 'Robots that reply instantly on WhatsApp, prepare quotes and hand the conversation to a person when needed.', 'home_tag' => 'WhatsApp · Business',
+            'problem' => 'A business loses customers when nobody can answer messages right away, quote quickly or follow up after hours.',
+            'solution' => 'A WhatsApp robot replies instantly, guides the quote with clear questions and hands the conversation to a person when the case needs one.',
+            'stack' => ['WhatsApp','Laravel','API','Automation'], 'signal' => 'Robot Ventas: $499 MXN/month · free setup · first month free',
+            'context' => 'I built WhatsApp robots for real businesses: the one at Todo Artesanal serves customers and quotes party products, and piñatas are handed to a person. That became Robot Ventas, my offer for businesses that want to answer and sell on WhatsApp without being glued to the phone: $499 MXN per month, free setup and the first month free.',
+            'capabilities' => ['Instant replies to customers on WhatsApp','Step-by-step guided quotes','Handoff to a person when needed','After-hours customer care','Robot Ventas for businesses: $499 MXN/month, free setup and first month free'],
+            'architecture' => ['WhatsApp as the customer conversation channel','Question flows to understand what each customer needs','Clear rules for quoting or handing off to a person','Business panel and setup matched to its operation'],
+            'media' => [],
+        ],
     ],
     'other_projects' => [
         ['name'=>'PartyX','slug'=>'partyx','type'=>'Interactive Events','status'=>'Product','summary'=>'Interactive digital invitations with RSVP and a control panel for managing guests.','stack'=>['Laravel','Blade','JavaScript','WhatsApp'],'signal'=>'RSVP + guest management panel'],

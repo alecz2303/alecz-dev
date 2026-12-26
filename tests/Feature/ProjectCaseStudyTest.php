@@ -9,7 +9,7 @@ class ProjectCaseStudyTest extends TestCase
     public function test_each_featured_project_has_a_case_study_page(): void
     {
         $projects = config('portfolio.projects', []);
-        $this->assertCount(8, $projects);
+        $this->assertCount(9, $projects);
         foreach ($projects as $project) {
             $this->get(route('projects.show', $project['slug']))->assertOk()->assertSee($project['name'])->assertSee($project['summary'])->assertSee('Lo que ya existe')->assertSee('El contexto.')->assertSee('El problema.')->assertSee('La solución.')->assertSee('Qué resuelve.')->assertSee('Cómo está construido.')->assertSee('Stack.')->assertSee('<title>'.$project['name'].' · Case Study · Alecz</title>', false);
         }
@@ -32,6 +32,24 @@ class ProjectCaseStudyTest extends TestCase
             ->assertSee('without asking for sensitive data')
             ->assertDontSee('data-chat', false)
             ->assertSee('href="/en/quote"', false);
+
+        $this->get('/proyectos/robots-whatsapp')->assertOk()
+            ->assertSee('Robots de WhatsApp')
+            ->assertSee('Todo Artesanal')
+            ->assertSee('piñatas pasan a una persona')
+            ->assertSee('$499 MXN/mes')
+            ->assertSee('primer mes gratis')
+            ->assertSee('Negocio Ejemplo')
+            ->assertSee('https://wa.me/529611120913?text=', false)
+            ->assertSee('href="/cotizar"', false);
+        $this->get('/en/projects/whatsapp-robots')->assertOk()
+            ->assertSee('WhatsApp Robots')
+            ->assertSee('first month free')
+            ->assertSee('Example Business')
+            ->assertSee('href="/en/quote"', false);
+        $this->get('/sitemap.xml')->assertOk()
+            ->assertSee('https://alecz.dev/proyectos/robots-whatsapp</loc>', false)
+            ->assertSee('https://alecz.dev/en/projects/whatsapp-robots</loc>', false);
     }
 
     public function test_each_case_study_shows_its_mockup_prominently_and_truthfully_labeled(): void

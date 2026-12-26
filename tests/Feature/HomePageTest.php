@@ -60,7 +60,7 @@ class HomePageTest extends TestCase
         // Index order: Mi Agenda AR, DocTotal, Baseball App, SchoolBio,
         // AcadControl, URPE, Thomas Williams, Valvit Jewelry, PartyX.
         $content = $response->getContent();
-        $slugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx'];
+        $slugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx', 'robots-whatsapp'];
         foreach ($slugs as $i => $slug) {
             $response->assertSee('data-index-button="'.$slug.'"', false)
                 ->assertSee('id="preview-'.$slug.'"', false)
@@ -74,10 +74,10 @@ class HomePageTest extends TestCase
         }
         // First row starts pressed/active; the rest do not.
         $this->assertSame(2, substr_count($content, 'aria-pressed="true"')); // first row + "Todos" filter
-        $this->assertSame(12, substr_count($content, 'aria-pressed="false"'));
+        $this->assertSame(14, substr_count($content, 'aria-pressed="false"'));
     }
 
-    public function test_index_covers_all_nine_projects_in_both_languages(): void
+    public function test_index_covers_all_ten_projects_in_both_languages(): void
     {
         $this->get('/')->assertOk()
             ->assertDontSee('También he construido:')
@@ -94,6 +94,12 @@ class HomePageTest extends TestCase
             ->assertSee('project-visual theme-partyx', false)
             ->assertSee('PartyX')
             ->assertSee('Invitaciones digitales con confirmación de asistencia.')
+            ->assertSee('Diez productos reales')
+            ->assertSee('Robots de WhatsApp')
+            ->assertSee('Responden, cotizan y pasan a una persona cuando hace falta.')
+            ->assertSee('/proyectos/robots-whatsapp')
+            ->assertSee('Negocio Ejemplo')
+            ->assertSee('data-category="business"', false)
             ->assertSee('Captura real de la página pública')
             ->assertSee('Captura real con datos de ejemplo')
             ->assertSee('Interfaz ilustrada recreada, datos de ejemplo')
@@ -104,6 +110,10 @@ class HomePageTest extends TestCase
             ->assertSee('Clear therapy appointments for CRIT families.')
             ->assertSee('School attendance by fingerprint.')
             ->assertSee('Digital invitations with RSVP.')
+            ->assertSee('Ten real products')
+            ->assertSee('WhatsApp Robots')
+            ->assertSee('/en/projects/whatsapp-robots')
+            ->assertSee('Example Business')
             ->assertSee('/en/projects/digital-persona-schoolbio')
             ->assertSee('/en/projects/thomas-williams')
             ->assertSee('Real screenshot of the public homepage')
@@ -220,8 +230,8 @@ class HomePageTest extends TestCase
             ->assertSee('https://wa.me/529611120913?text=', false)
             ->assertSee('href="tel:+529611120913"', false)
             ->assertSee('961 112 0913');
-        // Category counts: Salud 3, Educación 2, Web 2, Apps 2.
-        foreach (['health' => 3, 'education' => 2, 'web' => 2, 'apps' => 2] as $cat => $count) {
+        // Category counts: Salud 3, Educación 2, Web 2, Apps 2, Negocios 1.
+        foreach (['health' => 3, 'education' => 2, 'web' => 2, 'apps' => 2, 'business' => 1] as $cat => $count) {
             $this->assertSame($count, substr_count($content, 'data-category="'.$cat.'"'), $cat);
             $response->assertSee('data-index-filter="'.$cat.'"', false);
         }
@@ -229,7 +239,8 @@ class HomePageTest extends TestCase
             ->assertSee('>Todos</button>', false)
             ->assertSee('>Salud</button>', false)
             ->assertSee('>Educación</button>', false)
-            ->assertSee('>Apps</button>', false);
+            ->assertSee('>Apps</button>', false)
+            ->assertSee('>Negocios</button>', false);
 
         $this->get('/en')->assertOk()
             ->assertSee('>All</button>', false)

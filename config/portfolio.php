@@ -128,6 +128,22 @@ return [
             'architecture' => ['WordPress con WooCommerce', 'Tema de tienda personalizado', 'Formularios con notificaciones por correo', 'Operación de pedidos desde el panel'],
             'media' => [],
         ],
+        [
+            'name' => 'Robots de WhatsApp',
+            'slug' => 'robots-whatsapp',
+            'type' => 'Atención y ventas por WhatsApp',
+            'status' => 'En producción',
+            'summary' => 'Robots que responden al instante en WhatsApp, cotizan y pasan la conversación a una persona cuando hace falta.',
+            'home_tag' => 'WhatsApp · Negocios',
+            'problem' => 'Un negocio pierde clientes cuando nadie puede responder mensajes al momento, cotizar rápido o dar seguimiento fuera de horario.',
+            'solution' => 'Un robot de WhatsApp atiende al instante, guía la cotización con preguntas claras y pasa la conversación a una persona cuando el caso lo necesita.',
+            'stack' => ['WhatsApp', 'Laravel', 'API', 'Automatización'],
+            'signal' => 'Robot Ventas: $499 MXN/mes · instalación gratis · primer mes gratis',
+            'context' => 'Construí robots de WhatsApp para negocios reales: el de Todo Artesanal atiende clientes y cotiza productos de fiesta, y las piñatas pasan a una persona. De ahí nació Robot Ventas, mi oferta para negocios que quieren responder y vender por WhatsApp sin estar pegados al teléfono: $499 MXN al mes, instalación gratis y primer mes gratis.',
+            'capabilities' => ['Respuesta inmediata a clientes en WhatsApp', 'Cotizaciones guiadas paso a paso', 'Pase a una persona cuando hace falta', 'Atención fuera de horario', 'Robot Ventas para negocios: $499 MXN/mes, instalación gratis y primer mes gratis'],
+            'architecture' => ['WhatsApp como canal de conversación con el cliente', 'Flujos de preguntas para entender qué necesita cada cliente', 'Reglas claras para cotizar o pasar a una persona', 'Panel y configuración del negocio según su operación'],
+            'media' => [],
+        ],
     ],
     'other_projects' => [
         [

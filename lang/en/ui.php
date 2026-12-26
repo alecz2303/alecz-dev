@@ -46,7 +46,7 @@ return [
 
     'index' => [
         'heading' => 'All the work, at a glance.',
-        'intro' => 'Nine real products, none hidden behind tabs. Hover, tap or use the keyboard: the preview changes like a page settling over the last.',
+        'intro' => 'Ten real products, none hidden behind tabs. Hover, tap or use the keyboard: the preview changes like a page settling over the last.',
         'list_label' => 'Project index',
         'preview_label' => 'Project preview',
         'real_capture' => 'Real screenshot of the public homepage',
@@ -65,6 +65,7 @@ return [
             'thomas-williams' => ['name' => 'Thomas Williams', 'sector' => 'Web', 'stack' => 'WordPress', 'desc' => 'Bilingual website for a Texas CPA firm.'],
             'valvit-jewelry' => ['name' => 'Valvit Jewelry', 'sector' => 'E-commerce', 'stack' => 'WooCommerce', 'desc' => 'Online jewelry store.'],
             'partyx' => ['name' => 'PartyX', 'sector' => 'Events', 'stack' => 'Laravel', 'desc' => 'Digital invitations with RSVP.'],
+            'whatsapp-robots' => ['name' => 'WhatsApp Robots', 'sector' => 'Business', 'stack' => 'WhatsApp · API', 'desc' => 'They reply, quote and hand off to a person when needed.'],
         ],
     ],
     'brand' => [
@@ -73,14 +74,14 @@ return [
     ],
     'filters' => [
         'label' => 'Filter projects by category',
-        'all' => 'All', 'health' => 'Health', 'education' => 'Education', 'web' => 'Web', 'apps' => 'Apps',
+        'all' => 'All', 'health' => 'Health', 'education' => 'Education', 'web' => 'Web', 'apps' => 'Apps', 'business' => 'Business',
     ],
     'mobile' => [
         'label' => 'Quick actions', 'quote' => 'Get a quote', 'email' => 'Email', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hi Alejandro, I saw your portfolio and I would like to talk about a project', 'back_to_top' => 'Back to top',
     ],
     'chapters' => [
         'services_heading' => 'What you just saw, I can build with you.',
-        'services_intro' => 'The nine projects in the index came from three crafts. Pick yours and the quote form opens with that type already selected.',
+        'services_intro' => 'The ten projects in the index came from three crafts. Pick yours and the quote form opens with that type already selected.',
         'about_heading' => 'Behind the index there is one person.',
         'about_place' => 'Mexico · US time zones',
         'contact_heading' => 'The last page is yours.',

@@ -55,6 +55,9 @@
     <section class="case-section" aria-label="{{ $isEnglish ? 'Start a project conversation' : 'Iniciar conversación sobre un proyecto' }}" data-reveal>
         <div class="case-heading"><div><h2>{{ $isEnglish ? 'Do you need something similar?' : '¿Necesitas resolver algo parecido?' }}</h2></div><p>{{ $isEnglish ? 'Tell me what you need in the five-step quote form. It connects your idea with relevant experience and prepares a concise summary without asking for sensitive data.' : 'Cuéntame qué necesitas en el cotizador de cinco pasos. Relaciona tu idea con experiencia relevante y prepara un resumen breve para continuar la conversación sin pedir datos sensibles.' }}</p></div>
         <a class="button button-primary" href="{{ $quoteUrl }}" data-quote-link>{{ $isEnglish ? 'Tell me about your project ↗' : 'Cuéntame tu proyecto ↗' }}</a>
+        @if (in_array($project['slug'], ['robots-whatsapp', 'whatsapp-robots'], true) && config('profile.contact.whatsapp'))
+            <a class="button button-secondary" href="https://wa.me/{{ preg_replace('/\D+/', '', config('profile.contact.whatsapp')) }}?text={{ urlencode($isEnglish ? 'Hi Alejandro, I want a WhatsApp robot for my business' : 'Hola Alejandro, quiero un robot de WhatsApp para mi negocio') }}" rel="noopener noreferrer" target="_blank">{{ $isEnglish ? 'Ask on WhatsApp ↗' : 'Preguntar por WhatsApp ↗' }}</a>
+        @endif
     </section>
 
     <nav class="case-pagination" aria-label="{{ $case['pagination'] }}" data-reveal>@if ($previous)<a href="{{ route($projectRoute, $previous['slug'], false) }}"><span>{{ $case['previous'] }}</span><strong>{{ $previous['name'] }}</strong></a>@else<span></span>@endif @if ($next)<a class="case-next" href="{{ route($projectRoute, $next['slug'], false) }}"><span>{{ $case['next'] }}</span><strong>{{ $next['name'] }}</strong></a>@endif</nav>

@@ -22,7 +22,7 @@ return [
             'text' => 'Que tus sistemas se hablen entre sí —mensajes, aparatos, otros programas— para no capturar lo mismo dos veces.',
             'quote_type' => 'integrations',
             'meta' => 'Para procesos manuales · conexiones y automatización',
-            'projects' => ['acadcontrol', 'digital-persona-schoolbio'],
+            'projects' => ['robots-whatsapp', 'digital-persona-schoolbio'],
         ],
     ],
     'proof' => 'Verlo en',

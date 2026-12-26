@@ -47,7 +47,7 @@ return [
 
     'index' => [
         'heading' => 'Todo el trabajo, de un vistazo.',
-        'intro' => 'Nueve productos reales, sin esconder ninguno detrás de pestañas. Pasa el cursor, toca o usa el teclado: la vista previa cambia como una hoja que se encima.',
+        'intro' => 'Diez productos reales, sin esconder ninguno detrás de pestañas. Pasa el cursor, toca o usa el teclado: la vista previa cambia como una hoja que se encima.',
         'list_label' => 'Índice de proyectos',
         'preview_label' => 'Vista previa del proyecto',
         'real_capture' => 'Captura real de la página pública',
@@ -66,6 +66,7 @@ return [
             'thomas-williams' => ['name' => 'Thomas Williams', 'sector' => 'Web', 'stack' => 'WordPress', 'desc' => 'Sitio bilingüe para una firma CPA en Texas.'],
             'valvit-jewelry' => ['name' => 'Valvit Jewelry', 'sector' => 'E-commerce', 'stack' => 'WooCommerce', 'desc' => 'Tienda de joyería en línea.'],
             'partyx' => ['name' => 'PartyX', 'sector' => 'Eventos', 'stack' => 'Laravel', 'desc' => 'Invitaciones digitales con confirmación de asistencia.'],
+            'robots-whatsapp' => ['name' => 'Robots de WhatsApp', 'sector' => 'Negocios', 'stack' => 'WhatsApp · API', 'desc' => 'Responden, cotizan y pasan a una persona cuando hace falta.'],
         ],
     ],
     'brand' => [
@@ -74,14 +75,14 @@ return [
     ],
     'filters' => [
         'label' => 'Filtrar proyectos por categoría',
-        'all' => 'Todos', 'health' => 'Salud', 'education' => 'Educación', 'web' => 'Web', 'apps' => 'Apps',
+        'all' => 'Todos', 'health' => 'Salud', 'education' => 'Educación', 'web' => 'Web', 'apps' => 'Apps', 'business' => 'Negocios',
     ],
     'mobile' => [
         'label' => 'Acciones rápidas', 'quote' => 'Cotizar', 'email' => 'Correo', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hola Alejandro, vi tu portafolio y quiero platicar de un proyecto', 'back_to_top' => 'Volver arriba',
     ],
     'chapters' => [
         'services_heading' => 'Eso que viste, puedo construirlo contigo.',
-        'services_intro' => 'Los nueve proyectos del índice salieron de tres oficios. Elige el tuyo y el cotizador abre con ese tipo ya marcado.',
+        'services_intro' => 'Los diez proyectos del índice salieron de tres oficios. Elige el tuyo y el cotizador abre con ese tipo ya marcado.',
         'about_heading' => 'Detrás del índice hay una sola persona.',
         'about_place' => 'México · husos horarios de EE. UU.',
         'contact_heading' => 'La última hoja es tuya.',
