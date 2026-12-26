@@ -6,12 +6,12 @@ use Tests\TestCase;
 
 class MicrointeractionsTest extends TestCase
 {
-    public function test_home_has_living_cards_cta_arrow_and_sliding_locale_switch(): void
+    public function test_home_has_index_case_links_cta_arrow_and_sliding_locale_switch(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('button button-primary button-arrow', false)
-            ->assertSee('project-card-cta', false)
+            ->assertSee('project-index-case', false)
             ->assertSee('locale-switch', false)
             ->assertSee('data-active="es"', false)
             ->assertSee('>ES</a>', false)
@@ -51,7 +51,6 @@ class MicrointeractionsTest extends TestCase
         $js = file_get_contents(resource_path('js/microinteractions.js'));
 
         $this->assertStringContainsString('@media (prefers-reduced-motion: reduce)', $css);
-        $this->assertStringContainsString('@media (hover: none)', $css);
         $this->assertStringContainsString('.locale-thumb', $css);
         $this->assertStringContainsString('var(--accent)', $css);
         $this->assertDoesNotMatchRegularExpression('/#[0-9a-f]{6}\b/i', $css);

@@ -56,7 +56,7 @@
                 <div class="quote-options">
                     @foreach ($quote['types'] as $key => $type)
                         <label class="quote-option">
-                            <input type="radio" name="type" value="{{ $key }}" @checked(old('type') === $key)>
+                            <input type="radio" name="type" value="{{ $key }}" @checked(old('type', request('type')) === $key)>
                             <span class="quote-option-copy"><strong>{{ $type['title'] }}</strong><small>{{ $type['text'] }}</small></span>
                             <span class="quote-option-check" aria-hidden="true">✓</span>
                         </label>

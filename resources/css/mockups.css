@@ -93,20 +93,8 @@
 .hero-card .device-phone { margin-top: 6%; }
 .hero-card .device-browser { margin-top: 7%; }
 
-/* Living cards: the device itself answers the hover. */
-.project-card:hover .device,
-.project-card:focus-visible .device,
-a.also-card:hover .device,
-a.also-card:focus-visible .device {
-    transform: translateY(-5px);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .device { transition: none; }
-    .project-card:hover .device,
-    .project-card:focus-visible .device,
-    a.also-card:hover .device,
-    a.also-card:focus-visible .device { transform: none; }
 }
 
 /* Case-study detail: same mockup, large and legible under the title. */

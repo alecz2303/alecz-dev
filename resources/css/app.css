@@ -198,21 +198,7 @@ a:focus-visible, button:focus-visible {
     text-transform: uppercase;
 }
 
-/* About */
-.about-section { max-width: 46rem; }
-.about-lead { margin: 0 0 1.1rem; font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.5; letter-spacing: -.015em; }
-.about-copy { margin: 0 0 1.6rem; color: var(--muted); line-height: 1.75; }
-.about-evidence { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.7; }
-.about-evidence span { color: var(--ink); font-weight: 600; }
-
-/* Contact */
-.contact-intro { margin: 0 0 2.4rem; max-width: 38rem; color: var(--muted); line-height: 1.7; }
-.contact-paths { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
-.contact-path { border-top: 2px solid var(--accent); padding-top: 1.3rem; }
-.contact-path h3 { margin: 0 0 .6rem; font-size: 1.22rem; letter-spacing: -.02em; }
-.contact-path p { margin: 0 0 1.4rem; color: var(--muted); line-height: 1.7; }
-.contact-path-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.contact-path-actions .button { padding: .62rem 1.15rem; font-size: .88rem; }
+/* About/contact live in the chapter system (kolt.css). */
 
 /* Footer */
 .site-footer {
@@ -236,6 +222,5 @@ a:focus-visible, button:focus-visible {
 }
 @media (max-width: 720px) {
     .site-shell { width: min(100% - 2.5rem, var(--max)); }
-    .contact-paths { grid-template-columns: 1fr; }
     .hero { padding-top: 3.2rem; }
 }

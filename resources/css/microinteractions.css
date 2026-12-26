@@ -2,54 +2,7 @@
    Every effect confirms an action or guides the eye; all of it
    turns off under prefers-reduced-motion. */
 
-/* 1. Living project cards */
-.project-card .project-visual,
-a.also-card .project-visual {
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-.project-visual svg { transition: transform .35s ease; }
-.project-card:hover .project-visual,
-.project-card:focus-visible .project-visual,
-a.also-card:hover .project-visual,
-a.also-card:focus-visible .project-visual {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 20px 40px rgba(26, 24, 21, .10);
-}
-.project-card:hover .project-visual svg,
-.project-card:focus-visible .project-visual svg,
-a.also-card:hover .project-visual svg,
-a.also-card:focus-visible .project-visual svg {
-    transform: scale(1.03);
-}
-.project-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    margin-top: .7rem;
-    color: var(--accent);
-    font-size: .9rem;
-    font-weight: 600;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity .25s ease, transform .25s ease;
-}
-.project-card-cta .cta-arrow { transition: transform .25s ease; }
-.project-card:hover .project-card-cta,
-.project-card:focus-visible .project-card-cta,
-a.also-card:hover .project-card-cta,
-a.also-card:focus-visible .project-card-cta {
-    opacity: 1;
-    transform: none;
-}
-.project-card:hover .cta-arrow,
-.project-card:focus-visible .cta-arrow { transform: translateX(3px); }
-/* Touch: no hover to reveal with, so the cue is simply there. */
-@media (hover: none) {
-    .project-card-cta { opacity: 1; transform: none; }
-}
-
-/* 2. CTA buttons that answer */
+/* 1. CTA buttons that answer */
 .button { transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
 .button:active { transform: scale(.98); }
 .button-primary:hover,
@@ -63,7 +16,7 @@ a.also-card:focus-visible .project-card-cta {
 .button-secondary:hover,
 .button-secondary:focus-visible { border-color: var(--accent); color: var(--accent); }
 
-/* 3. Copy email with confirmation */
+/* 2. Copy email with confirmation */
 .footer-email {
     display: inline-flex;
     align-items: center;
@@ -89,7 +42,7 @@ a.also-card:focus-visible .project-card-cta {
     border-color: var(--accent);
 }
 
-/* 4. Sliding ES/EN switch */
+/* 3. Sliding ES/EN switch */
 .locale-switch {
     position: relative;
     display: inline-flex;
@@ -126,11 +79,6 @@ a.also-card:focus-visible .project-card-cta {
 .locale-switch a:not([aria-current="true"]):hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
-    .project-card .project-visual,
-    a.also-card .project-visual,
-    .project-visual svg,
-    .project-card-cta,
-    .project-card-cta .cta-arrow,
     .button,
     .button-arrow::after,
     .copy-email,
@@ -138,18 +86,9 @@ a.also-card:focus-visible .project-card-cta {
     .locale-switch a {
         transition: none;
     }
-    .project-card:hover .project-visual,
-    .project-card:focus-visible .project-visual,
-    a.also-card:hover .project-visual,
-    a.also-card:focus-visible .project-visual,
-    .project-card:hover .project-visual svg,
-    .project-card:focus-visible .project-visual svg,
-    a.also-card:hover .project-visual svg,
-    a.also-card:focus-visible .project-visual svg,
     .button:active,
     .button-arrow:hover::after,
     .button-arrow:focus-visible::after {
         transform: none;
     }
-    .project-card-cta { opacity: 1; transform: none; }
 }

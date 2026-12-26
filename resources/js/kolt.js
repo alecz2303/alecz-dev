@@ -1,5 +1,5 @@
 // Kolt-inspired package, adapted: pill menu state, scroll reveals,
-// featured showcase tabs, quote sheet transition and multi-step form.
+// editorial project index, quote sheet transition and multi-step form.
 // Everything degrades: content and links work without this file.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,35 +42,42 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
     revealElements.forEach((element) => observer.observe(element));
 }
 
-// Featured showcase tabs with crossfade and arrow-key navigation.
-document.querySelectorAll('[data-showcase]').forEach((showcase) => {
-    const tabs = [...showcase.querySelectorAll('[data-showcase-tab]')];
-    const panels = [...showcase.querySelectorAll('[data-showcase-panel]')];
-    const activate = (tab, focus = false) => {
-        tabs.forEach((other) => {
-            const active = other === tab;
-            other.setAttribute('aria-selected', String(active));
-            other.tabIndex = active ? 0 : -1;
-        });
+// Editorial project index: hovering, focusing or tapping a numbered
+// row swaps the sticky preview with the slow sheet sweep. Arrow keys
+// move through the index; the case link in each row and the preview
+// actions stay real links, so everything works without this file.
+document.querySelectorAll('[data-project-index]').forEach((index) => {
+    const buttons = [...index.querySelectorAll('[data-index-button]')];
+    const rows = [...index.querySelectorAll('[data-index-row]')];
+    const panels = [...index.querySelectorAll('[data-index-panel]')];
+    let activeSlug = buttons.find((button) => button.getAttribute('aria-pressed') === 'true')?.dataset.indexButton;
+    const activate = (button, focus = false) => {
+        const slug = button.dataset.indexButton;
+        if (slug === activeSlug && !focus) return;
+        activeSlug = slug;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        rows.forEach((row) => row.classList.toggle('is-active', row.dataset.indexRow === slug));
         panels.forEach((panel) => {
-            const active = panel.dataset.showcasePanel === tab.dataset.showcaseTab;
+            const active = panel.dataset.indexPanel === slug;
             panel.hidden = !active;
             panel.classList.remove('is-entering');
             if (active && !reduceMotion) {
-                void panel.offsetWidth; // restart the crossfade/rise
+                void panel.offsetWidth; // restart the sheet sweep
                 panel.classList.add('is-entering');
             }
         });
-        if (focus) tab.focus();
+        if (focus) button.focus();
     };
-    tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(tab));
-        tab.addEventListener('keydown', (event) => {
+    buttons.forEach((button, position) => {
+        button.addEventListener('click', () => activate(button));
+        button.addEventListener('focus', () => activate(button));
+        button.addEventListener('mouseenter', () => activate(button));
+        button.addEventListener('keydown', (event) => {
             let next = null;
-            if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
-            if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
-            if (event.key === 'Home') next = tabs[0];
-            if (event.key === 'End') next = tabs[tabs.length - 1];
+            if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = buttons[(position + 1) % buttons.length];
+            if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = buttons[(position - 1 + buttons.length) % buttons.length];
+            if (event.key === 'Home') next = buttons[0];
+            if (event.key === 'End') next = buttons[buttons.length - 1];
             if (next) { event.preventDefault(); activate(next, true); }
         });
     });
@@ -231,4 +238,93 @@ if (quoteForm) {
 
 if (document.querySelector('[data-quote-success]')) {
     try { sessionStorage.removeItem('alecz-quote-draft'); } catch { /* optional */ }
+}
+
+// Project index filters: category chips hide/show rows with a soft
+// sheet rise; original numbering is kept (it is an index, after all).
+// If the active project is filtered out, the preview moves to the
+// first visible row. Without JS every row stays visible.
+const filterButtons = [...document.querySelectorAll('[data-index-filter]')];
+if (filterButtons.length) {
+    const rows = [...document.querySelectorAll('[data-index-row]')];
+    const applyFilter = (button) => {
+        const filter = button.dataset.indexFilter;
+        filterButtons.forEach((other) => {
+            const active = other === button;
+            other.classList.toggle('is-active', active);
+            other.setAttribute('aria-pressed', String(active));
+        });
+        let visibleIndex = 0;
+        rows.forEach((row) => {
+            const show = filter === 'all' || row.dataset.category === filter;
+            row.hidden = !show;
+            row.classList.remove('is-filter-entering');
+            if (show && !reduceMotion) {
+                row.style.setProperty('--filter-delay', `${Math.min(visibleIndex, 6) * 70}ms`);
+                void row.offsetWidth;
+                row.classList.add('is-filter-entering');
+            }
+            if (show) visibleIndex += 1;
+        });
+        const activeRow = rows.find((row) => row.classList.contains('is-active'));
+        if (activeRow && activeRow.hidden) {
+            const firstVisible = rows.find((row) => !row.hidden);
+            firstVisible?.querySelector('[data-index-button]')?.click();
+        }
+    };
+    filterButtons.forEach((button, position) => {
+        button.addEventListener('click', () => applyFilter(button));
+        button.addEventListener('keydown', (event) => {
+            let next = null;
+            if (event.key === 'ArrowRight') next = filterButtons[(position + 1) % filterButtons.length];
+            if (event.key === 'ArrowLeft') next = filterButtons[(position - 1 + filterButtons.length) % filterButtons.length];
+            if (event.key === 'Home') next = filterButtons[0];
+            if (event.key === 'End') next = filterButtons[filterButtons.length - 1];
+            if (next) { event.preventDefault(); applyFilter(next); next.focus(); }
+        });
+    });
+}
+
+// Chapter-aware pill menu: the link for the chapter in view is marked,
+// and a fine terracotta line tracks reading progress along the pill.
+const chapterLinks = [...document.querySelectorAll('[data-chapter-link]')];
+const chapterSections = chapterLinks
+    .map((link) => document.getElementById(link.dataset.chapterLink))
+    .filter(Boolean);
+if (chapterSections.length && 'IntersectionObserver' in window) {
+    const chapterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            chapterLinks.forEach((link) => {
+                const active = link.dataset.chapterLink === entry.target.id;
+                link.classList.toggle('is-active', active);
+                if (active) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-38% 0px -55% 0px' });
+    chapterSections.forEach((section) => chapterObserver.observe(section));
+}
+
+// Reading progress + kinetic hero type share one rAF-throttled scroll
+// listener. Transform/CSS variables only: no layout work, no jank.
+const progressBar = document.querySelector('[data-reading-progress]');
+const heroTitle = document.querySelector('.hero h1');
+if (progressBar || heroTitle) {
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (progressBar) progressBar.style.setProperty('--reading-progress', progress.toFixed(4));
+        if (heroTitle && !reduceMotion) {
+            const kinetic = Math.min(1, window.scrollY / (window.innerHeight * 0.9));
+            heroTitle.style.setProperty('--kinetic', kinetic.toFixed(4));
+        }
+    };
+    update();
+    window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
 }

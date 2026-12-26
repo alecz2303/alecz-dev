@@ -29,60 +29,98 @@ class HomePageTest extends TestCase
             ->assertSee('Start a project');
     }
 
-    public function test_selected_work_is_a_clean_list_with_mi_agenda_ar_first(): void
+    public function test_selected_work_is_an_editorial_index_with_mi_agenda_ar_first(): void
     {
         $response = $this->get('/')->assertOk();
         $response
             ->assertSee('Proyectos selectos')
+            ->assertSee('Todo el trabajo, de un vistazo.')
+            ->assertSee('data-project-index', false)
             ->assertSee('Mi Agenda AR')
-            ->assertSee('Flutter · Android')
+            ->assertSee('Citas de terapia claras para familias del CRIT.')
             ->assertSee('DocTotal')
-            ->assertSee('Laravel · SaaS')
+            ->assertSee('Agenda, pacientes y expediente para clínicas.')
             ->assertSee('Baseball App')
-            ->assertSee('Flutter · Play Store')
             ->assertSee('AcadControl')
-            ->assertSee('PHP · MySQL')
             ->assertSee('/proyectos/citas-crit')
             ->assertSee('/proyectos/doctotal')
             ->assertSee('/proyectos/baseball-app')
             ->assertSee('/proyectos/acadcontrol')
             ->assertDontSee('Citas CRIT')
-            ->assertDontSee('PROBLEMA');
+            ->assertDontSee('PROBLEMA')
+            ->assertDontSee('data-showcase', false)
+            ->assertDontSee('role="tablist"', false)
+            ->assertDontSee('also-built', false);
 
         $response->assertSee('project-visual theme-citas-crit', false)
             ->assertSee('media/projects/doctotal/home.jpg', false)
             ->assertSee('media/projects/baseball-app/en-vivo.jpg', false)
-            ->assertSee('project-visual theme-acadcontrol', false)
-            ->assertSee('data-showcase', false);
+            ->assertSee('project-visual theme-acadcontrol', false);
 
+        // Index order: Mi Agenda AR, DocTotal, Baseball App, SchoolBio,
+        // AcadControl, URPE, Thomas Williams, Valvit Jewelry, PartyX.
         $content = $response->getContent();
-        $this->assertLessThan(strpos($content, 'id="doctotal"'), strpos($content, 'id="citas-crit"'));
-        $this->assertLessThan(strpos($content, 'id="baseball-app"'), strpos($content, 'id="doctotal"'));
-        $this->assertLessThan(strpos($content, 'id="acadcontrol"'), strpos($content, 'id="baseball-app"'));
+        $slugs = ['citas-crit', 'doctotal', 'baseball-app', 'digital-persona-schoolbio', 'acadcontrol', 'urpe-gestion-clinica', 'thomas-williams', 'valvit-jewelry', 'partyx'];
+        foreach ($slugs as $i => $slug) {
+            $response->assertSee('data-index-button="'.$slug.'"', false)
+                ->assertSee('id="preview-'.$slug.'"', false)
+                ->assertSee(sprintf('%02d', $i + 1));
+            if ($i > 0) {
+                $this->assertLessThan(
+                    strpos($content, 'data-index-button="'.$slug.'"'),
+                    strpos($content, 'data-index-button="'.$slugs[$i - 1].'"')
+                );
+            }
+        }
+        // First row starts pressed/active; the rest do not.
+        $this->assertSame(2, substr_count($content, 'aria-pressed="true"')); // first row + "Todos" filter
+        $this->assertSame(12, substr_count($content, 'aria-pressed="false"'));
     }
 
-    public function test_secondary_projects_remain_linked_below_selected_work(): void
+    public function test_index_covers_all_nine_projects_in_both_languages(): void
     {
-        $response = $this->get('/')->assertOk();
-        $response
-            ->assertSee('También he construido:')
-            ->assertSee('Digital Persona SchoolBio')
+        $this->get('/')->assertOk()
+            ->assertDontSee('También he construido:')
+            ->assertSee('SchoolBio')
+            ->assertSee('Asistencia escolar con huella digital.')
             ->assertSee('/proyectos/digital-persona-schoolbio')
-            ->assertSee('URPE Gestión Clínica')
+            ->assertSee('URPE')
             ->assertSee('/proyectos/urpe-gestion-clinica')
-            ->assertSee('project-visual theme-digital-persona-schoolbio', false)
-            ->assertSee('project-visual theme-urpe-gestion-clinica', false)
+            ->assertSee('media/projects/urpe/home.jpg', false)
+            ->assertSee('Thomas Williams')
+            ->assertSee('/proyectos/thomas-williams')
+            ->assertSee('Valvit Jewelry')
+            ->assertSee('/proyectos/valvit-jewelry')
             ->assertSee('project-visual theme-partyx', false)
-            ->assertSee('PartyX');
-        $content = $response->getContent();
-        $this->assertLessThan(strpos($content, 'PartyX'), strpos($content, 'AcadControl'));
+            ->assertSee('PartyX')
+            ->assertSee('Invitaciones digitales con confirmación de asistencia.')
+            ->assertSee('Captura real de la página pública')
+            ->assertSee('Captura real con datos de ejemplo')
+            ->assertSee('Interfaz ilustrada recreada, datos de ejemplo')
+            ->assertSee('Quiero algo así');
+
+        $this->get('/en')->assertOk()
+            ->assertSee('All the work, at a glance.')
+            ->assertSee('Clear therapy appointments for CRIT families.')
+            ->assertSee('School attendance by fingerprint.')
+            ->assertSee('Digital invitations with RSVP.')
+            ->assertSee('/en/projects/digital-persona-schoolbio')
+            ->assertSee('/en/projects/thomas-williams')
+            ->assertSee('Real screenshot of the public homepage')
+            ->assertSee('I want something like this')
+            ->assertDontSee('Also built:');
     }
 
-    public function test_services_are_three_short_bilingual_blocks(): void
+    public function test_services_are_index_rows_in_chapter_two(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('Qué puedo construir contigo')
+            ->assertSee('Eso que viste, puedo construirlo contigo.')
+            ->assertSee('service-index', false)
+            ->assertSee('/cotizar?type=web', false)
+            ->assertSee('/cotizar?type=mobile', false)
+            ->assertSee('/cotizar?type=integrations', false)
             ->assertSee('Plataformas web y SaaS')
             ->assertSee('Aplicaciones móviles')
             ->assertSee('Integraciones')
@@ -91,6 +129,8 @@ class HomePageTest extends TestCase
         $this->get('/en')
             ->assertOk()
             ->assertSee('What I can build with you')
+            ->assertSee('What you just saw, I can build with you.')
+            ->assertSee('/en/quote?type=web', false)
             ->assertSee('Web platforms &amp; SaaS', false)
             ->assertSee('Mobile apps')
             ->assertSee('Integrations');
@@ -108,11 +148,13 @@ class HomePageTest extends TestCase
         }
     }
 
-    public function test_about_and_stack_line_are_rendered(): void
+    public function test_about_chapter_and_stack_line_are_rendered(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('Sobre mí')
+            ->assertSee('Detrás del índice hay una sola persona.')
+            ->assertSee('about-monogram', false)
             ->assertSee('Alejandro Fedle Rueda Jiménez')
             ->assertSee('Laravel · Flutter · C#/.NET · MySQL')
             ->assertDontSee('GitHub · CI · Jira');
@@ -123,6 +165,11 @@ class HomePageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Dos formas de trabajar conmigo')
+            ->assertSee('La última hoja es tuya.')
+            ->assertSee('Guardar contacto')
+            ->assertSee('Escanea para guardar mi contacto')
+            ->assertSee('media/contact-qr.svg', false)
+            ->assertSee('/contacto.vcf', false)
             ->assertDontSee('Abrir asistente')
             ->assertDontSee('Hablar con el asistente')
             ->assertSee('href="http://localhost/cotizar"', false)
@@ -131,5 +178,98 @@ class HomePageTest extends TestCase
             ->assertSee('<meta property="og:title"', false)
             ->assertSee('<link rel="canonical" href="http://localhost">', false)
             ->assertSee('hreflang="en" href="http://localhost/en"', false);
+    }
+
+    public function test_chapters_filters_menu_and_mobile_bar_are_rendered(): void
+    {
+        $response = $this->get('/')->assertOk();
+        foreach (['01', '02', '03', '04'] as $chapter) {
+            $response->assertSee('chapter-kicker', false);
+        }
+        $content = $response->getContent();
+        $this->assertSame(4, substr_count($content, 'chapter-kicker'));
+        foreach (['proyectos', 'servicios', 'sobre-mi', 'contacto'] as $anchor) {
+            $response->assertSee('id="'.$anchor.'"', false)
+                ->assertSee('data-chapter-link="'.$anchor.'"', false)
+                ->assertSee('href="#'.$anchor.'"', false);
+        }
+        $response->assertSee('data-reading-progress', false)
+            ->assertSee('mobile-action-bar', false)
+            ->assertSee('>Cotizar</a>', false)
+            ->assertSee('https://wa.me/529611120913?text=', false)
+            ->assertSee('href="tel:+529611120913"', false)
+            ->assertSee('961 112 0913');
+        // Category counts: Salud 3, Educación 2, Web 2, Apps 2.
+        foreach (['health' => 3, 'education' => 2, 'web' => 2, 'apps' => 2] as $cat => $count) {
+            $this->assertSame($count, substr_count($content, 'data-category="'.$cat.'"'), $cat);
+            $response->assertSee('data-index-filter="'.$cat.'"', false);
+        }
+        $response->assertSee('data-index-filter="all"', false)
+            ->assertSee('>Todos</button>', false)
+            ->assertSee('>Salud</button>', false)
+            ->assertSee('>Educación</button>', false)
+            ->assertSee('>Apps</button>', false);
+
+        $this->get('/en')->assertOk()
+            ->assertSee('>All</button>', false)
+            ->assertSee('>Health</button>', false)
+            ->assertSee('>Education</button>', false)
+            ->assertSee('Save contact')
+            ->assertSee('Scan to save my contact')
+            ->assertSee('/en/contact.vcf', false)
+            ->assertSee('>Get a quote</a>', false);
+
+        // Mobile bar hides on the quote page so it never competes
+        // with the step navigation.
+        $this->get('/cotizar')->assertOk()->assertDontSee('mobile-action-bar', false);
+        $this->get('/en/quote')->assertOk()->assertDontSee('mobile-action-bar', false);
+        // Detail pages mark Proyectos active in the pill menu.
+        $this->get('/proyectos/doctotal')->assertOk()
+            ->assertSee('data-chapter-link="proyectos" class="is-active"', false);
+    }
+
+    public function test_mobile_bar_uses_configured_channels_only(): void
+    {
+        config()->set('profile.contact.email', 'hola@example.com');
+        config()->set('profile.contact.whatsapp', null);
+        $this->get('/')->assertOk()
+            ->assertSee('href="mailto:hola@example.com"', false)
+            ->assertSee('>Correo</a>', false)
+            ->assertSee('>LinkedIn</a>', false);
+
+        config()->set('profile.contact.whatsapp', '+52 961 000 0000');
+        $this->get('/')->assertOk()
+            ->assertSee('https://wa.me/529610000000', false)
+            ->assertSee('>WhatsApp</a>', false);
+    }
+
+    public function test_vcard_download_has_only_public_data(): void
+    {
+        config()->set('profile.contact.email', null);
+        $response = $this->get('/contacto.vcf')->assertOk();
+        $response->assertHeader('Content-Type', 'text/vcard; charset=UTF-8');
+        $this->assertStringContainsString('attachment; filename="alejandro-rueda.vcf"',
+            $response->headers->get('Content-Disposition'));
+        $body = $response->getContent();
+        foreach (['BEGIN:VCARD', 'FN:Alejandro Rueda', 'TITLE:Laravel & Flutter Developer',
+                  'URL:https://alecz.dev', 'https://www.linkedin.com/in/aleczrueda', 'END:VCARD'] as $line) {
+            $this->assertStringContainsString($line, $body);
+        }
+        $this->assertStringContainsString('TEL;TYPE=CELL:+529611120913', $body);
+        $this->assertStringNotContainsString('EMAIL', $body);
+
+        config()->set('profile.contact.email', 'hola@example.com');
+        $this->assertStringContainsString('EMAIL;type=INTERNET:hola@example.com',
+            $this->get('/en/contact.vcf')->assertOk()->getContent());
+    }
+
+    public function test_quote_type_can_be_preselected_from_services(): void
+    {
+        $this->get('/cotizar?type=mobile')->assertOk()
+            ->assertSee('value="mobile" checked', false);
+        $this->get('/en/quote?type=integrations')->assertOk()
+            ->assertSee('value="integrations" checked', false);
+        $this->get('/cotizar?type=nope')->assertOk()
+            ->assertDontSee('checked', false);
     }
 }

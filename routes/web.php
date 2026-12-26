@@ -77,3 +77,29 @@ Route::get('/sitemap.xml', function () {
     return response($xml, 200)
         ->header('Content-Type', 'application/xml; charset=UTF-8');
 })->name('sitemap');
+
+$vcard = function () {
+    $lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Alejandro Rueda',
+        'N:Rueda;Alejandro;;;',
+        'TITLE:Laravel & Flutter Developer',
+        'URL:https://alecz.dev',
+        'URL;type=LinkedIn:https://www.linkedin.com/in/aleczrueda',
+        'ADR;type=HOME:;;;;;;Mexico',
+    ];
+    if ($whatsapp = config('profile.contact.whatsapp')) {
+        $lines[] = 'TEL;TYPE=CELL:+'.preg_replace('/\D+/', '', $whatsapp);
+    }
+    if ($email = config('profile.contact.email')) {
+        $lines[] = 'EMAIL;type=INTERNET:'.$email;
+    }
+    $lines[] = 'END:VCARD';
+
+    return response(implode("\r\n", $lines)."\r\n", 200)
+        ->header('Content-Type', 'text/vcard; charset=UTF-8')
+        ->header('Content-Disposition', 'attachment; filename="alejandro-rueda.vcf"');
+};
+Route::get('/contacto.vcf', $vcard)->name('contact.vcf');
+Route::get('/en/contact.vcf', $vcard)->name('en.contact.vcf');

@@ -23,7 +23,7 @@ return [
         ],
         'projects' => [
             'title' => 'Selected work',
-            'case_study' => 'View case study', 'more' => 'Also built:',
+            'case_study' => 'View case study',
         ],
         'about' => [
             'title' => 'About',
@@ -43,14 +43,46 @@ return [
         ],
     ],
 
-    'showcase' => [
+    'index' => [
+        'heading' => 'All the work, at a glance.',
+        'intro' => 'Nine real products, none hidden behind tabs. Hover, tap or use the keyboard: the preview changes like a page settling over the last.',
+        'list_label' => 'Project index',
+        'preview_label' => 'Project preview',
         'real_capture' => 'Real screenshot of the public homepage',
         'real_screen' => 'Real product screen',
         'illustrated' => 'Illustrated interface based on the real product',
         'real_example' => 'Real screenshot with example data',
         'recreated' => 'Recreated illustrated interface, example data',
         'want_similar' => 'I want something like this',
-        'tabs_label' => 'Featured projects',
+        'items' => [
+            'citas-crit' => ['name' => 'Mi Agenda AR', 'sector' => 'Health', 'stack' => 'Flutter', 'desc' => 'Clear therapy appointments for CRIT families.'],
+            'doctotal' => ['name' => 'DocTotal', 'sector' => 'Health', 'stack' => 'Laravel', 'desc' => 'Scheduling, patients and records for clinics.'],
+            'baseball-app' => ['name' => 'Baseball App', 'sector' => 'Sports', 'stack' => 'Flutter', 'desc' => 'Live scorekeeping, published on the Play Store.'],
+            'digital-persona-schoolbio' => ['name' => 'SchoolBio', 'sector' => 'Education', 'stack' => 'C# · Biometrics', 'desc' => 'School attendance by fingerprint.'],
+            'acadcontrol' => ['name' => 'AcadControl', 'sector' => 'Education', 'stack' => 'PHP', 'desc' => 'Students, payments and alerts for a school.'],
+            'urpe-gestion-clinica' => ['name' => 'URPE', 'sector' => 'Health', 'stack' => 'Laravel', 'desc' => 'Pediatric rehab scheduling and follow-up.'],
+            'thomas-williams' => ['name' => 'Thomas Williams', 'sector' => 'Web', 'stack' => 'WordPress', 'desc' => 'Bilingual website for a Texas CPA firm.'],
+            'valvit-jewelry' => ['name' => 'Valvit Jewelry', 'sector' => 'E-commerce', 'stack' => 'WooCommerce', 'desc' => 'Online jewelry store.'],
+            'partyx' => ['name' => 'PartyX', 'sector' => 'Events', 'stack' => 'Laravel', 'desc' => 'Digital invitations with RSVP.'],
+        ],
+    ],
+    'filters' => [
+        'label' => 'Filter projects by category',
+        'all' => 'All', 'health' => 'Health', 'education' => 'Education', 'web' => 'Web', 'apps' => 'Apps',
+    ],
+    'mobile' => [
+        'label' => 'Quick actions', 'quote' => 'Get a quote', 'email' => 'Email', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hi Alejandro, I saw your portfolio and I would like to talk about a project',
+    ],
+    'chapters' => [
+        'services_heading' => 'What you just saw, I can build with you.',
+        'services_intro' => 'The nine projects in the index came from three crafts. Pick yours and the quote form opens with that type already selected.',
+        'about_heading' => 'Behind the index there is one person.',
+        'about_place' => 'Mexico · US time zones',
+        'contact_heading' => 'The last page is yours.',
+        'contact_intro' => 'If you made it this far, you have seen the work. Tell me what comes next: a remote role on your team, or a product built together.',
+        'linkedin' => 'LinkedIn ↗',
+        'save_contact' => 'Save contact',
+        'scan_qr' => 'Scan to save my contact',
     ],
     'quote' => [
         'meta_title' => 'Start a project · Alecz',

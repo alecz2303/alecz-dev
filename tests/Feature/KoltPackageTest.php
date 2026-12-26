@@ -9,15 +9,16 @@ use Tests\TestCase;
 
 class KoltPackageTest extends TestCase
 {
-    public function test_pill_menu_reveals_and_showcase_with_real_captures_are_rendered(): void
+    public function test_pill_menu_reveals_and_editorial_index_with_real_captures_are_rendered(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('nav-pill', false)
             ->assertSee('data-quote-link', false)
             ->assertSee('href="http://localhost/cotizar"', false)
-            ->assertSee('data-showcase', false)
-            ->assertSee('role="tablist"', false)
+            ->assertSee('data-project-index', false)
+            ->assertSee('project-index-list', false)
+            ->assertDontSee('role="tablist"', false)
             ->assertSee('media/projects/doctotal/home.jpg', false)
             ->assertSee('media/projects/urpe/home.jpg', false)
             ->assertSee('Captura real de la página pública')
@@ -112,17 +113,32 @@ class KoltPackageTest extends TestCase
         // Fast scroll settles passed content instantly; no invisible gaps.
         $this->assertStringContainsString('is-instant', $css);
         $this->assertStringContainsString('is-instant', $js);
-        // Slower showcase crossfade and quote sheet (~1.08s) to match.
-        $this->assertStringContainsString('showcase-in .85s', $css);
+        // Editorial index preview sweep (~.95s) and quote sheet (~1.08s).
+        $this->assertStringContainsString('index-in .95s', $css);
+        $this->assertStringContainsString('position: sticky', $css);
+        $this->assertStringContainsString('data-index-button', $js);
+        $this->assertStringContainsString('aria-pressed', $js);
+        $this->assertStringContainsString('ArrowDown', $js);
+        $this->assertStringNotContainsString('data-showcase', $js);
+        $this->assertStringNotContainsString('.showcase-', $css);
         $this->assertStringContainsString('transition: transform 1.08s', $css);
         $this->assertStringContainsString('sheet-arrive 1.05s', $css);
         $this->assertStringContainsString('}, 1090);', $js);
-        // Showcase crossfade restart and Firefox-safe quote sheet overlay.
+        // Index preview sweep restart and Firefox-safe quote sheet overlay.
         $this->assertStringContainsString('is-entering', $css);
         $this->assertStringContainsString('is-entering', $js);
         $this->assertStringContainsString('quote-sheet-overlay', $css);
         $this->assertStringContainsString('quote-sheet-overlay', $js);
         $this->assertStringContainsString('sheet-arrive', $css);
+        // Chapter menu, reading progress, kinetic type and filters.
+        $this->assertStringContainsString('data-chapter-link', $js);
+        $this->assertStringContainsString('--reading-progress', $js);
+        $this->assertStringContainsString('--kinetic', $js);
+        $this->assertStringContainsString('data-index-filter', $js);
+        $this->assertStringContainsString('.chapter-kicker', $css);
+        $this->assertStringContainsString('.mobile-action-bar', $css);
+        $this->assertStringContainsString('safe-area-inset-bottom', $css);
+        $this->assertStringContainsString('scaleX(calc(1 + var(--kinetic', $css);
         $this->assertStringNotContainsString('startViewTransition', $js);
         $this->assertStringNotContainsString('@view-transition', $css);
     }

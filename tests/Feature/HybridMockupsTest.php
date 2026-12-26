@@ -23,7 +23,7 @@ class HybridMockupsTest extends TestCase
         $this->get('/en')
             ->assertOk()
             ->assertSee('Real Baseball App screen', false)
-            ->assertSee('Real SchoolBio dashboard with example data', false)
+            ->assertSee('SchoolBio — Real screenshot with example data', false)
             ->assertSee('Real screenshot with example data');
     }
 
@@ -37,9 +37,8 @@ class HybridMockupsTest extends TestCase
             // DocTotal: sidebar + welcome + priority appointment.
             ->assertSee('resumen de tu consultorio para hoy', false)
             ->assertSee('SIGUIENTE CITA', false)
-            // URPE: dashboard title, badge and stat cards.
-            ->assertSee('Hoy en URPE', false)
-            ->assertSee('Cada paso cuenta', false)
+            // URPE shows its real public homepage capture in the index.
+            ->assertSee('media/projects/urpe/home.jpg', false)
             // PartyX: welcome, countdown and RSVP.
             ->assertSee('Confirmar asistencia', false)
             // AcadControl: recreated panel, everything changed to example data.
@@ -50,13 +49,13 @@ class HybridMockupsTest extends TestCase
             ->assertSee('Interfaz ilustrada recreada, datos de ejemplo');
     }
 
-    public function test_schoolbio_thomas_and_valvit_showcase_and_detail_pages(): void
+    public function test_schoolbio_thomas_and_valvit_index_rows_and_detail_pages(): void
     {
         foreach (['/', '/en'] as $home) {
             $this->get($home)->assertOk()
-                ->assertSee('data-showcase-tab="digital-persona-schoolbio"', false)
-                ->assertSee('data-showcase-tab="thomas-williams"', false)
-                ->assertSee('data-showcase-tab="valvit-jewelry"', false);
+                ->assertSee('data-index-button="digital-persona-schoolbio"', false)
+                ->assertSee('data-index-button="thomas-williams"', false)
+                ->assertSee('data-index-button="valvit-jewelry"', false);
         }
         $this->get('/proyectos/thomas-williams')->assertOk()
             ->assertSee('Thomas Williams, CPA, PLLC')

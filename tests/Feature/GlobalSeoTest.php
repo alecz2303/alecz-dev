@@ -27,7 +27,7 @@ class GlobalSeoTest extends TestCase
             ->assertSee('Freelance product development project')
             ->assertSee('I work remotely with teams and clients worldwide.')
             ->assertDontSee('href="https://github.com/alecz2303"', false)
-            ->assertDontSee('href="https://www.linkedin.com/in/aleczrueda"', false);
+            ->assertSee('href="https://www.linkedin.com/in/aleczrueda"', false);
     }
 
     public function test_spanish_home_keeps_the_same_facts_in_spanish(): void
@@ -49,7 +49,7 @@ class GlobalSeoTest extends TestCase
             ->assertSee('Trabajo a distancia con equipos y clientes de todo el mundo.')
             ->assertDontSee('github.com/alecz2303', false)
             ->assertDontSee('href="https://github.com/alecz2303"', false)
-            ->assertDontSee('href="https://www.linkedin.com/in/aleczrueda"', false);
+            ->assertSee('href="https://www.linkedin.com/in/aleczrueda"', false);
     }
 
     public function test_both_contact_paths_lead_to_the_existing_channels(): void

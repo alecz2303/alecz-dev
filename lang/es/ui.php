@@ -24,7 +24,7 @@ return [
         ],
         'projects' => [
             'title' => 'Proyectos selectos',
-            'case_study' => 'Ver caso', 'more' => 'También he construido:',
+            'case_study' => 'Ver caso',
         ],
         'about' => [
             'title' => 'Sobre mí',
@@ -44,14 +44,46 @@ return [
         ],
     ],
 
-    'showcase' => [
+    'index' => [
+        'heading' => 'Todo el trabajo, de un vistazo.',
+        'intro' => 'Nueve productos reales, sin esconder ninguno detrás de pestañas. Pasa el cursor, toca o usa el teclado: la vista previa cambia como una hoja que se encima.',
+        'list_label' => 'Índice de proyectos',
+        'preview_label' => 'Vista previa del proyecto',
         'real_capture' => 'Captura real de la página pública',
         'real_screen' => 'Pantalla real del producto',
         'illustrated' => 'Interfaz ilustrada a partir del producto real',
         'real_example' => 'Captura real con datos de ejemplo',
         'recreated' => 'Interfaz ilustrada recreada, datos de ejemplo',
         'want_similar' => 'Quiero algo así',
-        'tabs_label' => 'Proyectos destacados',
+        'items' => [
+            'citas-crit' => ['name' => 'Mi Agenda AR', 'sector' => 'Salud', 'stack' => 'Flutter', 'desc' => 'Citas de terapia claras para familias del CRIT.'],
+            'doctotal' => ['name' => 'DocTotal', 'sector' => 'Salud', 'stack' => 'Laravel', 'desc' => 'Agenda, pacientes y expediente para clínicas.'],
+            'baseball-app' => ['name' => 'Baseball App', 'sector' => 'Deporte', 'stack' => 'Flutter', 'desc' => 'Marcador en vivo, publicado en Play Store.'],
+            'digital-persona-schoolbio' => ['name' => 'SchoolBio', 'sector' => 'Educación', 'stack' => 'C# · Biometría', 'desc' => 'Asistencia escolar con huella digital.'],
+            'acadcontrol' => ['name' => 'AcadControl', 'sector' => 'Educación', 'stack' => 'PHP', 'desc' => 'Alumnos, pagos y alertas de una escuela.'],
+            'urpe-gestion-clinica' => ['name' => 'URPE', 'sector' => 'Salud', 'stack' => 'Laravel', 'desc' => 'Citas y seguimiento de rehabilitación pediátrica.'],
+            'thomas-williams' => ['name' => 'Thomas Williams', 'sector' => 'Web', 'stack' => 'WordPress', 'desc' => 'Sitio bilingüe para una firma CPA en Texas.'],
+            'valvit-jewelry' => ['name' => 'Valvit Jewelry', 'sector' => 'E-commerce', 'stack' => 'WooCommerce', 'desc' => 'Tienda de joyería en línea.'],
+            'partyx' => ['name' => 'PartyX', 'sector' => 'Eventos', 'stack' => 'Laravel', 'desc' => 'Invitaciones digitales con confirmación de asistencia.'],
+        ],
+    ],
+    'filters' => [
+        'label' => 'Filtrar proyectos por categoría',
+        'all' => 'Todos', 'health' => 'Salud', 'education' => 'Educación', 'web' => 'Web', 'apps' => 'Apps',
+    ],
+    'mobile' => [
+        'label' => 'Acciones rápidas', 'quote' => 'Cotizar', 'email' => 'Correo', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'whatsapp_text' => 'Hola Alejandro, vi tu portafolio y quiero platicar de un proyecto',
+    ],
+    'chapters' => [
+        'services_heading' => 'Eso que viste, puedo construirlo contigo.',
+        'services_intro' => 'Los nueve proyectos del índice salieron de tres oficios. Elige el tuyo y el cotizador abre con ese tipo ya marcado.',
+        'about_heading' => 'Detrás del índice hay una sola persona.',
+        'about_place' => 'México · husos horarios de EE. UU.',
+        'contact_heading' => 'La última hoja es tuya.',
+        'contact_intro' => 'Si llegaste hasta aquí, ya viste el trabajo. Cuéntame qué sigue: un puesto remoto en tu equipo o un producto construido juntos.',
+        'linkedin' => 'LinkedIn ↗',
+        'save_contact' => 'Guardar contacto',
+        'scan_qr' => 'Escanea para guardar mi contacto',
     ],
     'quote' => [
         'meta_title' => 'Cotizar un proyecto · Alecz',
