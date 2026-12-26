@@ -9,7 +9,7 @@
 @php($slug = $project['slug'])
 @php($isPhone = in_array($slug, ['citas-crit', 'baseball-app', 'partyx'], true))
 @php($isEn = app()->getLocale() === 'en')
-<div class="project-visual theme-{{ $slug }} mockup-stage">
+<div class="project-visual theme-{{ $slug }} mockup-stage {{ $isPhone ? 'is-phone' : 'is-browser' }}{{ ($detail ?? false) ? ' mockup-detail' : '' }}">
     <div class="device {{ $isPhone ? 'device-phone' : 'device-browser' }}" @unless(in_array($slug, ['baseball-app', 'digital-persona-schoolbio'], true)) aria-hidden="true" @endunless>
         @if ($isPhone)
             <span class="device-notch" aria-hidden="true"></span>

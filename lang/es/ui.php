@@ -46,7 +46,7 @@ return [
     'case' => [
         'back' => '← Proyectos selectos', 'snapshot' => 'Product snapshot', 'proof' => 'Lo que ya existe',
         'proof_label' => 'Evidencia funcional del proyecto',
-        'proof_note' => 'La presentación visual usa únicamente capacidades y datos reales del proyecto. Las capturas se muestran solo cuando existe media configurada.',
+        'proof_note' => 'El mockup usa la captura real cuando existe una segura; en los demás casos reproduce la interfaz real del producto con datos genéricos.',
         'visual_label' => 'Resumen visual de :project basado en información real del proyecto', 'gallery' => 'Galería de :project',
         'context' => 'El contexto.', 'problem' => 'El problema.', 'solution' => 'La solución.', 'problem_solution' => 'Problema y solución',
         'capabilities' => 'Qué resuelve.', 'capabilities_intro' => 'Capacidades implementadas que forman parte del producto y su operación real.',

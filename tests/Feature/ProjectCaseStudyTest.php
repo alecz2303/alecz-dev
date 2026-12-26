@@ -32,12 +32,35 @@ class ProjectCaseStudyTest extends TestCase
             ->assertSee('data-chat-open', false);
     }
 
-    public function test_code_derived_previews_are_truthfully_labeled_in_both_locales(): void
+    public function test_each_case_study_shows_its_mockup_prominently_and_truthfully_labeled(): void
     {
-        foreach (['citas-crit','baseball-app','doctotal','urpe-gestion-clinica'] as $slug) {
-            $this->get('/proyectos/'.$slug)->assertOk()->assertSee('CODE-DERIVED PREVIEW')->assertSee('Representación editorial derivada de código verificado del producto; no es una captura de la aplicación en ejecución.')->assertDontSee('Product snapshot');
-            $this->get('/en/projects/'.$slug)->assertOk()->assertSee('CODE-DERIVED PREVIEW')->assertSee('Editorial representation derived from verified product code; it is not a runtime screenshot.')->assertDontSee('Product snapshot');
+        $markers = [
+            'citas-crit' => ['device device-phone', 'Cargar nueva agenda PDF'],
+            'digital-persona-schoolbio' => ['device device-browser', 'media/projects/schoolbio/registro-biometrico.webp'],
+            'baseball-app' => ['device device-phone', 'media/projects/baseball-app/en-vivo.jpg'],
+            'doctotal' => ['device device-browser', 'SIGUIENTE CITA'],
+            'urpe-gestion-clinica' => ['device device-browser', 'Hoy en URPE'],
+            'acadcontrol' => ['device device-browser', 'Alumno A'],
+        ];
+        foreach ($markers as $slug => [$frame, $marker]) {
+            $this->get('/proyectos/'.$slug)->assertOk()
+                ->assertSee('case-visual is-mockup', false)
+                ->assertSee('mockup-detail', false)
+                ->assertSee($frame, false)
+                ->assertSee($marker, false);
+            $this->get('/en/projects/'.$slug)->assertOk()
+                ->assertSee('case-visual is-mockup', false)
+                ->assertSee($frame, false)
+                ->assertSee($marker, false);
         }
+        foreach (['citas-crit', 'doctotal', 'urpe-gestion-clinica'] as $slug) {
+            $this->get('/proyectos/'.$slug)->assertSee('Interfaz ilustrada que reproduce la estructura y los colores reales del producto');
+            $this->get('/en/projects/'.$slug)->assertSee('Illustrated interface mirroring the real product layout and colours');
+        }
+        $this->get('/proyectos/baseball-app')->assertSee('Pantalla real del producto');
+        $this->get('/en/projects/baseball-app')->assertSee('Real product screen');
+        $html = $this->get('/proyectos/digital-persona-schoolbio')->assertOk()->getContent();
+        $this->assertSame(1, substr_count($html, 'registro-biometrico.webp'));
     }
 
     public function test_visual_audit_registry_classifies_every_featured_project(): void
@@ -53,13 +76,17 @@ class ProjectCaseStudyTest extends TestCase
 
     public function test_schoolbio_uses_real_public_safe_media_in_spanish_and_english(): void
     {
-        $this->get('/proyectos/digital-persona-schoolbio')->assertOk()->assertSee('media/projects/schoolbio/registro-biometrico.webp')->assertSee('Registro biométrico real de SchoolBio')->assertDontSee('CODE-DERIVED PREVIEW');
-        $this->get('/en/projects/digital-persona-schoolbio')->assertOk()->assertSee('media/projects/schoolbio/registro-biometrico.webp')->assertSee('Real SchoolBio biometric enrollment')->assertDontSee('CODE-DERIVED PREVIEW');
+        $this->get('/proyectos/digital-persona-schoolbio')->assertOk()->assertSee('media/projects/schoolbio/registro-biometrico.webp')->assertSee('Registro biométrico real de SchoolBio');
+        $this->get('/en/projects/digital-persona-schoolbio')->assertOk()->assertSee('media/projects/schoolbio/registro-biometrico.webp')->assertSee('Real SchoolBio biometric enrollment');
     }
 
-    public function test_acadcontrol_keeps_fallback_when_no_verifiable_public_visual_exists(): void
+    public function test_acadcontrol_mockup_is_labeled_as_drawn_from_case_description(): void
     {
-        $this->get('/proyectos/acadcontrol')->assertOk()->assertSee('Product snapshot')->assertDontSee('CODE-DERIVED PREVIEW');
+        $this->get('/proyectos/acadcontrol')->assertOk()
+            ->assertSee('Alumno A')
+            ->assertSee('Interfaz ilustrada a partir de la descripción del caso');
+        $this->get('/en/projects/acadcontrol')->assertOk()
+            ->assertSee('Illustrated interface drawn from the case description');
     }
 
     public function test_baseball_case_study_describes_product_depth(): void

@@ -10,8 +10,6 @@
 @php($media = collect($configuredMedia ?? ($project['media'] ?? [])))
 @php($heroMedia = $media->firstWhere('role', 'hero') ?? $media->first())
 @php($galleryMedia = $media->reject(fn ($item) => $heroMedia && ($item['src'] ?? null) === ($heroMedia['src'] ?? null))->values())
-@php($visualAudit = config('project_visuals.'.$project['slug']))
-@php($preview = ($visualAudit['classification'] ?? null) === 'CODE-DERIVED PREVIEW' ? ($visualAudit[app()->getLocale()] ?? null) : null)
 @php($case = __('ui.case'))
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 @php($homeRoute = app()->getLocale() === 'en' ? 'en.home' : 'home')
@@ -25,18 +23,23 @@
     </header>
 
     <section class="case-showcase" aria-labelledby="showcase-title" data-reveal>
+        <h2 id="showcase-title" class="sr-only">{{ $case['snapshot'] }} · {{ $project['name'] }}</h2>
         <div class="case-showcase-shell">
-            @if ($heroMedia)
-                <figure class="case-visual is-media"><img src="{{ asset($heroMedia['src']) }}" alt="{{ $heroMedia['alt'] ?? $project['name'] }}">@if (!empty($heroMedia['caption']))<figcaption>{{ $heroMedia['caption'] }}</figcaption>@endif</figure>
-            @elseif ($preview)
-                <figure class="case-visual is-code-preview preview-{{ $visualAudit['theme'] ?? 'default' }}" aria-labelledby="showcase-title">
-                    <div class="code-preview-bar"><span>{{ $preview['label'] }}</span><strong>CODE-DERIVED PREVIEW</strong></div>
-                    <div class="code-preview-window"><div class="code-preview-sidebar"><span class="preview-mark">{{ mb_substr($project['name'], 0, 1) }}</span>@foreach(array_slice($preview['items'],0,4) as $item)<i></i>@endforeach</div><div class="code-preview-main"><p class="code-preview-eyebrow">{{ $project['type'] }}</p><h2 id="showcase-title">{{ $preview['title'] }}</h2><p>{{ $preview['subtitle'] }}</p><div class="code-preview-grid">@foreach($preview['items'] as $item)<div><span>{{ str_pad((string)$loop->iteration,2,'0',STR_PAD_LEFT) }}</span><strong>{{ $item }}</strong><i></i><i></i></div>@endforeach</div></div></div>
-                    <figcaption>{{ $isEnglish ? 'Editorial representation derived from verified product code; it is not a runtime screenshot.' : 'Representación editorial derivada de código verificado del producto; no es una captura de la aplicación en ejecución.' }}</figcaption>
-                </figure>
-            @else
-                <div class="case-visual" role="img" aria-label="{{ __('ui.case.visual_label', ['project'=>$project['name']]) }}"><div class="case-visual-fallback"><div class="case-visual-kicker"><span id="showcase-title">{{ $case['snapshot'] }}</span><span>{{ $project['status'] }}</span></div><div><h2 class="case-visual-name">{{ $project['name'] }}</h2><p class="case-visual-signal">{{ $project['signal'] }}</p><ul class="case-visual-stack" aria-label="Stack · {{ $project['name'] }}">@foreach (array_slice($project['stack'], 0, 6) as $technology)<li>{{ $technology }}</li>@endforeach</ul></div></div></div>
-            @endif
+            @php($realScreenshot = in_array($project['slug'], ['baseball-app', 'digital-persona-schoolbio'], true))
+            <figure class="case-visual is-mockup">
+                @include('partials.project-preview', ['project' => $project, 'eager' => true, 'detail' => true])
+                <figcaption>
+                    @if ($project['slug'] === 'digital-persona-schoolbio' && !empty($heroMedia['caption']))
+                        {{ $heroMedia['caption'] }}
+                    @elseif ($realScreenshot)
+                        {{ $isEnglish ? 'Real product screen shown inside a device frame.' : 'Pantalla real del producto dentro de un marco de dispositivo.' }}
+                    @elseif ($project['slug'] === 'acadcontrol')
+                        {{ $isEnglish ? 'Illustrated interface drawn from the case description, with generic data; it is not a runtime screenshot.' : 'Interfaz ilustrada a partir de la descripción del caso, con datos genéricos; no es una captura de la aplicación en ejecución.' }}
+                    @else
+                        {{ $isEnglish ? 'Illustrated interface mirroring the real product layout and colours, with generic data; it is not a runtime screenshot.' : 'Interfaz ilustrada que reproduce la estructura y los colores reales del producto, con datos genéricos; no es una captura de la aplicación en ejecución.' }}
+                    @endif
+                </figcaption>
+            </figure>
             <aside class="case-proof" aria-label="{{ $case['proof_label'] }}"><div><p class="case-proof-label">{{ $case['proof'] }}</p><ul class="case-proof-list">@foreach (array_slice($project['capabilities'], 0, 5) as $capability)<li>{{ $capability }}</li>@endforeach</ul></div><p class="case-proof-note">{{ $case['proof_note'] }}</p></aside>
         </div>
         @if ($galleryMedia->isNotEmpty())<div class="case-media-gallery" aria-label="{{ __('ui.case.gallery', ['project'=>$project['name']]) }}">@foreach ($galleryMedia as $item)<figure class="case-media-item"><img src="{{ asset($item['src']) }}" alt="{{ $item['alt'] ?? $project['name'] }}" loading="lazy">@if (!empty($item['caption']))<figcaption>{{ $item['caption'] }}</figcaption>@endif</figure>@endforeach</div>@endif

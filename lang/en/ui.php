@@ -45,7 +45,7 @@ return [
     'case' => [
         'back' => '← Selected work', 'snapshot' => 'Product snapshot', 'proof' => 'What already exists',
         'proof_label' => 'Functional evidence for this project',
-        'proof_note' => 'The visual presentation uses only real project capabilities and data. Screenshots are shown only when media is configured.',
+        'proof_note' => 'The mockup uses the real screenshot when a safe one exists; otherwise it mirrors the real product interface with generic data.',
         'visual_label' => 'Visual summary of :project based on real project information', 'gallery' => ':project gallery',
         'context' => 'The context.', 'problem' => 'The problem.', 'solution' => 'The solution.', 'problem_solution' => 'Problem and solution',
         'capabilities' => 'What it solves.', 'capabilities_intro' => 'Implemented capabilities that are part of the product and its real operation.',
