@@ -10,7 +10,7 @@ return [
     ],
     'nav' => [
         'skip' => 'Saltar al contenido', 'home' => 'Alecz, inicio', 'open' => 'Abrir navegación', 'label' => 'Navegación principal',
-        'projects' => 'Proyectos', 'services' => 'Servicios', 'about' => 'Sobre mí', 'contact' => 'Contacto', 'language' => 'EN', 'language_label' => 'Cambiar idioma a inglés',
+        'projects' => 'Proyectos', 'services' => 'Servicios', 'about' => 'Sobre mí', 'contact' => 'Contacto', 'language' => 'EN', 'language_label' => 'Idioma',
     ],
     'home' => [
         'hero' => [
@@ -39,6 +39,7 @@ return [
             'project_title' => 'Inicia un proyecto con Alecz',
             'project_text' => '¿Tienes un producto que construir o un proceso que automatizar? Cuéntame el problema y para quién es; juntos podemos dar forma a la primera versión funcional.',
             'whatsapp' => 'Escribir por WhatsApp ↗', 'email' => 'Enviar correo', 'assistant' => 'Abrir asistente',
+            'copy_email' => 'Copiar', 'copied' => 'Copiado', 'copy_email_label' => 'Copiar correo electrónico',
             'pending' => 'WhatsApp y correo se activarán aquí cuando estén configurados. El asistente ya puede ayudarte a explorar el portafolio.',
         ],
     ],
@@ -56,7 +57,7 @@ return [
         'launcher' => 'Hablar con el asistente', 'panel_label' => 'Asistente del portafolio', 'title' => 'Asistente de Alecz', 'close' => 'Cerrar asistente',
         'welcome' => 'Hola. Cuéntame qué necesitas construir o mejorar. Puedo relacionarlo con proyectos reales de Alecz y, si buscas cotizar, preparar el contexto para hablar con él.',
         'topics' => ['projects'=>'Ver proyectos','services'=>'¿Qué puede construir?','lead'=>'Quiero cotizar un proyecto','contact'=>'Quiero contactarlo'],
-        'options' => 'Opciones', 'hide_options' => 'Ocultar opciones', 'input_label' => 'Escribe qué necesitas', 'placeholder' => 'Ej. Necesito una app para citas y pagos', 'send' => 'Enviar',
+        'options' => 'Opciones', 'hide_options' => 'Ocultar opciones', 'input_label' => 'Escribe qué necesitas', 'placeholder' => 'Ej. Necesito una app para citas y pagos', 'send' => 'Enviar', 'sending' => 'Enviando', 'sent' => 'Enviado ✓',
         'privacy' => 'No guardamos esta conversación en base de datos. No necesitas compartir datos sensibles. Solo se procesa para responder y preparar, si tú quieres, un resumen para contactar a Alecz.',
         'qualification' => [
             'problem'=>'¿Qué problema o proceso quieres resolver? Cuéntamelo en una o dos frases.',

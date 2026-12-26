@@ -28,7 +28,7 @@
         <h1 id="hero-title" data-reveal>{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
         <p class="hero-support" data-reveal>{{ $home['hero']['support'] }}</p>
         <div class="hero-actions" data-reveal>
-            <a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }}</a>
+            <a class="button button-primary button-arrow" href="#contacto">{{ $home['hero']['hire'] }}</a>
             <a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }}</a>
         </div>
     </div>
@@ -57,6 +57,7 @@
                         <span class="project-tag">{{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</span>
                     </span>
                     <span class="project-row-summary">{{ $project['summary'] }}</span>
+                    <span class="project-card-cta" aria-hidden="true">{{ $home['projects']['case_study'] }} <span class="cta-arrow">→</span></span>
                 </span>
             </a>
         @endforeach
@@ -68,6 +69,7 @@
                 @include('partials.project-preview', ['project' => $project])
                 <span class="also-card-name">{{ $project['name'] }}</span>
                 <span class="also-card-summary">{{ $project['summary'] }}</span>
+                <span class="project-card-cta" aria-hidden="true">{{ $home['projects']['case_study'] }} <span class="cta-arrow">→</span></span>
             </a>
         @endforeach
         @foreach ($alsoBuilt as $project)
@@ -139,7 +141,7 @@
 <footer class="site-footer">
     <p class="footer-stack"><strong>Laravel · Flutter · C#/.NET · MySQL</strong></p>
     @if ($email)
-        <p><a href="mailto:{{ $email }}">{{ $email }}</a></p>
+        <p class="footer-email"><a href="mailto:{{ $email }}">{{ $email }}</a><button class="copy-email" type="button" data-copy-email="{{ $email }}" data-copied-label="{{ $home['contact']['copied'] }} ✓" aria-label="{{ $home['contact']['copy_email_label'] }}" aria-live="polite">{{ $home['contact']['copy_email'] }}</button></p>
     @else
         <p>Alejandro Fedle Rueda Jiménez</p>
     @endif

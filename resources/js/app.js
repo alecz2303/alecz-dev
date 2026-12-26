@@ -232,15 +232,26 @@ if (chat) {
     const submitQuery = async (query) => {
         collapseQuickOptions(); addMessage(query, 'user'); input.value = '';
         if (continueQualification(query)) { input.focus(); return; }
-        input.disabled = true; submit.disabled = true; submit.textContent = '...';
+        input.disabled = true; submit.disabled = true;
+        submit.classList.add('is-sending');
+        submit.innerHTML = '<span class="send-spinner" aria-hidden="true"></span>';
+        submit.appendChild(document.createTextNode(copy.sending || copy.send));
         const pending = addMessage(copy.pending);
+        let delivered = false;
         try {
-            const reply = await askServer(query); pending.remove(); renderReply(reply);
+            const reply = await askServer(query); pending.remove(); renderReply(reply); delivered = true;
             if (reply.lead_intent && !qualification) startQualification(query);
         } catch {
-            pending.remove(); const reply = localFallback(query); renderReply(reply);
+            pending.remove(); const reply = localFallback(query); renderReply(reply); delivered = true;
             if (reply.lead_intent && !qualification) startQualification(query);
         } finally {
+            submit.classList.remove('is-sending');
+            if (delivered && copy.sent) {
+                submit.classList.add('is-sent');
+                submit.textContent = copy.sent;
+                await new Promise((resolve) => window.setTimeout(resolve, 900));
+                submit.classList.remove('is-sent');
+            }
             input.disabled = false; submit.disabled = false; submit.textContent = copy.send; input.focus();
         }
     };

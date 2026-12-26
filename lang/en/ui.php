@@ -10,7 +10,7 @@ return [
     ],
     'nav' => [
         'skip' => 'Skip to content', 'home' => 'Alecz, home', 'open' => 'Open navigation', 'label' => 'Primary navigation',
-        'projects' => 'Work', 'services' => 'Services', 'about' => 'About', 'contact' => 'Contact', 'language' => 'ES', 'language_label' => 'Switch language to Spanish',
+        'projects' => 'Work', 'services' => 'Services', 'about' => 'About', 'contact' => 'Contact', 'language' => 'ES', 'language_label' => 'Language',
     ],
     'home' => [
         'hero' => [
@@ -38,6 +38,7 @@ return [
             'project_title' => 'Start a project with Alecz',
             'project_text' => 'Have a product to build or a process to automate? Tell me the problem and who it is for — together we can shape the first working version.',
             'whatsapp' => 'Message on WhatsApp ↗', 'email' => 'Send email', 'assistant' => 'Open assistant',
+            'copy_email' => 'Copy', 'copied' => 'Copied', 'copy_email_label' => 'Copy email address',
             'pending' => 'WhatsApp and email will appear here when configured. The assistant can already help you explore the portfolio.',
         ],
     ],
@@ -55,7 +56,7 @@ return [
         'launcher' => 'Talk to the assistant', 'panel_label' => 'Portfolio assistant', 'title' => 'Alecz Assistant', 'close' => 'Close assistant',
         'welcome' => 'Hi. Tell me what you need to build or improve. I can connect your need with real Alecz projects and, if you are looking for a quote, prepare the context for a conversation with him.',
         'topics' => ['projects'=>'View projects','services'=>'What can he build?','lead'=>'I want to quote a project','contact'=>'I want to contact him'],
-        'options' => 'Options', 'hide_options' => 'Hide options', 'input_label' => 'Describe what you need', 'placeholder' => 'e.g. I need an app for appointments and payments', 'send' => 'Send',
+        'options' => 'Options', 'hide_options' => 'Hide options', 'input_label' => 'Describe what you need', 'placeholder' => 'e.g. I need an app for appointments and payments', 'send' => 'Send', 'sending' => 'Sending', 'sent' => 'Sent ✓',
         'privacy' => 'This conversation is not stored in a database. You do not need to share sensitive data. It is only processed to respond and, if you choose, prepare a summary to contact Alecz.',
         'qualification' => [
             'problem'=>'What problem or process do you want to solve? Tell me in one or two sentences.',

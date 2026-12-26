@@ -1,0 +1,177 @@
+/* Sober microinteractions — terracotta on paper, no template shine.
+   Every effect confirms an action or guides the eye; all of it
+   turns off under prefers-reduced-motion. */
+
+/* 1. Living project cards */
+.project-card .project-visual,
+a.also-card .project-visual {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.project-visual svg { transition: transform .35s ease; }
+.project-card:hover .project-visual,
+.project-card:focus-visible .project-visual,
+a.also-card:hover .project-visual,
+a.also-card:focus-visible .project-visual {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(26, 24, 21, .10);
+}
+.project-card:hover .project-visual svg,
+.project-card:focus-visible .project-visual svg,
+a.also-card:hover .project-visual svg,
+a.also-card:focus-visible .project-visual svg {
+    transform: scale(1.03);
+}
+.project-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .7rem;
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+.project-card-cta .cta-arrow { transition: transform .25s ease; }
+.project-card:hover .project-card-cta,
+.project-card:focus-visible .project-card-cta,
+a.also-card:hover .project-card-cta,
+a.also-card:focus-visible .project-card-cta {
+    opacity: 1;
+    transform: none;
+}
+.project-card:hover .cta-arrow,
+.project-card:focus-visible .cta-arrow { transform: translateX(3px); }
+/* Touch: no hover to reveal with, so the cue is simply there. */
+@media (hover: none) {
+    .project-card-cta { opacity: 1; transform: none; }
+}
+
+/* 2. CTA buttons that answer */
+.button { transition: background .2s ease, color .2s ease, border-color .2s ease, transform .15s ease; }
+.button:active { transform: scale(.98); }
+.button-primary:hover,
+.button-primary:focus-visible { background: var(--accent); }
+.button-arrow::after {
+    content: '→';
+    transition: transform .2s ease;
+}
+.button-arrow:hover::after,
+.button-arrow:focus-visible::after { transform: translateX(3px); }
+.button-secondary:hover,
+.button-secondary:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+/* 3. Copy email with confirmation */
+.footer-email {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+.copy-email {
+    padding: .32rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.copy-email:hover,
+.copy-email:focus-visible { color: var(--accent); border-color: var(--accent); }
+.copy-email.is-copied {
+    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* 4. Chat send: loading, then confirmation */
+.chat-form button {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    transition: background .2s ease, opacity .2s ease;
+}
+.chat-form button .send-spinner {
+    width: .85rem;
+    height: .85rem;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid rgba(250, 248, 244, .35);
+    border-top-color: var(--paper);
+    animation: send-spin .7s linear infinite;
+}
+.chat-form button.is-sending { background: var(--accent); opacity: 1; cursor: wait; }
+.chat-form button.is-sent { background: var(--accent); opacity: 1; }
+@keyframes send-spin { to { transform: rotate(360deg); } }
+
+/* 5. Sliding ES/EN switch */
+.locale-switch {
+    position: relative;
+    display: inline-flex;
+    padding: .22rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+.locale-thumb {
+    position: absolute;
+    top: .22rem;
+    left: .22rem;
+    width: calc(50% - .22rem);
+    height: calc(100% - .44rem);
+    border-radius: 999px;
+    background: var(--ink);
+    transition: transform .25s ease;
+}
+.locale-switch[data-active="en"] .locale-thumb { transform: translateX(100%); }
+.locale-switch a {
+    position: relative;
+    z-index: 1;
+    min-width: 2.3rem;
+    padding: .28rem .55rem;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-align: center;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.locale-switch a[aria-current="true"] { color: var(--paper); }
+.locale-switch a:not([aria-current="true"]):hover { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card .project-visual,
+    a.also-card .project-visual,
+    .project-visual svg,
+    .project-card-cta,
+    .project-card-cta .cta-arrow,
+    .button,
+    .button-arrow::after,
+    .copy-email,
+    .chat-form button,
+    .locale-thumb,
+    .locale-switch a {
+        transition: none;
+    }
+    .project-card:hover .project-visual,
+    .project-card:focus-visible .project-visual,
+    a.also-card:hover .project-visual,
+    a.also-card:focus-visible .project-visual,
+    .project-card:hover .project-visual svg,
+    .project-card:focus-visible .project-visual svg,
+    a.also-card:hover .project-visual svg,
+    a.also-card:focus-visible .project-visual svg,
+    .button:active,
+    .button-arrow:hover::after,
+    .button-arrow:focus-visible::after {
+        transform: none;
+    }
+    .project-card-cta { opacity: 1; transform: none; }
+    .chat-form button .send-spinner { animation: none; }
+}
