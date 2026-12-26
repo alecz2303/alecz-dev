@@ -103,3 +103,37 @@ $vcard = function () {
 };
 Route::get('/contacto.vcf', $vcard)->name('contact.vcf');
 Route::get('/en/contact.vcf', $vcard)->name('en.contact.vcf');
+
+// QR generated per request host so it points at the vCard on the
+// same host serving the page (Laragon locally, alecz.dev in
+// production) instead of a static image baked for production.
+$contactQr = function (string $vcardRoute) {
+    $url = route($vcardRoute);
+
+    $svg = \Illuminate\Support\Facades\Cache::rememberForever(
+        'contact-qr:'.sha1($url),
+        function () use ($url) {
+            $renderer = new \BaconQrCode\Renderer\ImageRenderer(
+                new \BaconQrCode\Renderer\RendererStyle\RendererStyle(
+                    224,
+                    2,
+                    null,
+                    null,
+                    \BaconQrCode\Renderer\RendererStyle\Fill::uniformColor(
+                        new \BaconQrCode\Renderer\Color\Rgb(250, 248, 244),
+                        new \BaconQrCode\Renderer\Color\Rgb(26, 24, 21)
+                    )
+                ),
+                new \BaconQrCode\Renderer\Image\SvgImageBackEnd
+            );
+
+            return (new \BaconQrCode\Writer($renderer))->writeString($url);
+        }
+    );
+
+    return response($svg, 200)
+        ->header('Content-Type', 'image/svg+xml')
+        ->header('Cache-Control', 'public, max-age=86400');
+};
+Route::get('/contacto-qr.svg', fn () => $contactQr('contact.vcf'))->name('contact.qr');
+Route::get('/en/contact-qr.svg', fn () => $contactQr('en.contact.vcf'))->name('en.contact.qr');

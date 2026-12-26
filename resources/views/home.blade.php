@@ -210,7 +210,7 @@
             </article>
         </div>
         <div class="contact-save">
-            <img class="contact-qr" src="{{ asset('media/contact-qr.svg') }}" width="112" height="112"
+            <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr') : route('contact.qr') }}" width="112" height="112"
                  alt="{{ __('ui.chapters.scan_qr') }}" loading="lazy" decoding="async">
             <div>
                 <p>{{ __('ui.chapters.scan_qr') }}</p>

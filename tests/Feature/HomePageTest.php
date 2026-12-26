@@ -168,7 +168,7 @@ class HomePageTest extends TestCase
             ->assertSee('La última hoja es tuya.')
             ->assertSee('Guardar contacto')
             ->assertSee('Escanea para guardar mi contacto')
-            ->assertSee('media/contact-qr.svg', false)
+            ->assertSee('/contacto-qr.svg', false)
             ->assertSee('/contacto.vcf', false)
             ->assertDontSee('Abrir asistente')
             ->assertDontSee('Hablar con el asistente')
@@ -217,6 +217,7 @@ class HomePageTest extends TestCase
             ->assertSee('Save contact')
             ->assertSee('Scan to save my contact')
             ->assertSee('/en/contact.vcf', false)
+            ->assertSee('/en/contact-qr.svg', false)
             ->assertSee('>Get a quote</a>', false);
 
         // Mobile bar hides on the quote page so it never competes
@@ -261,6 +262,25 @@ class HomePageTest extends TestCase
         config()->set('profile.contact.email', 'hola@example.com');
         $this->assertStringContainsString('EMAIL;type=INTERNET:hola@example.com',
             $this->get('/en/contact.vcf')->assertOk()->getContent());
+    }
+
+    public function test_contact_qr_is_generated_for_the_current_host(): void
+    {
+        $local = $this->call('GET', 'http://alecz.test/contacto-qr.svg')->assertOk();
+        $local->assertHeader('Content-Type', 'image/svg+xml');
+        $this->assertStringContainsString('<svg', $local->getContent());
+
+        $production = $this->call('GET', 'https://alecz.dev/contacto-qr.svg')->assertOk();
+        // Different hosts encode different vCard URLs, so the QR
+        // artwork must differ; a static production QR would not.
+        $this->assertNotSame($local->getContent(), $production->getContent());
+
+        $english = $this->call('GET', 'http://alecz.test/en/contact-qr.svg')->assertOk();
+        $this->assertNotSame($local->getContent(), $english->getContent());
+
+        // The vCard the local QR points at answers on that host.
+        $this->call('GET', 'http://alecz.test/contacto.vcf')->assertOk()
+            ->assertSee('BEGIN:VCARD', false);
     }
 
     public function test_quote_type_can_be_preselected_from_services(): void
