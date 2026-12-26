@@ -101,11 +101,22 @@ class KoltPackageTest extends TestCase
     {
         $css = file_get_contents(resource_path('css/kolt.css'));
         $js = file_get_contents(resource_path('js/kolt.js'));
-        // Visible sweep: 40px rise over .85s, staggered, delayed after intro.
-        $this->assertStringContainsString('translateY(40px)', $css);
-        $this->assertStringContainsString('.85s cubic-bezier', $css);
-        $this->assertStringContainsString("rootMargin: '0px 0px -14% 0px'", $js);
+        // Book-sheet sweep: 64px slow rise over 1.3s with slight scale and
+        // a transient top shadow, staggered, delayed after the intro.
+        $this->assertStringContainsString('translateY(64px) scale(.985)', $css);
+        $this->assertStringContainsString('opacity 1.3s cubic-bezier(.45, .1, .25, 1)', $css);
+        $this->assertStringContainsString('drop-shadow(0 -22px 28px', $css);
+        $this->assertStringContainsString("rootMargin: '0px 0px 12% 0px'", $js);
         $this->assertStringContainsString('inFirstViewport ? 950 : 0', $js);
+        $this->assertStringContainsString('Math.min(index, 5) * 170', $js);
+        // Fast scroll settles passed content instantly; no invisible gaps.
+        $this->assertStringContainsString('is-instant', $css);
+        $this->assertStringContainsString('is-instant', $js);
+        // Slower showcase crossfade and quote sheet (~1.08s) to match.
+        $this->assertStringContainsString('showcase-in .85s', $css);
+        $this->assertStringContainsString('transition: transform 1.08s', $css);
+        $this->assertStringContainsString('sheet-arrive 1.05s', $css);
+        $this->assertStringContainsString('}, 1090);', $js);
         // Showcase crossfade restart and Firefox-safe quote sheet overlay.
         $this->assertStringContainsString('is-entering', $css);
         $this->assertStringContainsString('is-entering', $js);

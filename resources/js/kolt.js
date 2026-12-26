@@ -11,24 +11,34 @@ if (header) {
     window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Scroll reveals: fade + short rise, once, staggered among siblings.
+// Scroll reveals: slow paper-sheet rise, once, staggered among siblings.
 const revealElements = document.querySelectorAll('[data-reveal]');
 if (reduceMotion || !('IntersectionObserver' in window)) {
     revealElements.forEach((element) => element.classList.add('is-visible'));
 } else {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
+            if (!entry.isIntersecting) {
+                // Fast scroll or anchor jump already passed this element:
+                // settle it instantly instead of leaving an invisible gap.
+                if (entry.boundingClientRect.bottom < 0) {
+                    entry.target.classList.add('is-instant', 'is-visible');
+                    observer.unobserve(entry.target);
+                }
+                return;
+            }
             const siblings = [...entry.target.parentElement.querySelectorAll(':scope > [data-reveal]')];
             const index = Math.max(0, siblings.indexOf(entry.target));
             const inFirstViewport = window.scrollY < 10
                 && entry.boundingClientRect.top < window.innerHeight;
-            const delay = (inFirstViewport ? 950 : 0) + Math.min(index, 5) * 130;
+            const delay = (inFirstViewport ? 950 : 0) + Math.min(index, 5) * 170;
             entry.target.style.setProperty('--reveal-delay', `${delay}ms`);
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
         });
-    }, { threshold: 0.05, rootMargin: '0px 0px -14% 0px' });
+    // Trigger slightly before the element enters so the long sheet
+    // rise is already under way when it becomes visible.
+    }, { threshold: 0.01, rootMargin: '0px 0px 12% 0px' });
     revealElements.forEach((element) => observer.observe(element));
 }
 
@@ -67,7 +77,7 @@ document.querySelectorAll('[data-showcase]').forEach((showcase) => {
 });
 
 // Quote sheet: real link intact for SEO/no-JS/back button. On click a
-// paper sheet rises from below over the current page (~680 ms) while it
+// paper sheet rises from below over the current page (~1.08 s) while it
 // dims and recedes, then we navigate. This JS/CSS fallback is used in
 // every browser because cross-document View Transitions did not show
 // the sweep in Firefox. Reduced motion cuts direct; any failure still
@@ -83,7 +93,7 @@ document.querySelectorAll('[data-quote-link]').forEach((link) => {
             document.body.appendChild(overlay);
             document.body.classList.add('page-leaving');
             requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('is-rising')));
-            window.setTimeout(() => { window.location.href = link.href; }, 690);
+            window.setTimeout(() => { window.location.href = link.href; }, 1090);
         } catch {
             window.location.href = link.href;
         }
