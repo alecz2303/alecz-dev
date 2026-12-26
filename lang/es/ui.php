@@ -67,6 +67,10 @@ return [
             'partyx' => ['name' => 'PartyX', 'sector' => 'Eventos', 'stack' => 'Laravel', 'desc' => 'Invitaciones digitales con confirmación de asistencia.'],
         ],
     ],
+    'brand' => [
+        'tagline' => 'Laravel · Flutter',
+        'acrostic' => ['Alecz', 'Laravel', 'Apps', 'Nativas y web'],
+    ],
     'filters' => [
         'label' => 'Filtrar proyectos por categoría',
         'all' => 'Todos', 'health' => 'Salud', 'education' => 'Educación', 'web' => 'Web', 'apps' => 'Apps',

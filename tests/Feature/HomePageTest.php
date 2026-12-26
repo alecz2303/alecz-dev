@@ -272,4 +272,25 @@ class HomePageTest extends TestCase
         $this->get('/cotizar?type=nope')->assertOk()
             ->assertDontSee('checked', false);
     }
+
+    public function test_brand_seal_and_alan_acrostic_are_rendered(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('brand-seal', false)
+            ->assertSee('brand-acrostic', false)
+            ->assertSee('footer-acrostic', false)
+            ->assertSee('about-acrostic', false)
+            ->assertSee('<b>A</b>lecz', false)
+            ->assertSee('<b>L</b>aravel', false)
+            ->assertSee('<b>A</b>pps', false)
+            ->assertSee('<b>N</b>ativas y web', false)
+            ->assertSee('href="http://localhost" aria-label="Alecz, inicio"', false);
+        $this->get('/en')->assertOk()
+            ->assertSee('<b>N</b>ative &amp; web', false)
+            ->assertSee('href="http://localhost/en" aria-label="Alecz, home"', false);
+        $favicon = file_get_contents(public_path('favicon.svg'));
+        $this->assertStringContainsString('circle', $favicon);
+        $this->assertStringContainsString('#c7502b', $favicon);
+        $this->assertStringContainsString('italic', $favicon);
+    }
 }

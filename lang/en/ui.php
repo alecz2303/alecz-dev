@@ -66,6 +66,10 @@ return [
             'partyx' => ['name' => 'PartyX', 'sector' => 'Events', 'stack' => 'Laravel', 'desc' => 'Digital invitations with RSVP.'],
         ],
     ],
+    'brand' => [
+        'tagline' => 'Laravel · Flutter',
+        'acrostic' => ['Alecz', 'Laravel', 'Apps', 'Native & web'],
+    ],
     'filters' => [
         'label' => 'Filter projects by category',
         'all' => 'All', 'health' => 'Health', 'education' => 'Education', 'web' => 'Web', 'apps' => 'Apps',

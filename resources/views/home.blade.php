@@ -167,6 +167,7 @@
             <span class="about-monogram-letter">a</span>
             <span class="about-monogram-name">Alejandro Rueda</span>
             <span class="about-monogram-place">{{ __('ui.chapters.about_place') }}</span>
+            <span class="about-acrostic">@foreach (__('ui.brand.acrostic') as $line)<span><b>{{ mb_substr($line, 0, 1) }}</b>{{ mb_substr($line, 1) }}</span>@endforeach</span>
         </div>
         <div class="about-copy-block">
             <p class="about-lead">{{ $professional['title'] }}</p>
@@ -226,7 +227,10 @@
 </section>
 
 <footer class="site-footer">
-    <p>Alejandro Fedle Rueda Jiménez</p>
+    <div class="footer-brand">
+        <p class="footer-acrostic">@foreach (__('ui.brand.acrostic') as $line)<span><b>{{ mb_substr($line, 0, 1) }}</b>{{ mb_substr($line, 1) }}</span>@endforeach</p>
+        <p>Alejandro Fedle Rueda Jiménez</p>
+    </div>
     <p class="footer-stack"><strong>Laravel · Flutter · C#/.NET · MySQL</strong></p>
     <p><a href="{{ config('seo.same_as.0') }}" rel="noopener noreferrer" target="_blank">{{ __('ui.chapters.linkedin') }}</a></p>
 </footer>
