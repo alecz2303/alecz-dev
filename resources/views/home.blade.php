@@ -23,37 +23,61 @@
 @php($projectRoute = app()->getLocale() === 'en' ? 'en.projects.show' : 'projects.show')
 
 <section class="hero" aria-labelledby="hero-title">
-    <p class="hero-kicker" data-reveal><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
-    <h1 id="hero-title" data-reveal>{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
-    <p class="hero-support" data-reveal>{{ $home['hero']['support'] }}</p>
-    <div class="hero-actions" data-reveal>
-        <a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }}</a>
-        <a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }}</a>
+    <div class="hero-copy">
+        <p class="hero-kicker" data-reveal><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }}</p>
+        <h1 id="hero-title" data-reveal>{{ $home['hero']['title_lead'] }} <span class="accent">{{ $home['hero']['title_accent'] }}</span><span class="sr-only"> — {{ $home['hero']['role'] }}</span></h1>
+        <p class="hero-support" data-reveal>{{ $home['hero']['support'] }}</p>
+        <div class="hero-actions" data-reveal>
+            <a class="button button-primary" href="#contacto">{{ $home['hero']['hire'] }}</a>
+            <a class="button button-secondary" href="#contacto">{{ $home['hero']['project'] }}</a>
+        </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true" data-reveal>
+        <div class="hero-card hero-card-back">
+            @include('partials.project-preview', ['project' => $projectsBySlug['doctotal']])
+        </div>
+        <div class="hero-card hero-card-front">
+            @include('partials.project-preview', ['project' => $projectsBySlug['citas-crit']])
+        </div>
+        <div class="hero-card hero-card-side">
+            @include('partials.project-preview', ['project' => $projectsBySlug['baseball-app']])
+        </div>
     </div>
 </section>
 
 <section id="proyectos" class="section projects-section" aria-labelledby="projects-title">
     <h2 id="projects-title" class="section-label" data-reveal>{{ $home['projects']['title'] }}</h2>
-    <div class="project-list">
+    <div class="project-grid">
         @foreach ($selectedProjects as $project)
-            <a class="project-row" id="{{ $project['slug'] }}" href="{{ route($projectRoute, $project['slug']) }}" data-reveal aria-label="{{ $project['name'] }} — {{ $home['projects']['case_study'] }}">
-                <span class="project-row-copy">
-                    <span class="project-row-name">{{ $project['name'] }}</span>
+            <a class="project-card" id="{{ $project['slug'] }}" href="{{ route($projectRoute, $project['slug']) }}" data-reveal aria-label="{{ $project['name'] }} — {{ $home['projects']['case_study'] }}">
+                @include('partials.project-preview', ['project' => $project])
+                <span class="project-card-copy">
+                    <span class="project-card-head">
+                        <span class="project-row-name">{{ $project['name'] }}</span>
+                        <span class="project-tag">{{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</span>
+                    </span>
                     <span class="project-row-summary">{{ $project['summary'] }}</span>
                 </span>
-                <span class="project-tag">{{ $project['home_tag'] ?? implode(' · ', array_slice($project['stack'], 0, 2)) }}</span>
             </a>
         @endforeach
     </div>
-    <p class="also-built" data-reveal>
-        <span>{{ $home['projects']['more'] }}</span>
+    <h3 class="also-built-title" data-reveal>{{ $home['projects']['more'] }}</h3>
+    <div class="also-built-grid">
         @foreach ($otherProjects as $project)
-            <a href="{{ route($projectRoute, $project['slug']) }}">{{ $project['name'] }}</a>@if (! $loop->last || $alsoBuilt)<span aria-hidden="true">·</span>@endif
+            <a class="also-card" href="{{ route($projectRoute, $project['slug']) }}" data-reveal aria-label="{{ $project['name'] }} — {{ $home['projects']['case_study'] }}">
+                @include('partials.project-preview', ['project' => $project])
+                <span class="also-card-name">{{ $project['name'] }}</span>
+                <span class="also-card-summary">{{ $project['summary'] }}</span>
+            </a>
         @endforeach
         @foreach ($alsoBuilt as $project)
-            <span>{{ $project['name'] }}</span>@if (! $loop->last)<span aria-hidden="true">·</span>@endif
+            <article class="also-card" data-reveal>
+                @include('partials.project-preview', ['project' => $project])
+                <span class="also-card-name">{{ $project['name'] }}</span>
+                <span class="also-card-summary">{{ $project['summary'] }}</span>
+            </article>
         @endforeach
-    </p>
+    </div>
 </section>
 
 <section id="servicios" class="section services-section" aria-labelledby="services-title">

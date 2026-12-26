@@ -19,8 +19,8 @@ return [
         'classification' => 'CODE-DERIVED PREVIEW',
         'source' => 'Blade: application/internal layouts, dashboard routes and real branding assets.',
         'theme' => 'doctotal',
-        'es' => ['label' => 'Vista basada en la interfaz real', 'title' => 'DocTotal', 'subtitle' => 'Espacio SaaS para operación documental y administración.', 'items' => ['Dashboard', 'Documentos', 'Facturación', 'Auditoría']],
-        'en' => ['label' => 'Preview based on the real interface', 'title' => 'DocTotal', 'subtitle' => 'SaaS workspace for document operations and administration.', 'items' => ['Dashboard', 'Documents', 'Billing', 'Audit']],
+        'es' => ['label' => 'Vista basada en la interfaz real', 'title' => 'DocTotal', 'subtitle' => 'Agenda, pacientes, expediente y prescripciones en un solo lugar.', 'items' => ['Agenda', 'Pacientes', 'Expediente', 'Prescripciones']],
+        'en' => ['label' => 'Preview based on the real interface', 'title' => 'DocTotal', 'subtitle' => 'Agenda, patients, records and prescriptions in one place.', 'items' => ['Agenda', 'Patients', 'Records', 'Prescriptions']],
     ],
     'urpe-gestion-clinica' => [
         'classification' => 'CODE-DERIVED PREVIEW',

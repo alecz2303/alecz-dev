@@ -24,7 +24,7 @@ class HomePageTest extends TestCase
             ->assertSee('Available for remote work')
             ->assertSee('I build products people')
             ->assertSee('actually use.')
-            ->assertSee("I'm Alejandro Rueda, a Laravel &amp; Flutter developer in Mexico", false)
+            ->assertSee("I'm Alejandro Rueda, a Laravel & Flutter developer in Mexico")
             ->assertSee('Hire me')
             ->assertSee('Start a project');
     }
@@ -49,6 +49,11 @@ class HomePageTest extends TestCase
             ->assertDontSee('Citas CRIT')
             ->assertDontSee('PROBLEMA');
 
+        $response->assertSee('project-visual theme-citas-crit', false)
+            ->assertSee('project-visual theme-doctotal', false)
+            ->assertSee('project-visual theme-baseball-app', false)
+            ->assertSee('project-visual theme-acadcontrol', false);
+
         $content = $response->getContent();
         $this->assertLessThan(strpos($content, 'DocTotal'), strpos($content, 'Mi Agenda AR'));
         $this->assertLessThan(strpos($content, 'Baseball App'), strpos($content, 'DocTotal'));
@@ -63,6 +68,10 @@ class HomePageTest extends TestCase
             ->assertSee('Digital Persona SchoolBio')
             ->assertSee('/proyectos/digital-persona-schoolbio')
             ->assertSee('URPE Gestión Clínica')
+            ->assertSee('/proyectos/urpe-gestion-clinica')
+            ->assertSee('project-visual theme-digital-persona-schoolbio', false)
+            ->assertSee('project-visual theme-urpe-gestion-clinica', false)
+            ->assertSee('project-visual theme-partyx', false)
             ->assertSee('PartyX');
         $content = $response->getContent();
         $this->assertLessThan(strpos($content, 'PartyX'), strpos($content, 'AcadControl'));
