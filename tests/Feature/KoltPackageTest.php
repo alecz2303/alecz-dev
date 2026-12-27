@@ -31,6 +31,35 @@ class KoltPackageTest extends TestCase
             ->assertSee('I want something like this');
     }
 
+    public function test_editorial_page_loader_is_first_load_only_and_never_blocks(): void
+    {
+        foreach (['/', '/en', '/cotizar', '/en/quote'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('data-page-loader', false)
+                ->assertSee('page-loader-seal', false)
+                ->assertSee('aria-hidden="true"', false);
+        }
+
+        $loader = file_get_contents(resource_path('views/partials/page-loader.blade.php'));
+        // Paper sheet with terracotta stamp, word and fine progress line.
+        $this->assertStringContainsString('page-loader-stamp', $loader);
+        $this->assertStringContainsString('page-loader-progress', $loader);
+        $this->assertStringContainsString('translateY(-102%)', $loader);
+        // First load of the session only; internal navigation and the
+        // back button (bfcache) never bring it back.
+        $this->assertStringContainsString("sessionStorage.getItem('alecz-loader-seen')", $loader);
+        $this->assertStringContainsString("addEventListener('pagehide', removeLoader)", $loader);
+        $this->assertStringContainsString('if (event.persisted) removeLoader();', $loader);
+        // Gone within ~900ms even if the DOM is slow; sooner when ready.
+        $this->assertStringContainsString('Math.min(580', $loader);
+        $this->assertStringContainsString('DOMContentLoaded', $loader);
+        // No JS or reduced motion: no loader at all.
+        $this->assertStringContainsString('<noscript>', $loader);
+        $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $loader);
+        $this->assertStringContainsString('@media (prefers-reduced-motion:reduce)', $loader);
+    }
+
     public function test_quote_pages_render_five_steps_in_both_languages(): void
     {
         $this->get('/cotizar')

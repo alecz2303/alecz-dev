@@ -97,6 +97,7 @@
     @vite(['resources/css/app.css','resources/css/projects.css','resources/css/services.css','resources/css/case-media.css','resources/css/localization.css','resources/css/microinteractions.css','resources/css/mockups.css','resources/css/kolt.css','resources/js/app.js','resources/js/microinteractions.js','resources/js/kolt.js'])
 </head>
 <body>
+@include('partials.page-loader')
 <a class="skip-link" href="#contenido">{{ __('ui.nav.skip') }}</a>
 <div class="site-shell"><header class="site-header" data-site-header><div class="nav-pill"><a class="brand" href="{{ $homeUrl }}" aria-label="{{ __('ui.nav.home') }}">
 <span class="brand-seal" aria-hidden="true">a</span>
