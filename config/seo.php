@@ -7,13 +7,16 @@ return [
     // tunnel, while search engines always see production.
     'canonical_url' => env('CANONICAL_URL', 'https://alecz.dev'),
     'social' => [
-        'image' => 'media/social/alecz-social-card-v2.png',
+        'image' => [
+            'es' => 'media/social/alecz-social-card-v3.png',
+            'en' => 'media/social/alecz-social-card-v3-en.png',
+        ],
         'width' => 1200,
         'height' => 630,
         'type' => 'image/png',
         'alt' => [
-            'es' => 'Alecz — Desarrollador Remoto de Producto con Laravel y Flutter. Portafolio de productos digitales reales.',
-            'en' => 'Alecz — Remote Laravel & Flutter Product Developer. Portfolio of real digital products.',
+            'es' => 'Alecz — Construyo productos que la gente sí usa. Apps y sistemas para clínicas, escuelas y negocios.',
+            'en' => 'Alecz — I build products people actually use. Apps and systems for clinics, schools and businesses.',
         ],
     ],
     'job_title' => [

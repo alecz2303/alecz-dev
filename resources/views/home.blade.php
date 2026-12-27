@@ -157,6 +157,17 @@
             </li>
         @endforeach
     </ol>
+    <div class="process" data-reveal>
+        <h3 class="process-title">{{ __('ui.chapters.process_title') }}</h3>
+        <ol class="process-steps">
+            @foreach (__('ui.chapters.process_steps') as $index => $step)
+                <li class="process-step">
+                    <span class="project-index-num" aria-hidden="true">{{ sprintf('%02d', $index + 1) }}</span>
+                    <span><strong>{{ $step['title'] }}</strong><span class="project-index-desc">{{ $step['text'] }}</span></span>
+                </li>
+            @endforeach
+        </ol>
+    </div>
 </section>
 
 <section id="sobre-mi" class="section chapter" aria-labelledby="about-title">
@@ -225,8 +236,21 @@
         @else
             <p class="contact-pending"><small>{{ $home['contact']['pending'] }}</small></p>
         @endif
+        <div class="faq">
+            <h3 class="process-title">{{ __('ui.chapters.faq_title') }}</h3>
+            <div class="faq-list">
+                @foreach (__('ui.chapters.faq') as $item)
+                    <details class="faq-item">
+                        <summary>{{ $item['q'] }}<span aria-hidden="true">+</span></summary>
+                        <p>{{ $item['a'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
     </div>
 </section>
+@php($faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => collect(__('ui.chapters.faq'))->map(fn ($item) => ['@type' => 'Question', 'name' => $item['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']]])->all()])
+<script type="application/ld+json">@json($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)</script>
 
 <footer class="site-footer">
     <div class="footer-brand">

@@ -11,12 +11,12 @@ class SeoSocialTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('property="og:image"', false)
-            ->assertSee('/media/social/alecz-social-card-v2.png', false)
+            ->assertSee('/media/social/alecz-social-card-v3.png', false)
             ->assertSee('property="og:image:width" content="1200"', false)
             ->assertSee('property="og:image:height" content="630"', false)
             ->assertSee('twitter:card" content="summary_large_image"', false)
             ->assertSee('twitter:image', false)
-            ->assertSee('Alecz — Desarrollador Remoto de Producto con Laravel y Flutter. Portafolio de productos digitales reales.')
+            ->assertSee('Alecz — Construyo productos que la gente sí usa. Apps y sistemas para clínicas, escuelas y negocios.')
             ->assertSee('application/ld+json', false)
             ->assertSee('"@type":"ProfilePage"', false)
             ->assertSee('"@type":"Person"', false)
@@ -28,10 +28,11 @@ class SeoSocialTest extends TestCase
         $this->get('/en')
             ->assertOk()
             ->assertSee('property="og:locale" content="en_US"', false)
-            ->assertSee('Alecz — Remote Laravel & Flutter Product Developer. Portfolio of real digital products.')
+            ->assertSee('Alecz — I build products people actually use. Apps and systems for clinics, schools and businesses.')
             ->assertSee('"jobTitle":"Remote Laravel & Flutter Product Developer"', false)
             ->assertSee('"inLanguage":"en"', false)
             ->assertSee('hreflang="es"', false)
+            ->assertSee('/media/social/alecz-social-card-v3-en.png', false)
             ->assertSee('hreflang="en"', false);
     }
 
@@ -40,7 +41,7 @@ class SeoSocialTest extends TestCase
         $this->get('/proyectos/citas-crit')
             ->assertOk()
             ->assertSee('property="og:type" content="article"', false)
-            ->assertSee('/media/social/alecz-social-card-v2.png', false)
+            ->assertSee('/media/social/alecz-social-card-v3.png', false)
             ->assertSee('"@type":"CreativeWork"', false)
             ->assertSee('"name":"Mi Agenda AR · Case Study"', false)
             ->assertSee('"author":{"@type":"Person"', false)
@@ -50,12 +51,13 @@ class SeoSocialTest extends TestCase
 
     public function test_social_card_asset_exists_and_has_expected_dimensions(): void
     {
-        $path = public_path(config('seo.social.image'));
-
-        $this->assertFileExists($path);
-        [$width, $height] = getimagesize($path);
-        $this->assertSame(1200, $width);
-        $this->assertSame(630, $height);
+        foreach (['es', 'en'] as $locale) {
+            $path = public_path(config('seo.social.image.'.$locale));
+            $this->assertFileExists($path);
+            [$width, $height] = getimagesize($path);
+            $this->assertSame(1200, $width);
+            $this->assertSame(630, $height);
+        }
         $this->assertSame('image/png', mime_content_type($path));
         $this->assertSame('image/png', config('seo.social.type'));
     }

@@ -348,4 +348,29 @@ class HomePageTest extends TestCase
         $this->assertStringContainsString('#c7502b', $favicon);
         $this->assertStringContainsString('italic', $favicon);
     }
+
+    public function test_home_shows_compact_process_and_faq_in_both_languages(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Cómo trabajo')
+            ->assertSee('Cuéntame el problema')
+            ->assertSee('Propuesta clara antes de empezar')
+            ->assertSee('Avances visibles hasta publicar')
+            ->assertSee('Preguntas frecuentes')
+            ->assertSee('¿Cuánto cuesta?')
+            ->assertSee('¿Necesito saber de tecnología?')
+            ->assertSee('¿Trabajas con clientes fuera de México?')
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertDontSee('$499');
+
+        $this->get('/en')
+            ->assertOk()
+            ->assertSee('How I work')
+            ->assertSee('Tell me the problem')
+            ->assertSee('Frequently asked questions')
+            ->assertSee('How much does it cost?')
+            ->assertSee('Do I need to know about technology?')
+            ->assertSee('"@type":"FAQPage"', false);
+    }
 }

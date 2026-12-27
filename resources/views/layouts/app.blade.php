@@ -16,7 +16,7 @@
     @php($homeUrl = $isEnglish ? route('en.home', [], false) : route('home', [], false))
     @php($quoteUrl = $isEnglish ? route('en.quote', [], false) : route('quote', [], false))
     @php($sectionHref = fn (string $fragment) => ($slug || $isQuote) ? $homeUrl.'#'.$fragment : '#'.$fragment)
-    @php($seoImage = $canonicalBase.'/'.ltrim(config('seo.social.image'), '/'))
+    @php($seoImage = $canonicalBase.'/'.ltrim(config('seo.social.image.'.app()->getLocale(), config('seo.social.image.es')), '/'))
     @php($seoImageAlt = config('seo.social.alt.'.app()->getLocale(), config('seo.social.alt.es')))
     @php($seoImageWidth = config('seo.social.width', 1200))
     @php($seoImageHeight = config('seo.social.height', 630))

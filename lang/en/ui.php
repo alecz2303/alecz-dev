@@ -89,6 +89,20 @@ return [
         'linkedin' => 'LinkedIn ↗',
         'save_contact' => 'Save contact',
         'scan_qr' => 'Scan to save my contact',
+        'process_title' => 'How I work',
+        'process_steps' => [
+            ['title' => 'Tell me the problem', 'text' => 'Through the quote form or WhatsApp, in your own words.'],
+            ['title' => 'A clear proposal before we start', 'text' => 'Scope and price in writing, no surprises.'],
+            ['title' => 'Visible progress until launch', 'text' => 'You watch the product grow and weigh in at every stage.'],
+        ],
+        'faq_title' => 'Frequently asked questions',
+        'faq' => [
+            ['q' => 'How much does it cost?', 'a' => 'It depends on what you need built. Tell me your case and I will quote it with no commitment, with scope and price in writing before we start.'],
+            ['q' => 'How long does it take?', 'a' => 'It depends on the scope. In the proposal we agree on what ships first and on what timeline, before we start.'],
+            ['q' => 'Do I need to know about technology?', 'a' => 'No. You tell me the problem in your own words; I handle the technology and explain decisions without jargon.'],
+            ['q' => 'I already have a system or website. Can you work on it?', 'a' => 'Yes. We review it together first, and I will honestly tell you what can be kept and what is worth rebuilding.'],
+            ['q' => 'Do you work with clients outside Mexico?', 'a' => 'Yes. I work remotely from Mexico, in US time zones, with clients and teams in other countries.'],
+        ],
     ],
     'quote' => [
         'meta_title' => 'Start a project · Alecz',

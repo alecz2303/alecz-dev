@@ -90,6 +90,20 @@ return [
         'linkedin' => 'LinkedIn ↗',
         'save_contact' => 'Guardar contacto',
         'scan_qr' => 'Escanea para guardar mi contacto',
+        'process_title' => 'Cómo trabajo',
+        'process_steps' => [
+            ['title' => 'Cuéntame el problema', 'text' => 'Por el cotizador o por WhatsApp, en tus palabras.'],
+            ['title' => 'Propuesta clara antes de empezar', 'text' => 'Alcance y precio por escrito, sin sorpresas.'],
+            ['title' => 'Avances visibles hasta publicar', 'text' => 'Ves el producto crecer y opinas en cada etapa.'],
+        ],
+        'faq_title' => 'Preguntas frecuentes',
+        'faq' => [
+            ['q' => '¿Cuánto cuesta?', 'a' => 'Depende de lo que necesites construir. Cuéntame tu caso y te cotizo sin compromiso, con alcance y precio por escrito antes de empezar.'],
+            ['q' => '¿Cuánto tarda?', 'a' => 'Depende del alcance. En la propuesta acordamos qué se entrega primero y en qué tiempos, antes de empezar.'],
+            ['q' => '¿Necesito saber de tecnología?', 'a' => 'No. Tú me cuentas el problema en tus palabras; yo me encargo de la tecnología y te explico las decisiones sin jerga.'],
+            ['q' => 'Ya tengo un sistema o página, ¿puedes trabajar sobre eso?', 'a' => 'Sí. Primero lo revisamos juntos y te digo con honestidad qué se puede aprovechar y qué conviene rehacer.'],
+            ['q' => '¿Trabajas con clientes fuera de México?', 'a' => 'Sí, trabajo remoto desde México, en husos horarios de EE. UU., con clientes y equipos de otros países.'],
+        ],
     ],
     'quote' => [
         'meta_title' => 'Cotizar un proyecto · Alecz',
