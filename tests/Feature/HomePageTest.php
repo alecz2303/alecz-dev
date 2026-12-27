@@ -184,6 +184,7 @@ class HomePageTest extends TestCase
             ->assertSee('Sobre mí')
             ->assertSee('Detrás del índice hay una sola persona.')
             ->assertSee('about-monogram', false)
+            ->assertSee('about-monogram-window', false)
             ->assertSee('Alejandro Fedle Rueda Jiménez')
             ->assertSee('Laravel · Flutter · C#/.NET · MySQL')
             ->assertDontSee('GitHub · CI · Jira');

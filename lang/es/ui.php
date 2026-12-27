@@ -90,6 +90,13 @@ return [
         'linkedin' => 'LinkedIn ↗',
         'save_contact' => 'Guardar contacto',
         'scan_qr' => 'Escanea para guardar mi contacto',
+        'channels_title' => 'Escríbeme por donde te quede cómodo',
+        'channel_whatsapp' => 'WhatsApp',
+        'channel_whatsapp_text' => 'Para platicar de tu proyecto o puesto',
+        'channel_email' => 'Correo',
+        'channel_email_text' => 'Para propuestas y detalles por escrito',
+        'channel_linkedin' => 'LinkedIn',
+        'channel_linkedin_text' => 'Mi trayectoria y contacto profesional',
         'process_title' => 'Cómo trabajo',
         'process_steps' => [
             ['title' => 'Cuéntame el problema', 'text' => 'Por el cotizador o por WhatsApp, en tus palabras.'],

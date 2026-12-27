@@ -89,6 +89,13 @@ return [
         'linkedin' => 'LinkedIn ↗',
         'save_contact' => 'Save contact',
         'scan_qr' => 'Scan to save my contact',
+        'channels_title' => 'Reach me wherever suits you',
+        'channel_whatsapp' => 'WhatsApp',
+        'channel_whatsapp_text' => 'To talk about your project or role',
+        'channel_email' => 'Email',
+        'channel_email_text' => 'For proposals and details in writing',
+        'channel_linkedin' => 'LinkedIn',
+        'channel_linkedin_text' => 'My background and professional contact',
         'process_title' => 'How I work',
         'process_steps' => [
             ['title' => 'Tell me the problem', 'text' => 'Through the quote form or WhatsApp, in your own words.'],

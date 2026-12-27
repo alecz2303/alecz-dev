@@ -177,6 +177,17 @@
     </div>
     <div class="about-spread" data-reveal>
         <div class="about-monogram" aria-hidden="true">
+            <span class="about-monogram-window">
+                <span class="about-window-bar"><i></i><i></i><i></i></span>
+                <span class="about-window-body">
+                    <span class="about-window-side"><i></i><i></i><i></i><i></i></span>
+                    <span class="about-window-main">
+                        <span class="about-window-cards"><i></i><i></i><i></i></span>
+                        <span class="about-window-chart"><i></i></span>
+                        <span class="about-window-code"><i></i><i></i><i></i><i></i></span>
+                    </span>
+                </span>
+            </span>
             <span class="about-monogram-letter">a</span>
             <span class="about-monogram-name">Alejandro Rueda</span>
             <span class="about-monogram-place">{{ __('ui.chapters.about_place') }}</span>
@@ -223,19 +234,32 @@
             </article>
         </div>
         <div class="contact-save">
-            <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr', [], false) : route('contact.qr', [], false) }}" width="112" height="112"
-                 alt="{{ __('ui.chapters.scan_qr') }}" loading="lazy" decoding="async">
-            <div>
-                <p>{{ __('ui.chapters.scan_qr') }}</p>
-                <a class="button button-secondary" href="{{ app()->getLocale() === 'en' ? route('en.contact.vcf', [], false) : route('contact.vcf', [], false) }}" download="alejandro-rueda.vcf">{{ __('ui.chapters.save_contact') }} ↓</a>
-                @if ($whatsapp)<p class="contact-tel"><a href="tel:+{{ preg_replace('/\D+/', '', $whatsapp) }}">{{ config('profile.contact.whatsapp_display') }}</a></p>@endif
+            <span class="contact-save-seal" aria-hidden="true">a</span>
+            <div class="contact-save-card">
+                <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr', [], false) : route('contact.qr', [], false) }}" width="112" height="112"
+                     alt="{{ __('ui.chapters.scan_qr') }}" loading="lazy" decoding="async">
+                <div class="contact-save-actions">
+                    <p>{{ __('ui.chapters.scan_qr') }}</p>
+                    <a class="button button-secondary" href="{{ app()->getLocale() === 'en' ? route('en.contact.vcf', [], false) : route('contact.vcf', [], false) }}" download="alejandro-rueda.vcf">{{ __('ui.chapters.save_contact') }} ↓</a>
+                    @if ($whatsapp)<p class="contact-tel"><a href="tel:+{{ preg_replace('/\D+/', '', $whatsapp) }}">{{ config('profile.contact.whatsapp_display') }}</a></p>@endif
+                    @if ($email)
+                        <p class="footer-email contact-email"><a href="mailto:{{ $email }}">{{ $email }}</a><button class="copy-email" type="button" data-copy-email="{{ $email }}" data-copied-label="{{ $home['contact']['copied'] }} ✓" aria-label="{{ $home['contact']['copy_email_label'] }}" aria-live="polite">{{ $home['contact']['copy_email'] }}</button></p>
+                    @else
+                        <p class="contact-pending"><small>{{ $home['contact']['pending'] }}</small></p>
+                    @endif
+                </div>
+            </div>
+            <div class="contact-channels">
+                <p class="contact-channels-title">{{ __('ui.chapters.channels_title') }}</p>
+                <p class="contact-channels-availability"><span class="status-dot" aria-hidden="true"></span>{{ $home['hero']['kicker'] }} · {{ __('ui.chapters.about_place') }}</p>
+                <nav class="contact-channel-list" aria-label="{{ __('ui.chapters.channels_title') }}">
+                    @if ($whatsapp)<a class="contact-channel" href="https://wa.me/{{ preg_replace('/\D+/', '', $whatsapp) }}?text={{ urlencode(__('ui.mobile.whatsapp_text')) }}" rel="noopener noreferrer" target="_blank"><span><strong>{{ __('ui.chapters.channel_whatsapp') }}</strong><small>{{ __('ui.chapters.channel_whatsapp_text') }}</small></span><span aria-hidden="true">→</span></a>@endif
+                    @if ($email)<a class="contact-channel" href="mailto:{{ $email }}"><span><strong>{{ __('ui.chapters.channel_email') }}</strong><small>{{ __('ui.chapters.channel_email_text') }}</small></span><span aria-hidden="true">→</span></a>@endif
+                    <a class="contact-channel" href="{{ config('seo.same_as.0') }}" rel="noopener noreferrer" target="_blank"><span><strong>{{ __('ui.chapters.channel_linkedin') }}</strong><small>{{ __('ui.chapters.channel_linkedin_text') }}</small></span><span aria-hidden="true">→</span></a>
+                </nav>
+                <p class="contact-channels-acrostic" aria-hidden="true">@foreach (__('ui.brand.acrostic') as $line)<span><b>{{ mb_substr($line, 0, 1) }}</b>{{ mb_substr($line, 1) }}</span>@endforeach</p>
             </div>
         </div>
-        @if ($email)
-            <p class="footer-email contact-email"><a href="mailto:{{ $email }}">{{ $email }}</a><button class="copy-email" type="button" data-copy-email="{{ $email }}" data-copied-label="{{ $home['contact']['copied'] }} ✓" aria-label="{{ $home['contact']['copy_email_label'] }}" aria-live="polite">{{ $home['contact']['copy_email'] }}</button></p>
-        @else
-            <p class="contact-pending"><small>{{ $home['contact']['pending'] }}</small></p>
-        @endif
         <div class="faq">
             <h3 class="process-title">{{ __('ui.chapters.faq_title') }}</h3>
             <div class="faq-list">
