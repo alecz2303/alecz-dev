@@ -51,9 +51,12 @@ class KoltPackageTest extends TestCase
         $this->assertStringContainsString("sessionStorage.getItem('alecz-loader-seen')", $loader);
         $this->assertStringContainsString("addEventListener('pagehide', removeLoader)", $loader);
         $this->assertStringContainsString('if (event.persisted) removeLoader();', $loader);
-        // Gone within ~900ms even if the DOM is slow; sooner when ready.
-        $this->assertStringContainsString('Math.min(580', $loader);
-        $this->assertStringContainsString('DOMContentLoaded', $loader);
+        // Visible time counts from the first real paint (double rAF),
+        // never from navigation start: on slow loads a timeOrigin timer
+        // expired before the sheet ever painted and it left unseen.
+        $this->assertStringContainsString('requestAnimationFrame', $loader);
+        $this->assertStringContainsString('setTimeout(leave, 800)', $loader);
+        $this->assertStringNotContainsString('timeOrigin', $loader);
         // No JS or reduced motion: no loader at all.
         $this->assertStringContainsString('<noscript>', $loader);
         $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $loader);
