@@ -7,6 +7,34 @@
    the sweep, so the quote sheet uses a JS/CSS overlay fallback below
    that works in every browser while keeping the real link. */
 
+/* ---------- Wax seal (lacre marcado, Alecz 2026-12-28) ----------
+   One reusable seal for menu, loader, about, contact, footer,
+   back-to-top and error pages: organic irregular edge, radial
+   terracotta with wax shine top-left, deep inner shadow at the
+   bottom and the italic "a" pressed into the wax. Size and
+   font-size stay with each placement; the slight tilt uses the
+   standalone `rotate` property so it composes with the transforms
+   each placement already animates. Favicon stays flat on purpose:
+   at 16px the wax relief would turn into a smudge. */
+.wax-seal {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 0;
+    border-radius: 58% 42% 50% 50% / 45% 58% 42% 55%;
+    background: radial-gradient(circle at 32% 26%, #ef966f, #c7502b 48%, #7e2c14 88%);
+    color: #f3d9c8;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    line-height: 1;
+    text-shadow: 0 3px 3px rgba(60, 15, 0, .7), 0 -1px 1px rgba(255, 225, 205, .65);
+    box-shadow:
+        inset 0 5px 12px rgba(255, 215, 195, .55),
+        inset 0 -12px 20px rgba(60, 15, 0, .55),
+        0 14px 26px rgba(126, 44, 20, .38);
+    rotate: -8deg;
+}
+
 /* ---------- Floating pill menu ---------- */
 .site-header {
     position: fixed;
@@ -731,10 +759,10 @@ body.page-leaving main {
     }
 }
 .about-monogram-letter {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: clamp(5.5rem, 12vw, 8.5rem);
-    line-height: .9;
-    color: var(--accent);
+    width: clamp(6.8rem, 15vw, 9rem);
+    height: clamp(6.5rem, 14.4vw, 8.6rem);
+    margin-bottom: .7rem;
+    font-size: clamp(4rem, 8.5vw, 5.3rem);
 }
 .about-monogram-name { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; }
 .about-monogram-place { color: var(--muted); font-size: .9rem; }
@@ -805,15 +833,14 @@ body.page-leaving main {
 .contact-save-seal {
     position: absolute;
     z-index: 0;
-    right: -1.2rem;
+    right: -2.6rem;
     top: 50%;
-    transform: translateY(-50%) rotate(-8deg);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-size: clamp(9rem, 22vw, 15rem);
-    line-height: 1;
-    color: rgba(199, 80, 43, .10);
-    filter: blur(1.5px);
+    width: clamp(11rem, 24vw, 15rem);
+    height: clamp(10.5rem, 23vw, 14.4rem);
+    transform: translateY(-50%);
+    font-size: clamp(6.5rem, 14vw, 8.8rem);
+    opacity: .16;
+    filter: blur(1.2px);
     pointer-events: none;
 }
 .contact-save-card, .contact-channels { position: relative; z-index: 1; }
@@ -887,7 +914,7 @@ body.page-leaving main {
     .contact-save { grid-template-columns: 1fr; gap: 1.4rem; }
     .contact-qr { width: 96px; height: 96px; }
     .contact-save-card { gap: 1rem; }
-    .contact-save-seal { right: -2.4rem; font-size: 10rem; }
+    .contact-save-seal { right: -3.4rem; width: 10.5rem; height: 10rem; font-size: 6.2rem; }
 }
 
 /* Chapter-aware pill menu + reading progress */
@@ -995,22 +1022,12 @@ body.page-leaving main {
     flex: none;
 }
 .brand-seal {
-    display: grid;
-    place-items: center;
-    width: 2.15rem;
-    height: 2.15rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--paper);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
+    width: 2.2rem;
+    height: 2.1rem;
     font-size: 1.3rem;
-    line-height: 1;
-    transform: rotate(-8deg);
-    box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px rgba(250, 248, 244, .85);
     transition: transform .45s cubic-bezier(.45, .1, .25, 1);
 }
-.brand:hover .brand-seal, .brand:focus-visible .brand-seal { transform: rotate(4deg) scale(1.05); }
+.brand:hover .brand-seal, .brand:focus-visible .brand-seal { transform: rotate(12deg) scale(1.05); }
 .brand-word { display: grid; line-height: 1.05; }
 .brand-name {
     font-family: Georgia, 'Times New Roman', serif;
@@ -1062,7 +1079,9 @@ body.page-leaving main {
     font-size: 1.05rem;
     width: 100%;
 }
-.footer-brand { display: grid; gap: .5rem; }
+.footer-brand { display: flex; align-items: center; gap: .95rem; }
+.footer-brand-text { display: grid; gap: .5rem; }
+.footer-seal { width: 2.7rem; height: 2.6rem; font-size: 1.6rem; }
 .footer-acrostic {
     display: flex;
     flex-wrap: wrap;
@@ -1073,7 +1092,7 @@ body.page-leaving main {
 }
 @media (max-width: 767px) {
     .brand-tagline { display: none; }
-    .brand-seal { width: 1.95rem; height: 1.95rem; font-size: 1.15rem; }
+    .brand-seal { width: 2rem; height: 1.9rem; font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .brand-seal, .brand-acrostic { transition: none; }
@@ -1089,25 +1108,20 @@ body.page-leaving main {
     height: 52px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(255, 253, 249, .55);
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--paper);
     font-size: 1.35rem;
     line-height: 1;
     cursor: pointer;
-    box-shadow: 0 14px 30px rgba(199, 80, 43, .34);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(14px) rotate(-6deg);
+    transform: translateY(14px);
     transition: opacity .45s ease, transform .45s ease, visibility .45s;
 }
 .back-to-top.is-visible {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0) rotate(-6deg);
+    transform: translateY(0);
 }
-.back-to-top:hover { transform: translateY(-3px) rotate(-6deg); }
+.back-to-top:hover { transform: translateY(-3px); }
 .back-to-top:focus-visible {
     outline: 3px solid var(--ink);
     outline-offset: 3px;

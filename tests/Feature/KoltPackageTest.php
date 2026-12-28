@@ -70,6 +70,36 @@ class KoltPackageTest extends TestCase
         $this->assertStringContainsString('@media (prefers-reduced-motion:reduce)', $head);
     }
 
+    public function test_marked_wax_seal_is_used_across_the_site(): void
+    {
+        // Lacre marcado (Alecz, 2026-12-28): one reusable .wax-seal
+        // class in menu, about, contact, footer and back-to-top.
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('brand-seal wax-seal', false)
+            ->assertSee('about-monogram-letter wax-seal', false)
+            ->assertSee('contact-save-seal wax-seal', false)
+            ->assertSee('footer-seal wax-seal', false)
+            ->assertSee('back-to-top wax-seal', false)
+            ->assertSee('page-loader-seal wax-seal', false);
+
+        $css = file_get_contents(resource_path('css/kolt.css'));
+        $this->assertStringContainsString('.wax-seal {', $css);
+        // Organic irregular edge, wax shine, pressed-in letter.
+        $this->assertStringContainsString('border-radius: 58% 42% 50% 50% / 45% 58% 42% 55%', $css);
+        $this->assertStringContainsString('radial-gradient(circle at 32% 26%, #ef966f, #c7502b 48%, #7e2c14 88%)', $css);
+        $this->assertStringContainsString('inset 0 -12px 20px rgba(60, 15, 0, .55)', $css);
+        $this->assertStringContainsString('text-shadow: 0 3px 3px rgba(60, 15, 0, .7)', $css);
+
+        // Loader critical CSS and standalone error pages carry the
+        // same wax inline, since neither can rely on the Vite bundle.
+        $head = file_get_contents(resource_path('views/partials/page-loader-head.blade.php'));
+        $this->assertStringContainsString('border-radius:58% 42% 50% 50%/45% 58% 42% 55%', $head);
+        $this->assertStringContainsString('radial-gradient(circle at 32% 26%,#ef966f,#c7502b 48%,#7e2c14 88%)', $head);
+        $error = file_get_contents(resource_path('views/errors/page.blade.php'));
+        $this->assertStringContainsString('radial-gradient(circle at 32% 26%,#ef966f,#c7502b 48%,#7e2c14 88%)', $error);
+    }
+
     public function test_quote_pages_render_five_steps_in_both_languages(): void
     {
         $this->get('/cotizar')

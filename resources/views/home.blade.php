@@ -188,7 +188,7 @@
                     </span>
                 </span>
             </span>
-            <span class="about-monogram-letter">a</span>
+            <span class="about-monogram-letter wax-seal">a</span>
             <span class="about-monogram-name">Alejandro Rueda</span>
             <span class="about-monogram-place">{{ __('ui.chapters.about_place') }}</span>
             <span class="about-acrostic">@foreach (__('ui.brand.acrostic') as $line)<span><b>{{ mb_substr($line, 0, 1) }}</b>{{ mb_substr($line, 1) }}</span>@endforeach</span>
@@ -234,7 +234,7 @@
             </article>
         </div>
         <div class="contact-save">
-            <span class="contact-save-seal" aria-hidden="true">a</span>
+            <span class="contact-save-seal wax-seal" aria-hidden="true">a</span>
             <div class="contact-save-card">
                 <img class="contact-qr" src="{{ app()->getLocale() === 'en' ? route('en.contact.qr', [], false) : route('contact.qr', [], false) }}" width="112" height="112"
                      alt="{{ __('ui.chapters.scan_qr') }}" loading="lazy" decoding="async">
@@ -278,8 +278,11 @@
 
 <footer class="site-footer">
     <div class="footer-brand">
+        <span class="footer-seal wax-seal" aria-hidden="true">a</span>
+        <div class="footer-brand-text">
         <p class="footer-acrostic">@foreach (__('ui.brand.acrostic') as $line)<span><b>{{ mb_substr($line, 0, 1) }}</b>{{ mb_substr($line, 1) }}</span>@endforeach</p>
         <p>Alejandro Fedle Rueda Jiménez</p>
+        </div>
     </div>
     <p class="footer-stack"><strong>Laravel · Flutter · C#/.NET · MySQL</strong></p>
     <p><a href="{{ config('seo.same_as.0') }}" rel="noopener noreferrer" target="_blank">{{ __('ui.chapters.linkedin') }}</a></p>

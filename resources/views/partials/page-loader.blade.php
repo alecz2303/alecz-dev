@@ -1,6 +1,6 @@
 <div class="page-loader" data-page-loader aria-hidden="true">
     <div class="page-loader-inner">
-        <span class="page-loader-seal">a</span>
+        <span class="page-loader-seal wax-seal">a</span>
         <span class="page-loader-word">alecz</span>
         <span class="page-loader-track"><i></i></span>
     </div>

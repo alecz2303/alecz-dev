@@ -68,7 +68,7 @@
     @keyframes rise{from{opacity:0;transform:translateY(56px) scale(.985)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.sheet{animation:none}}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;margin-bottom:30px}
-    .seal{width:44px;height:44px;border-radius:50%;background:#c7502b;color:#faf8f4;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:26px;font-style:italic;transform:rotate(-6deg);box-shadow:0 10px 22px rgba(199,80,43,.32)}
+    .seal{width:46px;height:44px;border-radius:58% 42% 50% 50%/45% 58% 42% 55%;background:radial-gradient(circle at 32% 26%,#ef966f,#c7502b 48%,#7e2c14 88%);color:#f3d9c8;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:27px;font-style:italic;line-height:1;text-shadow:0 3px 3px rgba(60,15,0,.7),0 -1px 1px rgba(255,225,205,.65);rotate:-8deg;box-shadow:inset 0 5px 12px rgba(255,215,195,.55),inset 0 -12px 20px rgba(60,15,0,.55),0 14px 26px rgba(126,44,20,.38)}
     .brand b{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:500;display:block;line-height:1}
     .brand small{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8a7f70}
     .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c7502b;font-weight:700}
