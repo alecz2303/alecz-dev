@@ -31,7 +31,7 @@ class KoltPackageTest extends TestCase
             ->assertSee('I want something like this');
     }
 
-    public function test_editorial_page_loader_is_first_load_only_and_never_blocks(): void
+    public function test_editorial_page_loader_shows_on_every_load_and_never_blocks(): void
     {
         foreach (['/', '/en', '/cotizar', '/en/quote'] as $path) {
             $this->get($path)
@@ -41,26 +41,33 @@ class KoltPackageTest extends TestCase
                 ->assertSee('aria-hidden="true"', false);
         }
 
+        $head = file_get_contents(resource_path('views/partials/page-loader-head.blade.php'));
         $loader = file_get_contents(resource_path('views/partials/page-loader.blade.php'));
+        $layout = file_get_contents(resource_path('views/layouts/app.blade.php'));
         // Paper sheet with terracotta stamp, word and fine progress line.
-        $this->assertStringContainsString('page-loader-stamp', $loader);
-        $this->assertStringContainsString('page-loader-progress', $loader);
-        $this->assertStringContainsString('translateY(-102%)', $loader);
-        // First load of the session only; internal navigation and the
-        // back button (bfcache) never bring it back.
-        $this->assertStringContainsString("sessionStorage.getItem('alecz-loader-seen')", $loader);
+        $this->assertStringContainsString('page-loader-stamp', $head);
+        $this->assertStringContainsString('page-loader-progress', $head);
+        $this->assertStringContainsString('translateY(-102%)', $head);
+        // Every load, no session gate (Alecz, 2026-12-28): a stale
+        // session flag from the previous version hid it entirely.
+        $this->assertStringNotContainsString('sessionStorage', $head.$loader);
+        // Critical style/class script in <head> before Vite CSS, div
+        // first in <body>: flagged and styled before first paint.
+        $this->assertLessThan(strpos($layout, '@vite('), strpos($layout, "page-loader-head"));
+        $this->assertLessThan(strpos($layout, 'skip-link'), strpos($layout, "partials.page-loader'"));
+        $this->assertStringContainsString("classList.add('show-page-loader')", $head);
+        // Back button (bfcache) never resurrects a stuck sheet.
         $this->assertStringContainsString("addEventListener('pagehide', removeLoader)", $loader);
         $this->assertStringContainsString('if (event.persisted) removeLoader();', $loader);
         // Visible time counts from the first real paint (double rAF),
-        // never from navigation start: on slow loads a timeOrigin timer
-        // expired before the sheet ever painted and it left unseen.
+        // never from navigation start.
         $this->assertStringContainsString('requestAnimationFrame', $loader);
-        $this->assertStringContainsString('setTimeout(leave, 800)', $loader);
+        $this->assertStringContainsString('setTimeout(leave, 850)', $loader);
         $this->assertStringNotContainsString('timeOrigin', $loader);
         // No JS or reduced motion: no loader at all.
-        $this->assertStringContainsString('<noscript>', $loader);
-        $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $loader);
-        $this->assertStringContainsString('@media (prefers-reduced-motion:reduce)', $loader);
+        $this->assertStringContainsString('<noscript>', $head);
+        $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $head);
+        $this->assertStringContainsString('@media (prefers-reduced-motion:reduce)', $head);
     }
 
     public function test_quote_pages_render_five_steps_in_both_languages(): void

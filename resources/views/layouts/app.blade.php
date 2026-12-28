@@ -94,6 +94,7 @@
     <link rel="alternate" hreflang="es" href="{{ $spanishUrl }}"><link rel="alternate" hreflang="en" href="{{ $englishUrl }}"><link rel="alternate" hreflang="x-default" href="{{ $spanishUrl }}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#faf8f4">
     <script type="application/ld+json">@json($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)</script>
     <title>@yield('title', 'Alecz · Remote Laravel & Flutter Product Developer')</title>
+    @include('partials.page-loader-head')
     @vite(['resources/css/app.css','resources/css/projects.css','resources/css/services.css','resources/css/case-media.css','resources/css/localization.css','resources/css/microinteractions.css','resources/css/mockups.css','resources/css/kolt.css','resources/js/app.js','resources/js/microinteractions.js','resources/js/kolt.js'])
 </head>
 <body>
